@@ -1,0 +1,20 @@
+### 03-1 断言响应状态码和字段
+GET https://dummyjson.com/products/1
+
+> {%
+    client.test("状态码为 200", function() {
+        client.assert(response.status === 200, "实际状态码: " + response.status);
+    });
+    client.test("包含 title 字段", function() {
+        client.assert(typeof response.body.title !== "undefined");
+    });
+%}
+
+### 03-2 提取响应字段到变量，下一个请求引用
+GET https://dummyjson.com/products/search?q=phone
+
+> {%
+    client.global.set("firstProduct", response.body.products[0].title);
+%}
+
+GET https://postman-echo.com/get?prevRequestProduct={{firstProduct}}

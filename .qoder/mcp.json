@@ -1,0 +1,29 @@
+{
+  // ===== Qoder MCP · 项目级共享配置 =====
+  // 进 Git，团队通用；含密钥/内网地址的 server 请放 .qoder/mcp.local.json 或用 ${env:VAR} 占位
+  "mcpServers": {
+
+    // 框架文档：跟随本项目栈版本（Spring Boot 3.5 / Vue 3.4 / MyBatis-Plus）
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"]
+    },
+
+    // GitHub：绑定 qKnow 仓库，PR/Issue/CI 都能操作
+    // 需要 GitHub PAT，通过环境变量注入，勿硬编码
+    "github": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "ghcr.io/github/github-mcp-server"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${env:GITHUB_PERSONAL_ACCESS_TOKEN}"
+      }
+    }
+  }
+}

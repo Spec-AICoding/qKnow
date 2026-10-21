@@ -1,0 +1,28 @@
+@baseUrl = https://jsonplaceholder.typicode.com
+
+### 02-1 查询文章列表
+GET {{baseUrl}}/posts
+
+### 02-2 查询单篇文章
+GET {{baseUrl}}/posts/1
+
+### 02-3 新增文章
+POST {{baseUrl}}/posts
+Content-Type: application/json
+
+{
+  "title": "REST Client 测试",
+  "body": "hello qKnow",
+  "userId": 1
+}
+
+### 02-4 更新文章
+PUT {{baseUrl}}/posts/1
+Content-Type: application/json
+
+{
+  "title": "更新后的标题"
+}
+
+### 02-5 删除文章
+DELETE {{baseUrl}}/posts/1

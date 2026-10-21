@@ -62,3 +62,13 @@ storybook-static/
 
 # 忽略docker下所有文件，但保留空目录提交
 /docker/*
+
+# 本机私有的 AI 指令文件，不提交
+AGENTS.local.md
+
+# Qoder Agent 个人本机覆盖配置（含敏感信息），不提交
+.qoder/settings.local.json
+.qoder/mcp.local.json
+
+# DevContainer 中间件连接地址等敏感 env，不提交
+.devcontainer/devcontainer.env

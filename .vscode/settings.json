@@ -1,0 +1,97 @@
+{
+  // ===== 语言模式关联 =====
+  "files.associations": {
+    "settings.local.json": "jsonc", // .qoder/.claude 等同名本机覆盖文件按 JSONC 解析
+    "mcp.json": "jsonc", // Qoder MCP 配置文件，允许注释
+    "mcp.local.json": "jsonc", // Qoder MCP 本机覆盖，允许注释
+    "*.http": "http" // http-demo/ 下 .http 文件语法高亮
+  },
+
+  // ===== 排除构建/运行产物（性能关键）=====
+  "files.exclude": {
+    "**/target": true,
+    "**/node_modules": true,
+    "**/.DS_Store": true,
+    "**/*.iml": true
+  },
+  "search.exclude": {
+    "**/target": true,
+    "**/node_modules": true,
+    "indexDir": true, // Lucene 全文索引
+    "upload": true, // 上传产物
+    "qknow-ui/dist": true, // 前端构建
+    "sql/pdman": true, // 二进制 PDMan 文件
+    "**/*.log": true
+  },
+  "files.watcherExclude": {
+    "**/target/**": true,
+    "**/node_modules/**": true,
+    "indexDir/**": true,
+    "upload/**": true
+  },
+
+  // ===== Java 后端（对齐 .qoder/rules/backend-layering.md）=====
+  "[java]": {
+    "editor.tabSize": 4,
+    "editor.detectIndentation": false,
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit" // 保存时整理 import
+    }
+  },
+  "java.completion.importOrder": ["java", "javax", "jakarta", "org", "com", "tech"],
+  "java.configuration.updateBuildConfiguration": "interactive",
+  "java.errors.incompleteClasspath.severity": "warning",
+
+  // ===== Maven =====
+  "maven.executable.preferMavenWrapper": false, // 项目用全局 mvn 3.9.6，无 wrapper
+  "maven.terminal.useJavaHome": true,
+  "maven.view": "hierarchical",
+
+  // ===== Spring Boot LS（application.yml 补全/校验）=====
+  "spring-boot.ls.problem.DEFAULT": "IGNORE", // 屏蔽过多未知属性告警
+  "spring-boot.ls.java.agent": "-Xmx1g",
+
+  // ===== 前端（qknow-ui: Vue3 + Vite + Prettier + ESLint）=====
+  "[vue]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.tabSize": 2,
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": "explicit" // 保存时让 ESLint 自动修可修问题
+    }
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.tabSize": 2,
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": "explicit"
+    }
+  },
+  "eslint.useFlatConfig": true, // 项目根用 eslint.config.js（flat 格式）
+  "eslint.workingDirectories": [{ "mode": "auto" }],
+
+  // ===== Git / 分支保护 =====
+  "git.branchProtection": ["main", "master", "release/*"], // 推送保护分支前二次确认
+  "git.confirmSync": true,
+  "diffEditor.ignoreTrimWhitespace": false, // 真实对比，不忽略空白差异
+
+  // ===== Todo Tree 项目常用标签 =====
+  "todo-tree.general.tags": ["TODO", "FIXME", "HACK", "XXX", "NOTE", "BUG"],
+  "todo-tree.filtering.excludeGlobs": ["**/target/**", "**/node_modules/**", "indexDir/**"],
+
+  // ===== REST Client（http-demo/）=====
+  "rest-client.environmentVariables": {
+    "$shared": {
+      "localUrl": "http://localhost:8090" // 与 QKnowApplication 默认端口一致
+    }
+  },
+
+  // ===== Markdown（AGENTS.md / README 等）=====
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.tabSize": 2,
+    "files.trimTrailingWhitespace": false // 双空格硬换行不能被裁掉
+  }
+}

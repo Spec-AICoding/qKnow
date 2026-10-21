@@ -1,0 +1,22 @@
+### 01-1 简单 GET 请求（回显参数）
+GET https://postman-echo.com/get?name=qKnow&version=1.0
+
+
+### 01-2 POST 请求（回显 Body）
+POST https://postman-echo.com/post
+Content-Type: application/json
+
+{
+  "module": "qknow-server",
+  "status": "testing"
+}
+
+### 01-3 携带自定义 Header（模拟 token 传递）
+GET https://postman-echo.com/get
+Authorization: Bearer demo-token-123456
+X-Custom-Header: qKnow
+
+### 01-4 变量定义与引用
+@echoUrl = https://postman-echo.com
+
+GET {{echoUrl}}/get?env=demo

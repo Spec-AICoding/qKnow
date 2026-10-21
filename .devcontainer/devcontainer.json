@@ -1,0 +1,40 @@
+{
+  "name": "qKnow Dev",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  "workspaceFolder": "/workspace/qKnow",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace/qKnow,type=bind",
+
+  "runArgs": [
+    "--add-host=host.docker.internal:host-gateway",
+    "--env-file", ".devcontainer/devcontainer.env"
+  ],
+
+  // 中间件连接值（MYSQL_URL / NEO4J_URI / SPRING_DATA_REDIS_HOST）已移到
+  // .devcontainer/devcontainer.env（已被 .gitignore 屏蔽，不进仓库）
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vmware.vscode-spring-boot",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "Vue.volar",
+        "humao.rest-client"
+      ],
+      "settings": {
+        "java.configuration.runtimes": [
+          { "name": "JavaSE-17", "path": "/usr/lib/jvm/java-17-openjdk-amd64", "default": true }
+        ],
+        "maven.executable.path": "/opt/maven/bin/mvn"
+      }
+    }
+  },
+
+  "postCreateCommand": "java -version && mvn -version && node -v && echo 'Dev environment ready'",
+
+  "forwardPorts": [8099]
+}

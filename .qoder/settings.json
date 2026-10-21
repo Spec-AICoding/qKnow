@@ -1,0 +1,90 @@
+{
+  // ===== Qoder Agent 项目共享配置 =====
+  // 作用域：本仓库 + 所有协作者；通过 Git 同步，禁放敏感信息
+  // 优先级：低于 .qoder/settings.local.json，高于 ~/.qoder/settings.json
+
+  // ----- 权限策略（团队统一）-----
+  "permissions": {
+    // 默认行为：未在白名单的操作是否需要人工确认
+    "defaultMode": "ask",
+
+    // 允许直接执行（无需确认）的命令/工具
+    "allow": [
+      "Bash(mvn -v)",
+      "Bash(mvn -pl *:*)",
+      "Bash(npm run eslint:lint)",
+      "Bash(npm run build:prod)",
+      "Read(**)",
+      "Grep(**)",
+      "Glob(**)"
+    ],
+
+    // 完全禁止的命令
+    "deny": [
+      "Bash(rm:*)",
+      "Bash(sudo:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git push --force:*)",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(**/application-prod.yml)"
+    ],
+
+    // 必须二次确认的命令（即使 allow 命中也强制询问）
+    "ask": [
+      "Bash(mvn clean install:*)",
+      "Bash(git commit:*)",
+      "Bash(docker:*)"
+    ]
+  },
+
+  // ----- 项目环境变量（共享）-----
+  "env": {
+    "PROJECT_NAME": "qKnow",
+    "SPRING_PROFILE": "dev",
+    "BACKEND_PORT": "8090"
+    // 注意：密钥/Token 一律放到 settings.local.json，不要写这里
+  },
+
+  // ----- 上下文包含/排除（节省 token）-----
+  "include": [
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "QUICKSTART.md",
+    ".qoder/rules/**"
+  ],
+  "exclude": [
+    "target/**",
+    "**/target/**",
+    "indexDir/**",
+    "upload/**",
+    "node_modules/**",
+    "qknow-ui/dist/**",
+    "**/*.log",
+    "sql/pdman/**"
+  ],
+
+  // ----- 默认模型 / 行为 -----
+  "model": "default", // 团队统一基线，个人可在 local 覆盖
+  "autoCompact": true, // 上下文接近上限时自动压缩
+  "statusLine": false, // 是否启用自定义状态行
+
+  // ----- 插件开关（团队推荐组合）-----
+  "enabledPlugins": {
+    "better-harness@qoder-bundler": true,
+    "security-scan@qoder-bundler": true,
+    "computer-use@qoder-bundler": false
+  },
+
+  // ----- Hooks（项目生命周期钩子，共享）-----
+  "hooks": {
+    // Agent 完成任务后自动跑（示例：提示前端改动后跑 lint）
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "command": "echo '[qKnow] file changed, run lint if frontend'"
+      }
+    ]
+  }
+}
