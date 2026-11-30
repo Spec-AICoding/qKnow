@@ -72,3 +72,12 @@ AGENTS.local.md
 
 # DevContainer 中间件连接地址等敏感 env，不提交
 .devcontainer/devcontainer.env
+
+# 本地中间件连接配置（mysql/redis/neo4j），不提交；模板见 .env.example
+/.env
+
+# Hooks 审计日志，本机产物
+.qoder/hooks/audit.log
+
+# deployment 启停脚本的本机运行产物（pid / stdout 日志），不提交
+deployment/logs/

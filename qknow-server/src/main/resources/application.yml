@@ -79,9 +79,13 @@ spring:
     # 国际化资源文件路径
     basename: i18n/messages
   profiles:
-    active: dev  # 默认激活的环境，可以在启动时覆盖
+    active: dev # 默认激活的环境，可以在启动时覆盖
   config:
     import:
+      # 中间件连接值（mysql/redis/neo4j）从项目根 .env 读取，模板见 .env.example
+      - "optional:file:.env[.properties]"
+      # 兼容以 qknow-server 为工作目录启动（IDE 直接运行）的场景
+      - "optional:file:../.env[.properties]"
       - "application-${spring.profiles.active}.yml"
       - "classpath:application-file-${spring.profiles.active}.yml"
       - "classpath:application-ai-${spring.profiles.active}.yml"
@@ -124,12 +128,12 @@ token:
 
 # MyBatis配置
 # mybatis:
-  # 搜索指定包别名
-  # typeAliasesPackage: tech.qiantong.**.domain
-  # 配置mapper的扫描，找到所有的mapper.xml映射文件
-  # mapperLocations: classpath*:mapper/**/*Mapper.xml
-  # 加载全局的配置文件
-  # configLocation: classpath:mybatis/mybatis-config.xml
+# 搜索指定包别名
+# typeAliasesPackage: tech.qiantong.**.domain
+# 配置mapper的扫描，找到所有的mapper.xml映射文件
+# mapperLocations: classpath*:mapper/**/*Mapper.xml
+# 加载全局的配置文件
+# configLocation: classpath:mybatis/mybatis-config.xml
 
 # MyBatis Plus配置
 mybatis-plus:
@@ -194,27 +198,26 @@ springdoc:
   api-docs:
     path: /v3/api-docs
   group-configs:
-    - group: 'system'
-      paths-to-match: '/**'
+    - group: "system"
+      paths-to-match: "/**"
       packages-to-scan: tech.qiantong.qknow.module.system.controller
-    - group: 'app'
-      paths-to-match: '/**'
+    - group: "app"
+      paths-to-match: "/**"
       packages-to-scan: tech.qiantong.qknow.module.app.controller
-    - group: 'dm'
-      paths-to-match: '/**'
+    - group: "dm"
+      paths-to-match: "/**"
       packages-to-scan: tech.qiantong.qknow.module.dm.controller
-    - group: 'ext'
-      paths-to-match: '/**'
+    - group: "ext"
+      paths-to-match: "/**"
       packages-to-scan: tech.qiantong.qknow.module.ext.controller
-    - group: 'kmc'
-      paths-to-match: '/**'
+    - group: "kmc"
+      paths-to-match: "/**"
       packages-to-scan: tech.qiantong.qknow.module.kmc.controller
 # Swagger 增强配置
 knife4j:
   enable: true
   documents:
-    -
-      group: 2.X版本
+    - group: 2.X版本
       name: 接口签名
       locations: classpath:sign/*
   setting:
@@ -246,5 +249,3 @@ knife4j:
     enable: true
     username: qknow
     password: qknow12313
-
-
