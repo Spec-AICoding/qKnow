@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9996250fb3d970f1a3f57c70f36060e462ce97c5fca57419405db03183a3311a",
+  "claims": [
+    {
+      "id": "claim_07c0f42a0ca04c23863a45630f765f68",
+      "statement": "登录入口为 POST /login，SysLoginController 调用 SysLoginService.login 并返回 token；SysLoginService 内部依次执行验证码校验、前置校验、AuthenticationManager 认证、记录登录信息与 createToken 签发令牌。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/web/service/SysLoginService.java#L99-L148",
+          "version": "repo-lines-v1:sha256:8c9736b4badbfc840ae287da1ef69b929a3ff0f18232a8ad3be365605782c251:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5NGJiMTFlNmM0MTczNmY4Y2QxNGMyYTYxZWJhOTk0ZTM5Mzg3MmQzNTFkYzQyZGM5ZjljYjEwMzMwYzc2MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllZmM5YmQyZWUwNmJkNDZiYWZlOGVmYjA2ZGExZjFjNTkzNzdjMmM1MTM0MDEwYTE2YjEyNDgwNGIwOTcxODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4YWE3NTc0ODkyYmY5NTUwNWM4NjU4NzhhNjk1NTkxNmRhYmZiMzg1ZTQyMWJjMDU0N2MyZDk5YmE1MzRiZGQifQ"
+        },
+        {
+          "resource": "repo://qknow-module-system/qknow-module-system-biz/src/main/java/tech/qiantong/qknow/module/system/controller/admin/system/SysLoginController.java#L69-L75",
+          "version": "repo-lines-v1:sha256:7d0589605e363c1377692ba31c22e7e34a9b01389b28c7d72e0b50149b7b0c84:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjEwN2ZlZDBjMTc4NTFjNjcyNzczOWQxYzNhNDY0ZWFjNGI0NGMwYzAyN2MxNGY3NGExMjIzYTMzYjk4MDI3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ0OTQ1NzY5OTg5NDRhOTFhM2M0ZjM0MzRiNTI4YWJmNDQ1MTU3MjU2OWRiOGI1MmVmMDJlYWU3YjI4MjM2MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzg0NDlkMDcxZThhM2JjNmM3YTE5MDQ4MTg3NWQ2MWRjOGUzMzIwYWQyNDgyMDAxMjMyNzg2OGFhNGU4ZDE2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzk5ODdjNjIyZmRlNGUxZmQzYzE1NzIwOGQ5MWJjZDE2NzdmYjgyYzI5MjFhNTE1ODNlNTZjNDI3ZWIyMTQ0YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a46d4676c1d4e35ad4d5681b9898562",
+      "statement": "认证由 DaoAuthenticationProvider 与 BCryptPasswordEncoder 完成，UserDetailsServiceImpl 在加载用户时校验不存在/已删除/已停用状态，并调用 SysPasswordService.validate 比对密码。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/config/SecurityConfig.java#L91-L98",
+          "version": "repo-lines-v1:sha256:636785a263f49cc3064cabea2dbf86ece41da28e214807df6873875f116620dc:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzVlNTkwNjljM2YzODc3MTllZmVkMjU2YzZjNGJmMjE5Y2NjNGY2ZTRiNDFhYmZkNDQ3NjFkNDU0OTIxNGQwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjMzZWJmMDdhNTY5MzI2MjI0MGQ0ZmU1MWQ2YmJhNTI1NTE1NTYxYTIwOGIyNjc5YjljYzVhY2QzMWE0YzQyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzlkNmQxZjFlOWM3ODcwODg0MThiMDE1YTQ4ZTc3NDZiZDYwOTZmOGQ3MDY5YTg4MWVkNTcwZGYwOGRjNDA2OSJ9"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/web/service/UserDetailsServiceImpl.java#L55-L70",
+          "version": "repo-lines-v1:sha256:1e8e06a2a4da345dc229b6cd965cea1a32a644f39d936a5a5f92bbba3bf1d169:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxMjliMGJlZjUwNzkxODZiYTY5ZTk0MWUwZTdlOGIzODdkYmE0MDM5NzAxZGZkZGI4YjU0OGZiYzk0MDExMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NjY0NGE3M2Y1YWNkYTQxNTg0Mzg3ZjcwYzQ0MjdkNzg0YTdlNDMzZDEwMDY4MDE0YjM3NGY0ZTk3NWFiMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0YWNlYzdiMmY2YWY1NzQxZjhhMzFiYWIzY2ZiZTcyMGFlYjU2NDMzNmU1NzdkYTAyZjY0MTBiYmViZTViZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlMmI5ZTIxZmRjODZmYzJjMmVlNDQ3MjE4NWQ2NzY0NjdiZGQxY2JmMmUyNGI0ZGM2NDRhYjFhYmIzMzI1NDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9fe7b73274164630b7f5fa1a19549af7",
+      "statement": "TokenService 用 UUID 作为会话键写入 JWT 的 LOGIN_USER_KEY，LoginUser 按 token 存入 Redis（过期时间取 token.expireTime 分钟），并在剩余有效期不足 20 分钟时自动刷新。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/web/service/TokenService.java#L133-L146",
+          "version": "repo-lines-v1:sha256:87bfd355f83e9b5b12c8744e0098f47f6ee12b8be53e4d74c0cdb2cfcc7f50e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5MzI2NzhmNWZjYjc3MTIwYzRlMjBkMDNhYTU1YjY5ZjEyMjRmMTg0MTg5YzI0NDhjMDFhNTU2OTYyYTFmOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZjYxZDZiM2QyNmM4NDBmOGVjYmY0MTQ2MDM4ZjQyOGE5YzQ4YTBkMzViM2Y2NTNiYWU5YWYwYzBkNTVhOTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkNDZlMmU1Zjc5MDMwNjlmNzIyMTc5MDBjMDBiYzVmNGI5NThkNGE2ZWMxNTQwOWUwMTg3NTM1MzRiYjMyZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxOGY0NTllM2Y0OTZlMmZhYjllZjc1NmUwOWVjYWNlZmZlNTM2YmNkNjE2MjhmM2Y2YTRkZWIwMDkwMmMyMGQifQ"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/web/service/TokenService.java#L151-L159",
+          "version": "repo-lines-v1:sha256:806c725e6b28a3649b9f8cb4852fc14e012b251404b805836d7f121ad7e1bdac:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTE2NmQ5YjJkN2NhYmE5ZDg5ZGE2ZmJjMzkzMzcwNmYyNmMwYmUyNmZlNWYwNzljYTY3MGMwNzVlMTFkY2UwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTljMjdkMTU1Y2I4NDhlMWNiMDk0MzE2ODRjNzA1NGZkYWI5ZDllM2QzMzc2MWNiN2ZiNjA5YjQ4Yzc2YjVhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWI1NjdmYzI3NjI5MGI5MDk4ZDRkMTNlMTdhMzU1YjY4NmQ0ZDE2ZDYxNDM5OTg5NGVlNjgyODBiOGNmOTNhNyJ9"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/web/service/TokenService.java#L166-L173",
+          "version": "repo-lines-v1:sha256:954b4798ef7d7abcf1aa09595aebad887110e8ceb4d2c884215d24ec0106ac86:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2QwNjljMzE0OTczOTAyNGNiMDE1NDY5Y2RiZGM3MTUyZmYzZGNlNmUzODE0NGVhOGNkNWJkYzNiNmZiNGI4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWExYTE4YWE3NjBkNmMwY2U4MmJmNDBiMDNiNWM0NDFkZTM4NDQ2NWZmYzVjZWYwYmRiOTRkNWY2N2JlZDk5YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWE1NWU2YmVmNjFjMmJkMDU0ZTc2MTdiNmU3ZDQ4MzJmZjlhZmY2MDgyN2M5YzdmNjJkZWE4MGM3MDQ4NTQwOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6acc6809b17a420888d8f14ee7f7a8a3",
+      "statement": "JwtAuthenticationTokenFilter 对每个请求从 Redis 还原 LoginUser、校验并滑动续期，然后写入 SecurityContextHolder；该过滤器在 SecurityConfig 中被注册到 UsernamePasswordAuthenticationFilter 之前。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/config/SecurityConfig.java#L169-L174",
+          "version": "repo-lines-v1:sha256:da9ad4d0b8a94c173ead5a1017f56353d1e2cadb3e53be0017cded44703e1e98:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTVlZjRmMzg2MzExNmIzODE1MjZjYWQ4OTJmN2VhZmYyNjNlMTBhN2EzOWZiNzZkNjVlNGE3ODAxNTMyOWE2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZlOGJhZjc2YjhmMDUxNWRhZjVjZjczMWYxM2JhNDM4MjViMzAzZWNkNzc2NmJkZDY4NmRmY2IxNmI0ODY5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWZjY2VkZWNhNGEwZThjMTc3MmQzZjFhYjgwYjk3ZTNhNzY3YTEzMThjOGU1NjU1YWQwYjY0YThhM2U0MzA5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWRhN2Q3MTQyOWUyNjk0ZmE2NjIyZDA2M2VkOGQ4MzFhNzMxZmI4NDFhODYxNTFjYWZlNmFjZDE4MmI1NmVlMyJ9"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/filter/JwtAuthenticationTokenFilter.java#L49-L59",
+          "version": "repo-lines-v1:sha256:17d9ecff9ff100c128e796d8d9f3d9ac88e5f37319b1a1b06781d1a891661ed1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNmYxMDE3N2Q3MWIxZGI5Mzk2MjE2NDE2ODkyNjNkZWI0NmQ0ZWIxYTk2ZTMxMzE3NTM2MGUwNDc0MTJmYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1ZmE5MzNiYmE3YmE2ZTUzNDI1OTMwNDY2MWYyOWFhYjNlZjdkYTE0ZmQ1NzYyNTM2MDdiM2Y3YzM5ZjQ3MWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzYTlmODI0ZTIwMWM4ZDUwMzk2NjFjNDRiOWI0M2JjYjFhZWY5ZjBmMjFlZjYyZGRjZjU2ZGQ3NWVjZTExMzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dfe0c5281f71450a963da97ae1ea6a22",
+      "statement": "SecurityConfig 采用无状态会话并禁用 CSRF，匿名放行 /login、/register、/captchaImage、静态资源、Swagger、/druid/**、/websocket/**、/oauth2/**、/api/app/** 等路径，其余请求要求认证。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/config/SecurityConfig.java#L119-L167",
+          "version": "repo-lines-v1:sha256:a4a3cd2842c2eab2c773f02dc12830a948088246cfa71614e1f2ecc276f9fa5c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjYzkxMmRjYjk3Y2FhN2M5YmQ5MDkzN2I4YTlkNjRlOTMwY2JlODU0YmJhOTFlNGUxNWU3ZmI2NTZjNmRiOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmNjA3ODI4ZDQxZDU5YjhjM2Y0YmZmOWQ0ZWQyZDRkODYyMzRlOGZmOGE4M2U5OTQ4OGYyMjhjNWQzMzMzZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjODRhZGQ2MmI2ZWJjZDUxNjBiNWViMWFkZTJhZTM5ZmQ2ODhmNDE1MjZiMjNhYTRkYmMwMzUxM2U5YjgxYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5Yjg1NDFlNzVlMTYzOTg1ZmZjYmRiYzdhZWE4MjNhYzQ5MjgyYmQ2MjVjNTgwNWE5MzhkOGMzNTZkZDIyYTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_41ddf6929ddc44cea1a2a86a84577429",
+      "statement": "标注 @Anonymous 的控制器方法或类会在启动时被 PermitAllUrlProperties 扫描，请求路径中的路径变量替换为 * 后加入 permitAll 列表。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/config/properties/PermitAllUrlProperties.java#L54-L78",
+          "version": "repo-lines-v1:sha256:db302d1a520f28b12916a63c6a1089603d63d6aa566e2d9b893530e2a7f9c1e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5Y2E4OTFiZmY3YWMxZjdjZWFhZTQwZWYwNTEwNjZiZTllZmU0N2I0ZTQyODFlODZjMzE5YmUyYzU1ZWJjZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxMDkwNjA0N2U4Mjk4NjFiODI3MmI1MjQyNTk3MzAyYjA2N2E0MjFmMDVmNWI1OTRlZTI0NDQwZmRlNTY1MDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxOGUxMTk0MzBhZDY0ZjcyY2YzYmE3MzIwZDgxODkzNTFkOWQ3NWM1OTRkNWI4Yjc0Mjk0MTU0N2E1ZmVhNTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_763e4362706548adbb7460cefb0c0676",
+      "statement": "PermissionService 以 bean 名 ss 提供 hasPermi/hasAnyPermi/hasRole 等权限判断；权限集合包含 *:*:* 时视为拥有全部权限，而 SysPermissionService 对管理员用户直接授予 *:*:* 与 admin 角色。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/web/service/PermissionService.java#L174-L177",
+          "version": "repo-lines-v1:sha256:570a853383858c77ef94a8954fba9fae126d2523d77b9650d4e8b34a467d4b61:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTE0OTIwNDE0ZjQ3Y2U4NDQxZjlmNmVlNGMzMzkyMTZhNzgxMjBjNzFjMGU0NzFlOWMxYzE1ZjdiYmUyZjQ3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGFmZjAwM2U4YmFkYmE3NTdiOTQ5NDczNzA2NGZkMGNkYWZlNDRmNzFmZDhiOWZmMWUyYzZjNTg0NjBkYTNmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/web/service/PermissionService.java#L31-L58",
+          "version": "repo-lines-v1:sha256:e17e586964d9aaf641b13c0a593b26633ecca5ebcd811f3f003a71be1e01a61b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzYWVmODgyMGUwODRkYmIyZTY3ZjZlZjcyN2Q4Y2VhYTU3MTE3NzUzMTYxNDdkZmIxNmZkYmY1ZTIzZTJhZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2ZGQ4YTI4NjdmYmUzMTE1ZTNhODExMjI2NWY1ODc3NjczZmMzMTNiNDNkMjI3MTFmZjFkYWMzZDgzZjhhOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlMmI5ZTIxZmRjODZmYzJjMmVlNDQ3MjE4NWQ2NzY0NjdiZGQxY2JmMmUyNGI0ZGM2NDRhYjFhYmIzMzI1NDcifQ"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/web/service/SysPermissionService.java#L74-L80",
+          "version": "repo-lines-v1:sha256:985d70ef3d4a198a93392506f8518d040a080a9a6d507f55b7f82a7e918128db:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzYzOWYyOWE5NzhhMzZiYTFmMjgxNzNlNWQwZTE4NjExNmUxNjgyMTUxOWZkYTgxMGYyYzVmYjZmMDBlYTUwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDc3ZGFlZTE2NGRhY2U4NzFiNTc1YzRhZWIyNWIzMTVjY2RkZmZhMGE0ZTNmN2RlZWIxZmZhNGM5MGU5M2FmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWU0ZGJhODdmOTZmMjkxM2ZlOGExYjBiNzE2NDg1NjM2OTg1YWU4Yjg2YjA5N2FiNDQ3MmFiMWNlNmZiNDAyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzE5ZWViMTFlZjQwNWQ3NjkyY2UzZDk5YTlhOTUwNjUyZDYwNmJiYzg4ZmVmODAwYWRkMmU2NWNmM2MxMDhkZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_73fd5a0226fa47ccb2b6a570bb72f60d",
+      "statement": "登录失败锁定由 SysPasswordService 与 Redis 计数实现：user.password.maxRetryCount 默认 5 次、lockTime 默认 10 分钟，超限抛出 UserPasswordRetryLimitExceedException。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/web/service/SysPasswordService.java#L61-L80",
+          "version": "repo-lines-v1:sha256:1e37f3d457b6783ef03c4b051b4ce1aa2756e7a4e2f2cfd38e9df12ae1d17c3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjMGZhNDYzMzlmYTkwYThiMDlmMzNhZWViYzYxOGE3MDdmMDIwYTNiMjk0YzNhNDVmZDZmOTQwNjU2NjQwZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2OTgyNTE3OTI0ZmU4ZDNlMTU2NjcxMTViMWY1YTIwMThlMGQ1NWNlNWEwMDFiMWUyZDVlMzFiOGIyNDEyMmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxMmY4NDUyMzg2YWI0MDFhMjY4N2RlYzhkNTk0NWIyYjRkMThiYzdlMWQ3MWIxNGY3NmE5NjFhNzdmMTdjMjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxOTc5YmJkNWZjYTMwNWIxNzExZWZiY2JhZGNkYmM3ZWJiM2YwMjI1ZGVkOGMyZTFmZDdmZDA0Mjc3ZGFjYmEifQ"
+        },
+        {
+          "resource": "repo://qknow-server/src/main/resources/application.yml#L57-L64",
+          "version": "repo-lines-v1:sha256:5f30c67d5f8e3d6b4d6331b9d46eb46d01f9fa0023ea6c49e98e8590b941ee0e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzhkMGNmMjFkMjg0MzA1OTM4ZWQyMjdiMzc5M2ZiNzlhMzJkOGIxY2I1NmNlOTM1ODdhYWRlZDg3OTQwOTNhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE2ZDRiMDM4MTRmYmE0ZjZhODUyY2Q1NzE1OTFiOGMwZjA2NWZmOWE3MDUyMjc3YzZiZGUyOTViYjEwYjlhMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2QxYmIwMWVkNGRlZWY0ZTcxYzhjOGNhM2VjNTA5ZTM0ODcxYjM2NThmODJkMWRkODIzYjAyNmYyMjhhM2RkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWI1MzhlYTdkNjcyM2E5NDc3MDJkMDdhN2IxMTE0YTZmN2IyYzY0YjRmYjEwMTNjMGQyNTA4NzY5N2U4NDI1YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_aac4d4c9ec154c558b3145cf195a41ab",
+      "statement": "GET /getInfo 返回 user、roles、permissions，GET /getRouters 返回菜单树构建的 RouterVo 列表，供前端生成动态路由与侧边栏。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-system/qknow-module-system-api/src/main/java/tech/qiantong/qknow/module/system/service/impl/SysMenuServiceImpl.java#L183-L206",
+          "version": "repo-lines-v1:sha256:66ea9454db7daa2366246494ea187423e7e6ddadf094b728d84a46317eb2356c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmYWI4NGQ1MWY5MWQwYzJlZjhjNDRlMTc4NjA3OWI3YmJlY2E0NjljZGNiMmYxZDU0OGI2NmVkOWE0N2IxODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1ZmFkNmRkOTY1NjVjMzg4ZTVmYTBiZjg3NDI3MTY5ZDRiODVlNTIwNjczY2JiZDBhNjhmZjAxODFiYjkxZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzNzEwNzVlYzJkODM1OTI2Yzg1ZmRhZDRlZjcyMmNhNmIyMjFmODJjNmFiNjViMDhmNGM0NGVhYzJhYTRmNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwNDJjMDg4NzkxMTA0YzAwODAxYTgwNzg4ZmE4Y2Q0ZDAyNzQwMjAzNzZhZjliNjdlN2I4NjYxOWVjYTY4NzEifQ"
+        },
+        {
+          "resource": "repo://qknow-module-system/qknow-module-system-biz/src/main/java/tech/qiantong/qknow/module/system/controller/admin/system/SysLoginController.java#L109-L134",
+          "version": "repo-lines-v1:sha256:ef55c7eac035bb6bf4a12c7d4df24c7131e23b32331c412b38a720a9ba145806:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0NWQyY2FkMWFjN2FjYzlmODE3Y2QzODEwYjk0OGVhYWMzYWRhMzY1MGRhMTVkYTZjM2Y2NTU4MTA1YTEzZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0NjMyOTBjNTkyMzRlYjFhYzcwMzZmOTk3NWYwMWZiYjYwN2Q4YTRjMWM0NDNmMGM2MjNmOTkzNmIxYzJjZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_57ef771899f244b89e4d008ab55aa6d6",
+      "statement": "前端把 token 存在 Cookie Admin-Token 中，请求拦截器统一附加 Authorization: Bearer 头；收到 401 时弹窗提示会话过期并在确认后调用 logOut 清理。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/utils/auth.js#L19-L33",
+          "version": "repo-lines-v1:sha256:bac2cbae35503993f58f673bc6ed7bd74b5f44de8521e4380312507f644256fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyZWQxYWU1MTgwYTg0OTUzZjMwZDE4OThmN2I4MDhiNzk2YmQyZmJhYTkzODY1ZTg3MzQ5MjA1YTU2M2I1MmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlMTRkNjQxYTc0MTgzOTI0YmFhYWE4OTIyZmMyMzkwZjI5OTVhNDNiZjZlZjVhZDAxZjgwNjQ4YjRlNzk3MGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://qknow-ui/src/utils/request.js#L129-L149",
+          "version": "repo-lines-v1:sha256:72e4c0caa68a0c9f0a0bf2ca080cd61f73b75938374ca99fe8e7a8d440f5afa3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwMWM1MDQ0MzJkOTliOGU4NTA5NzAyODZmODMxZmFkZTdjOWViNGVjMWIwMTVjNWM0YTdlYzFlMTlkZmY2NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkY2MwM2IyZThlODllM2ExMjY5NjYzNjI4NDc4MjFmMmZjNjQwYjYwN2Q1ZDY5NDE2ZWJiYjBiODczMzcyMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjOTBmNThiMWEzYzZmYjkzMjA3YjRjYmE5ZjA1OGEzNmEyYzIxMWJmZGYyYjZjMTNhZjY1OTlkYjlkZjRjMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1ZWQ4MDY0YzljMGVhMjliYTc0OWI2ZDBkZjYzZTU4NWVjMDliZjNlZmY2NWU5MWY2Y2U1NDM3NjlmYzRmZTEifQ"
+        },
+        {
+          "resource": "repo://qknow-ui/src/utils/request.js#L50-L51",
+          "version": "repo-lines-v1:sha256:cb98a0e871a3fc0846d52bda45ef7ebf9c68cbc18069e9e05aa556b13a05e4b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdkNTE2NTIyYmRkYjk3NzEzMGY3YTZiYmQzZmZmMTIxYTcxYTM5ZTAzYjA4MjliYTBhNTEyYTlkMTgxOTMyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE4ZjcyOTc3MDQ1NDc2ZWZiYmEzYTU3YWIwZjI3ZDQ1ZjU0ZTRmODBmMGYzN2EyMzZiY2UzMjMyMTNmZTM2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjM3NTcxY2QwYzZjZmExMzY0ODZhOWEwNmNkOTI1MzFhYTM5MzljY2Q1MzI2YzM5YTU2NzQ3MmZhODQzNWJiZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTdlMTc3YTBmZjc4NDQ5N2U4NzAyYzc3MGYxMzdjN2E1OTQzNDgyN2JiMDQyMjEzNWY0Y2ZmZDY3MGIzNWEyNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d3a78049bad41adb0aa385d7f7cc8eb",
+      "statement": "前端路由守卫白名单为 /login、/register、/sso/login、/sso、/app/graphExploration/2；有 token 时先 getInfo 再 generateRoutes 并逐条 addRoute，无 token 且为 SSO 模式时跳转 oauth2/authorize。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/permission.js#L42-L115",
+          "version": "repo-lines-v1:sha256:f4d19cfb82c8e0b6efc4548813d437ee9c156916443be0fbf71b01c587a70d95:eyJzZWxlY3RlZExpbmVDb3VudCI6NzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwOTczNWVmOWY2YTQ5OWM4MjczOWFjN2NlMjBmMGViNzI5MmUzMGNmNWZlMGU0MGM0YzM3NGMwYmVjN2NjZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlMDY1N2VlMmFkMWMxYTkxNWZhYjVhYjg3MWE2Mjc3NDg4ZDEyMzA5Nzg3MGNjMmQ1MDFjMjA2MTIwZDBiZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkMjhjZWM5NDZkMzJhYzk1ZWQ5MWI3MTk5NGU1NDhjNWUyYWJjN2RjZTY4N2Q2ODVmNjRkYWVjMDE4M2YxYzcifQ"
+        },
+        {
+          "resource": "repo://qknow-ui/src/store/system/permission.js#L51-L61",
+          "version": "repo-lines-v1:sha256:607cbfdd6109bd8fa1e63393bde704bc1d45a8af934034a3003c498aa598c6d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhZjUxOTMxNGU5MDU5NWRkZjhmNzNmYTkwMzQ4NDA5NTlhMWM2ZmNlMTIxODdlM2E3Zjk0N2IyM2E3ZDQyNTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZDkzZjlmNWZlOTkxMzczZmQwNTBiYTUxMTFhZTQxM2VlNTMxNzQ1MjdhMGU4NGZhMTk0MTY1NWFkNzFhOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjMThlNTEzOTk5Nzg5OGQzOGZkNDc2ZWI3MzE3MDk4YWEyZjhiOTBiOTkwMzdhMDYyMzAyODU3OGY4M2FjMjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2NTg5ODE5NzkzMTFiNDEwZTk1MmJhZThiZGM2OTljOWFhZDFiYzZkZDg2MjU0MDFlN2U5N2E3ZDYyODEwNDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a2db7a39d4124959ab839f89ed83eafe",
+      "statement": "数据权限由 @DataScope 与 DataScopeAspect 实现，支持全部/自定义/本部门/本部门及以下/仅本人五种范围，切面在 @Before 中把范围 SQL 片段写入参数的 params.dataScope 供 Mapper XML 拼接。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/aspectj/DataScopeAspect.java#L51-L96",
+          "version": "repo-lines-v1:sha256:e18d0486ee3d17d8fc5390a5835761f7f014b6148dc27a9112b08955e7427165:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmM2UzZDYxOTYxM2IwNjNlMGFlMzRmNWZlNjhhNDQzOWVjNDg1MTk1ZjI3ODI3MTQ4ZTM1MTBlNTZiZDIxYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3ZGVjMGM5MTIyN2VkYTczZTBjNmQ0NTg1MDE3NjE2YWE4Nzc0MDk3ZWFkMDVhNzJkNmVkNjc5NGVkZDc0ZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmOWUyMThiYjczYWNhMDRiYzMyNjgxMjcyZGUxN2VkOTNkMGJiZTQ1YjdhYzNkMTE3ZmRhMzNjOWIwOGRlODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjNjA2M2UwODAzNjI1ZTc0OWYyY2M4MDlmZGQxZTZhNTYzNWUwNTYyZmU3ZTY2ZTM1ODE2MTUzNjMwNWQxMDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf70c52146244cdb888ce361b70fbc05",
+      "statement": "XSS 防护由 FilterConfig 在 xss.enabled=true 时注册的 XssFilter 承担，注册优先级为最高，并按 xss.urlPatterns 生效、xss.excludes 排除。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-common/src/main/java/tech/qiantong/qknow/common/filter/XssFilter.java#L40-L45",
+          "version": "repo-lines-v1:sha256:d458902c3db2c66c177bcc86df6de8dc8df15b4e19eaa8e5aac7a9825ac9cc7e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2E1ZmI4Y2Y4MTVkMjQ0NWM3OTAwNzU5ZjFiYWNlZDYzODE0YWIyNjhkNTcwMWQzNGFhNTI1YzhjMGM2ODU5YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTc1ZTljYzE0NDg0MjE1ZmJlYzA5NmFiZjE1NzM5NzkwOTllNTRkOGE1YTVhYzVkZDQzZjliNTAyYTAwYjMwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTc5ODcxNzg3NjRiM2I0NDY1YWUyNGUwYTUzMjAzYTY4ZTc4M2EyNWUzMDhjMzY4MWZlYjdmNWI1NDk1NGFjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmUzNTU3OWM4N2IzNTczYjdiMWRkN2M2ZTBiNjc0NmQxYjM3NmRlYzRkMTA2NTE0MjM5ZjFhMmI2MTgxODhhMiJ9"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-config/src/main/java/tech/qiantong/qknow/config/FilterConfig.java#L49-L57",
+          "version": "repo-lines-v1:sha256:7be6228aa9ffc2a5bb01a5a5ce350ffc066f426fdeea0e74351019631c990350:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGFiOGEzMDY2Y2M0N2UyOTcyZDE0MGY2NWZjZWY1NDY4YTMwODRkOTgzOTM1ZmRlMTdlYjE0YTM0MWQ3OTU5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTEyNTcwNmJmMDI1Nzc5MDYxMDVhZjYxYjFjZjJjM2MzZmZkMDRlODAxNDVlYmQ4MmQxMmViZGM4YWUxZTAyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDIzYzE3YzI3OTExYTg3MTk5NGE2OWJjYmUyMjZlZjQ2Yzg5MmNkMzY2MjliYjc3MTk3OGQ0NmE5M2Y5OWRlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGYxOGU5ZTIzMWRiMDlmNWVhOWE2Nzc2NDFmYTA2MmRmNzRiN2UzODA0NzFmZGIyZmNmYTQ1NWEwMTM1MjU4MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b9cfa0e5b16d4bcc86b6882ff3f08d64",
+      "statement": "RepeatSubmitInterceptor 注册在 /** 路径上，为 @RepeatSubmit 标注的接口提供重复提交拦截；@RateLimiter 则由 RateLimiterAspect 通过 Redis 脚本按 count/time 限流。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-config/src/main/java/tech/qiantong/qknow/config/ResourcesConfig.java#L96-L98",
+          "version": "repo-lines-v1:sha256:7f9f8a2710b0b139546fd5854ed050538c3b33c904999b3a9d9b5666d6c765c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWVlNjQ4NWUwZTNkZWZhNWMzZTIxZTdkOWMyYjBjNDcwNWZjNGVjNGUyZmJkYWNmYzMwMWNmMGE0MGUzZWQwMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQyNWRiNDc2ZDI0MDE2NzUwN2QzYjI2M2Q5NGJjN2Y5OTgxNTE0MzA1ZmNkNTM1NmRjZGM2MzlmNGUxNDgxNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjhiNWY1YmJmNGJmMThjYTc3Y2JjZmIzOTY5YjJkMzFlNjllMzBiMjMzNWVlMDJjMWNhODkxODkzYzlkZmUzNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWUyYjllMjFmZGM4NmZjMmMyZWU0NDcyMTg1ZDY3NjQ2N2JkZDFjYmYyZTI0YjRkYzY0NGFiMWFiYjMzMjU0NyJ9"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/aspectj/RateLimiterAspect.java#L67-L82",
+          "version": "repo-lines-v1:sha256:fbb1aa8400231b895e940bec88cf92f3471d56c41e3889014e4885c1043437a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiMDg4NWUzYjk3YWZkNjg1N2U4YzY3NzM1NDRjYTNlNzZmZGVhZmNjYzQ3OWI5ZGI4ZDA1MTA2MzYxMDU5M2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3NzcwNDU5YTljNDAwZWE5NmM3ZDU2OGE2ZWE5OTFmNDIyNzBiYjFjZDJlNzIxYjFmNWI1ZWNmMjExOGZkNzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjOTZmZmJmOTlmZmRkN2Y1NGM5NTNlZWJlOGE3YmU2NWRlNjlmMmZkZTU0OTUzYWUzMDFlMDg2ZTQ4MTZjNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4ZGY4OTRmNmU0YTcwY2JjM2JkOGU5N2IzMmRkZmM3ZmEwMDYxM2YwMzdjOWMxYzk2NTNjNTJhYTRjNDA4M2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad697e9e278d460b89e1ae316db74259",
+      "statement": "GlobalExceptionHandler 对 AccessDeniedException 返回 403「没有权限，请联系管理员授权」，对 ServiceException 保留自定义 code，其余 RuntimeException/Exception 兜底返回异常消息。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/web/exception/GlobalExceptionHandler.java#L126-L132",
+          "version": "repo-lines-v1:sha256:be4973da3587bfc0bc5b7960c6d4d9143a499642a24ce9d9b7850a5c0caf3ba5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDVkYWZkNjVkOGFkOWU5ZmE2NTllZGU2OTlhNDI2MTFlNDc3NTdjZjBiMzQzZjNjMTFhNWQzYTVkZWJlYzY5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTMzYTczNzEzMDc5NWY5MDg1OGJhZjIyMjk1MTRkNGRlNjlhZjljMjFjZjMzYzYyYTA1NmQ0MzQzYTQ0ZmMxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzllZjUwMTI2N2YyZTBhNzE1ODI1NjBkNTc4MGI1YjcwZDBiNDc5NmUyODU1ZWQ2MDY4Njc5MTI2YWZkMmEyZCJ9"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/web/exception/GlobalExceptionHandler.java#L54-L60",
+          "version": "repo-lines-v1:sha256:53e20ef8ebbe6a44d84ac17e3fb7c0d0840da67465507252e6e77dca87db30f7:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQ4MTExYzVlZmZmMGE1YzAwZmQ4YmRkMzJjYzE2MTVkNzYzYmY4NjU0ZThmMjE5Njg0ZGUxYjhlZGQ2OGExZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTk1NThiOTllYzQyMGU2ZDIzMzllZDk4ZTQ1NWY3OGEzODI4NzVkYzdhOTY3NmVkYTZjMzQwOTEwNWRmNjBiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTJlZTBkMmRkMWNmNmNhZmY2OGZhNTZkN2E2YzI5MWFhMTZjNWZmYzU5N2Y5ZWVhZDZjODQ1MDE4NWNhZjk3NSJ9"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/web/exception/GlobalExceptionHandler.java#L77-L83",
+          "version": "repo-lines-v1:sha256:61c741781c863c7dffab106bd05f0b21c607e345f600d767a0f02740b1adbf00:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI1Mjc4YmFlNWNhMDZhOWNiZDZhMjMyYmQyOTcxZGU3NDg5NTA2NTQ1YTU5YmFlNDBmZmMwMzYzM2NlMmMyMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDg5ZjFmZDc1NWM0NmI0NDE2YjIxNGIzN2E2N2ViZGZlMzQwNDEwNzM1ZTY2OTUyZTJlODZiMWM5OTZjYzFlNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWE0YmRhN2RjOWNlMmIyYjk5OGFjOTk4OGRiMjhiN2NkNzkwNDUzYzYwNTVhMjgyMmI3NDdkMTcyNTNhZmViNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_30d00922886e4e5e9e2ff5ea79ee8b25",
+      "statement": "SysLoginService 读取 ${user.password.universalPassword}，当配置非空且输入口令与之相等时会跳过 AuthenticationManager 直接按用户名签发令牌；application.yml 中该项默认留空。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/web/service/SysLoginService.java#L85-L122",
+          "version": "repo-lines-v1:sha256:26e268db505e6ee7dd023744fd28b805d06f91518d2b0191f2a26930d60f4e92:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhMWRmOGMxMDFmNmM3ZDEyZmRlOWIwYTA0YWFiOTJiMjljYmViY2FkMjE1ZTNmYWY1ZDI5NzhmZDYxNWU4ODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0OGJlOWQxNTY1NWE1NWYzNWFjNDhmNGQ4YTEzNzhhNGE4ODE3N2IzMjExN2NjZjczNzFjZGM0N2U5Y2EwMTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmNjFkZjY0OGFlNDIxYTIzN2JhZWY2NzQxMTNiNDJlNGFlMGQ1NDBjNTVmNjRhOTY2YWRmZjE4MTViZWFiNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkNzYzNjNjMGU4YWE2OTNkZjJjMTIyMzFiYmZiNDI4OTI4ZmRlZTVlYjg0ZDVmZGQzNDczYmEyODE0Y2E1ZGMifQ"
+        },
+        {
+          "resource": "repo://qknow-server/src/main/resources/application.yml#L62-L64",
+          "version": "repo-lines-v1:sha256:ca85f14648e44f12e15b3ec7d8a7ca38583b30448674ceb5f073912aac866c89:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmVkZDBmMDk5YjdkMmZmNGFjN2U0OWJlYzE3NjJiMDE1ZWIyZTljMzM5ZTgwY2EwZGU1ZjY4YWRiZWJlZDBhZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE2ZDRiMDM4MTRmYmE0ZjZhODUyY2Q1NzE1OTFiOGMwZjA2NWZmOWE3MDUyMjc3YzZiZGUyOTViYjEwYjlhMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjZmOTU3ZTJmNDE4OWNiZjM0ODBhNDA2NjQ5ZGI5M2IxNmI3NTYyZjUyZjcyZTQyZGMwMWRiMGQ4ZTllMjM2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWI1MzhlYTdkNjcyM2E5NDc3MDJkMDdhN2IxMTE0YTZmN2IyYzY0YjRmYjEwMTNjMGQyNTA4NzY5N2U4NDI1YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c3607730f354fa984f5e79c8e8a54d0",
+      "statement": "登出由 /logout 触发 LogoutSuccessHandlerImpl：删除 Redis 中的 LoginUser、异步记录登出日志，并返回成功消息。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/handle/LogoutSuccessHandlerImpl.java#L57-L69",
+          "version": "repo-lines-v1:sha256:f9f167d0c9ba89bb9480e491291a230d4dcd1e36c8178faffb3a345448662e84:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzMTk0YjRhNjMwMTE2NWRlYWViNTAzMzVkMzdiMWM2MWU3NGI4YmRlZTNhMzJlMjZiZDNhZDAyNDljZjY0NDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwNzcxMjgwMmMyZmRkZGE2NDJkYTRiZjIwZDVjZGQyNjY1NDc2YTIwMzk2MDIxY2QwZmJjYTVhYTAzZDdlMmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjZWMyYjU3MDM1MTAwYzVkYjU1MDYwNDUzYjMzZjdmODQzMDFjODFjNjFmOTA0NGVhODYwN2JhZTAxZGU1NGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTRkMDJhODEyMTk0NGQxNzZkMjY1ZTliYjljYzU5ZjZhYjg5MGJjYWRmOGFlZmRlYmRiYmI0ZjJlYTg0NDQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-21T15:52:08.469Z"
+  }
+}

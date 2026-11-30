@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:8dc602fd11edc9db88dd59fda67dab908d0582df600ba3e2579b28c658a626c0",
+  "claims": [
+    {
+      "id": "claim_dbdae94006514671b4b43f66565248da",
+      "statement": "qKnow 的模型接入分为业务层 qknow-module-ai（模型与 API Key 管理、模型字典）与框架层 qknow-framework/qknow-ai（按平台构造 ChatModel/ChatClient、Embedding 与 Weaviate 向量库）。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-ai/src/main/java/tech/qiantong/qknow/ai/service/impl/ChatClientServiceImpl.java#L31-L50",
+          "version": "repo-lines-v1:sha256:69105b3d7250a252a5869da99c9fbfc8c6cf86debe40dba2e5fa69fc70a94a47:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMzM2YzQyYjJmNTIwN2I3NzVlNTBhOGRhY2UyZDZkMTViMjZmNjFlOGNkYTJjYTRkNDNmY2U0YWU0ODQ0ZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1ZWZiNTM5ODc5M2U3N2VhN2JjYWFkY2RmNmZjOTI1NWEwNzFjZDVmZTlhYzgzYjg1MDgzYzlkNDA1YzU4MTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://qknow-module-ai/qknow-module-ai-biz/src/main/java/tech/qiantong/qknow/module/ai/controller/admin/modelMarket/AiModelController.java#L47-L91",
+          "version": "repo-lines-v1:sha256:41d81422b8e7c270624b8750e3aa7f0f1fb1b4f209f027082e49da49bd699a62:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlYzNjNjkwMDQ4ZTgwZWFjOGE2MmEzZGMwNDZiNTQ5ODA0M2VkNTM4YzlhMTFjZjUxZWM4OGU1MWRjYTczNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyMTE0YzAwZjJmZWNhNzY4MWMwZmIzOGZlMzkyYTQwZGZkY2FhZTA2OWIzYjZmMDA3OTFiMDNkYjFjNzhhZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwNGY4OWZjMGVjOThjOTgyNDE4M2U3OTVkM2VkZDE5ZTkzMGY3YmM0NzFmOTAxMmFhM2Q1MDNiZTJmODk3NGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad3b189b11d748d7b4af01e1321795e0",
+      "statement": "AiModelController 暴露 /ai/model 下的新增、删除、启停、分页与模型字典接口，写操作受 ai:modelMarket:key:edit 权限点保护。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-ai/qknow-module-ai-biz/src/main/java/tech/qiantong/qknow/module/ai/controller/admin/modelMarket/AiModelController.java#L47-L91",
+          "version": "repo-lines-v1:sha256:41d81422b8e7c270624b8750e3aa7f0f1fb1b4f209f027082e49da49bd699a62:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlYzNjNjkwMDQ4ZTgwZWFjOGE2MmEzZGMwNDZiNTQ5ODA0M2VkNTM4YzlhMTFjZjUxZWM4OGU1MWRjYTczNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyMTE0YzAwZjJmZWNhNzY4MWMwZmIzOGZlMzkyYTQwZGZkY2FhZTA2OWIzYjZmMDA3OTFiMDNkYjFjNzhhZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwNGY4OWZjMGVjOThjOTgyNDE4M2U3OTVkM2VkZDE5ZTkzMGY3YmM0NzFmOTAxMmFhM2Q1MDNiZTJmODk3NGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c62dfb41d444557b6ba286c6fb88984",
+      "statement": "ChatClientServiceImpl 通过 IChatModelService 按平台构造 Spring AI ChatClient。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-ai/src/main/java/tech/qiantong/qknow/ai/service/impl/ChatClientServiceImpl.java#L31-L50",
+          "version": "repo-lines-v1:sha256:69105b3d7250a252a5869da99c9fbfc8c6cf86debe40dba2e5fa69fc70a94a47:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMzM2YzQyYjJmNTIwN2I3NzVlNTBhOGRhY2UyZDZkMTViMjZmNjFlOGNkYTJjYTRkNDNmY2U0YWU0ODQ0ZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1ZWZiNTM5ODc5M2U3N2VhN2JjYWFkY2RmNmZjOTI1NWEwNzFjZDVmZTlhYzgzYjg1MDgzYzlkNDA1YzU4MTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bf207bbae65945f99525b288b88647bd",
+      "statement": "ChatModelServiceImpl 实际只实现 OPENAI、TONG_YI、OLLAMA、DEEP_SEEK 四个平台分支，其它平台抛出 ServiceException。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-ai/src/main/java/tech/qiantong/qknow/ai/service/impl/ChatModelServiceImpl.java#L65-L76",
+          "version": "repo-lines-v1:sha256:68c2a2de3f0fb4692b26bac6ebda38dbca987f100701483200be3393bd418971:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxOGFkZTc2ZjRlYzZjNDJiODlkNTlmMDY2MGQxYjlhYjg3ZWQyNGJjODExZjEzMjRlZTJkZjA3NzU3MWU3NmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzMDcwOWU4NzYwMDkxYmVkODRhMDVkNGIzYjNlNmUyNjc2NGQzNjE1ZmYwMjM1NmQzNzc3ZjYwMzUzMjQ2ODYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_798082927fae4a398df975fdb6022e29",
+      "statement": "AiPlatformEnum 定义平台清单并通过 validatePlatform 对非法平台抛出 IllegalArgumentException。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-ai/src/main/java/tech/qiantong/qknow/ai/enums/model/AiPlatformEnum.java#L33-L97",
+          "version": "repo-lines-v1:sha256:0a43c98ea340393360836a06aa64429eaa3bf60054b30e1e7fead59727975809:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlZDMwYWQyYTM3OWJiMjk3ZjcxODRkZTQ5Y2NjMjc3YWUxNWE1NWJlNWRkNmUwNzFkZDg0ZWFlNzEzNTQ3NGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlMzU0YmM4ODkyNDA1ZTIzMmNmNjkyOTI3MDdmZmJiZDkzMWY3MWE1YjdkMTBiNzRhYjUyZGNiYjE2YTQ3NTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3ZDllMDE1YzU0ZjhlYjU3YWNmNWExNmRhMTNiMDE2OWU4NjMyZGRjNTgyYjZhNTFiMTNkZmNlNTY3ZDIyYWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4528a26edff54a2ca39dfdbe08c0e56f",
+      "statement": "AiModelTypeEnum 将模型类型分为对话、图片、语音、视频、向量、重排序六类。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-ai/src/main/java/tech/qiantong/qknow/ai/enums/model/AiModelTypeEnum.java#L33-L51",
+          "version": "repo-lines-v1:sha256:19df792b32693da86675f0cbb29f5f0d81abed84ac005287300153191127fbac:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2Nzc2YTUyODA1Y2U5NDhmMjY4YTVlMzdiZjJkZWU2YzlkYzllZmRjNGIzMzUwN2I1MWE4ODM5N2E5ZWQ1ZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5YzQ0NjZmNWFkYWQwMmI1MDZhM2M4N2Q2M2RjM2NkYmU1YThlODIyZTczNmM5NTFkZDgwZDY3NzJkMzAzM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5MDY0NzY2NjRmODBhNjljYjUzN2FiMDExNGMxOWQ4ODViMGQxMDFmYzAzY2FiYjI2ZDRjNGExMWJhYTZlZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjN2Q0NzkzZWI4YmVkMTUyODljYjU4NjM3N2U5ZDM1OTcyODMyMGY3MTBhMzA2ZGVlOWI3YzQwNWYwOTBlNmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_de14f70df23747f4b61a281714ce645a",
+      "statement": "VectorStoreServiceImpl 使用 WeaviateVectorStore 构建向量库，并注册 knowledgeBaseId、documentId、segmentId 作为可过滤的元数据字段。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-ai/src/main/java/tech/qiantong/qknow/ai/service/impl/VectorStoreServiceImpl.java#L54-L68",
+          "version": "repo-lines-v1:sha256:0febad8daece6f0e1affd4d87cd351c79cc8eba0563cdfe3c97466809178fcfe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzOTBhZDc3ZTczMjc5YWVhZWIxYzQ4ZjlhNGQwMTRjNTg1MWE2NWM1YmRkYjFjZWExNTFiYzY2ZjIyYTQ2NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMzc4NWU5MzM0NTBhYzY5YmY5ZDlmZjA5MWFlNTExOGU1MjVkZTA2ZWZiODA2N2NjNmY1YWI1MDA4NDAzODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTRkMDJhODEyMTk0NGQxNzZkMjY1ZTliYjljYzU5ZjZhYjg5MGJjYWRmOGFlZmRlYmRiYmI0ZjJlYTg0NDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_70da6cd517c64212a9e8f7efa9ca0c33",
+      "statement": "WeaviateConfig 从 weaviate.scheme/host/apiKey 配置构建 WeaviateClient，apiKey 非空时附加 Bearer 认证头。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-ai/src/main/java/tech/qiantong/qknow/ai/config/WeaviateConfig.java#L37-L58",
+          "version": "repo-lines-v1:sha256:d4bfa0135abc7a43c0d0edd95268c614020a7771b81cd8531567c28aa4feb673:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3OTQ1N2Y1ZTQzNjRiMGM0ZDRiNTg4MTlmZDdjOGFjNjQ0MmIzNmFjYzdiNjNhZmRlZjA5NmFhM2U5ZTA3MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1YzM5MWRmNThjYzNhMTQ1YjI3M2ZiNjc5OTUyM2NjYmVhZGFmZWE1MzNlNjIyMGYyOWRlNzhiOGMxNmMwMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-21T15:52:08.469Z"
+  }
+}

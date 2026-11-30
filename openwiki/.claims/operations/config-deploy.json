@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c73b8a085121d08c3abff19a1b6d772ef5cf36f343e1feb8f9d0e9dc97d3ad3d",
+  "claims": [
+    {
+      "id": "claim_c4c90222f3e6491f920d4de6d29e6123",
+      "statement": "application.yml 通过 spring.config.import 引入十一个配置源：先是 optional:file:.env 与 optional:file:../.env 两个可选 .env，再依次是 application-${spring.profiles.active}.yml 以及 file、ai、system、ext、neo4j、graph、kmc、thirdparty 八个 classpath 模块配置。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/src/main/resources/application.yml#L83-L99",
+          "version": "repo-lines-v1:sha256:b6f1b0edb1d3a89f199add5675a0c44025ed1dd4aa3d3522e17d57c5813ae84f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzYjU1MGJmOTFlZTQzMjZlYWRjMjc0NTc4NDgxYzQ4MmQ3NjgxMDA2NjhkMzNjMWIyNTFmYzgyYzJkZTkzM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0YjhiZTM5NjAxMzM2OTNkMzQ3ZGEzOTQ2YmNjNWQxN2I4ZGE1YWY1YzcwNjVjYTliMjBlYmVjZGI4MTk2OGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyZjIxMDQ3OGY4M2E4YjIxMWE3ZmVjZTJhMTljNjUzYTYxOTM0MDA5Mjk3ODRjYzgyMTEyNjJiZjIzZTQ0Y2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhZTA4ZWYwMzMzODJiZWYyNzFkMjlmYWQ1ZGRlNjM4NjMyNzFiNzlmOTdhNTU5MmM1YjIwYmJjZjUyYTc3YWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3cf64e573c8e4a9795e0ffcee25c097f",
+      "statement": "前两个 .env 配置源带 optional: 前缀，缺失时 Spring 会静默跳过，占位符解析为空字符串而不是启动即失败。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/src/main/resources/application.yml#L83-L99",
+          "version": "repo-lines-v1:sha256:b6f1b0edb1d3a89f199add5675a0c44025ed1dd4aa3d3522e17d57c5813ae84f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzYjU1MGJmOTFlZTQzMjZlYWRjMjc0NTc4NDgxYzQ4MmQ3NjgxMDA2NjhkMzNjMWIyNTFmYzgyYzJkZTkzM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0YjhiZTM5NjAxMzM2OTNkMzQ3ZGEzOTQ2YmNjNWQxN2I4ZGE1YWY1YzcwNjVjYTliMjBlYmVjZGI4MTk2OGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyZjIxMDQ3OGY4M2E4YjIxMWE3ZmVjZTJhMTljNjUzYTYxOTM0MDA5Mjk3ODRjYzgyMTEyNjJiZjIzZTQ0Y2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhZTA4ZWYwMzMzODJiZWYyNzFkMjlmYWQ1ZGRlNjM4NjMyNzFiNzlmOTdhNTU5MmM1YjIwYmJjZjUyYTc3YWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a3530efb4be40e1856fb85bfd03a1b8",
+      "statement": "spring.profiles.active 默认值为 dev，启动脚本与容器再通过 -Dspring.profiles.active 覆盖为 dev 或 prod。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/src/main/resources/application.yml#L81-L82",
+          "version": "repo-lines-v1:sha256:3d8871f5f038bccdf85932a5e2b92d63de0df79d33c8a7b414e7a9477791fe45:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQxN2Y5Y2RjOGQ1NTZlYjZkOTUyOWE2NTY1NWI4YmY4ZjUwMjllMTM3YzJmZTMwMDIzYmVmZmJkNzQzMzYyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJhYTY4YTYxOTQ2NTBlNGIyMGFkNDMwODRkM2U5MTk5NWNlNzAwMDFiNDA2Yjg4M2Q3ZTliMTNjYTI2MTExNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmVkNzcwY2RlN2EyMTQ0OWY1OWU4MDZiMjBhZWUwMmEyYmVlMjZmNGJlZGFlNDVjOThmZjU2YzAwMzhjODgzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmE2ZWMwYTg2Mjk5Zjk0MmI2YjQwYzQ1YzA2YjE1ZWM2ZmM0YzI0MTQ5ZDkxYzY0MzljODUxOWVlZjhlZTUyOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a185bc305aff4adca37e54c45ed09bdb",
+      "statement": "上传根目录由 qknow.profile 配置为 ${user.dir}/upload/，即相对于进程工作目录解析，因此启动前必须切换到项目根。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/src/main/resources/application.yml#L25-L26",
+          "version": "repo-lines-v1:sha256:fdec547c2a2cad27306c12c54ab9a5b5ba761456edd4ce4222179634bdc92b9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzAxNjdhM2ViNjczYmVkOTg0MWM5Nzg5YzU2MzExNDEwNjliOTMzMDNkMWY2OTI3YTVlM2M3MzlmZjNhYzljOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDcxZTdiYWIzNTNhZjNlNTU2ZTU2ZDVjMWFiY2UwNTYzN2Q5YzM0YjQyMDJmZTc3NTY4YmQ2OGExNmRkZjg1ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWMxYzRhZTAyNWMwNDI4NDBkNzVkYWIwMzQ4YjhkZmViMzIyZjdhZmYwNGVkMWVlMTVlNzU3NTAwNWNkZmRiZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjdiM2IwYjcyNWE0ZGZjMTcyYzU1NzhhY2E5YzkzMzA0ZGZkMzY2ZTcyN2I5ZDQxZDUyY2ZmZGRjODQ5MGVkYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_11a08c47605f41888675600abda05170",
+      "statement": "server.port 的实际值为 8099，而同一段上方的注释仍写着“默认为8090”，属于陈旧注释。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/src/main/resources/application.yml#L33-L35",
+          "version": "repo-lines-v1:sha256:c806f920ac0ba50fc2a336afc9383cf4b3fcbef0003bc6574268331013970779:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Y3YWMxZjc5MTljZGY4Y2U2YTg1ZTU1NGRjZWI5MzI1NzkwYTYzY2Y3MzA3ZTM2ODA3NmM5ZjMwOWZkOWM0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODRiY2I3Y2I5ZGEwOWNiY2VkMTIzZWMzMDNiOGJjMmVmNGZkYWM5YTFiODEwMDQ2NWU1NGRmYjU3MjhjMTgxNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjEzMDEwMDFkN2Q2ODllOTAyNDBhOTZiNzEzZmEzN2QxMzNjMWM0ODk1NjM5OTEyOThjZjllNTE5NmQ0OTQzNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGJkMTYxMGVlN2IyNjIwNzVkOTExZjQxZmJlNDFlOTA4Y2U3ZTM1NWM2MmQwYWQzMTZjMTBkMDZlMWQxYTNhNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b5831c57a2574d54b12993b9ebdef806",
+      "statement": "application-dev.yml 用 datasource.type: mysql 作为主数据源选择开关，dynamic.datasource.master 的驱动、URL、账号、密码都写成 ${${datasource.type}.xxx} 二级占位符，切库只需改 datasource.type。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/src/main/resources/application-dev.yml#L17-L19",
+          "version": "repo-lines-v1:sha256:472260acac3e944dd8fd0b5277582036ba370d7a85ce315ebcd647023e030737:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjcwYzE1ZGJlOTc5OTYxZTkxODcwNTQ4ZTliZWM2ZTYwZDcxZmE2YjA2MmU5NTg1MWMwZTkxYTY3NzUxZjI2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWM1ZTljM2IyMzlmMTdmN2E0NDNkNGE4YzkyNzNmZWNmZjZhNGM0M2M2MThkMmRhZWU0ZjFhZDU4ZmRkYjQ1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFjNmNmYjQ0MjViOWMzYTQ5YzhhYjYwNGNiOWFjNDE5M2NiZjEzM2UxMDVkNDIxYTVjMDVkZDE1NzYxNGIxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWI1MzhlYTdkNjcyM2E5NDc3MDJkMDdhN2IxMTE0YTZmN2IyYzY0YjRmYjEwMTNjMGQyNTA4NzY5N2U4NDI1YiJ9"
+        },
+        {
+          "resource": "repo://qknow-server/src/main/resources/application-dev.yml#L90-L97",
+          "version": "repo-lines-v1:sha256:58b58671b1f64b5c85be303346e041e45f968dae7dc2ce458de31a71ea01cd04:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjE3ODRjMDcxOWFhNmZmZjU5ZTk1ZjhiZWQzMWZiY2NiZjQ4Y2Y2ZDBkMDI1OTQ4MDdlOWFiMjg2MTRhOWFlYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjgyZjQ5MWI2NTRkY2U1MzAwZGM4MDlmZmZiMWU0MzFlMTAzOTkzMjcxMWNiNTY5N2M0N2U3MzJlMTAxNmMwMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTNiZWFlMWI5MjZlOWQ3YWRmMDVmNWJhN2VjMDM5MjkxMGEwMGE4OTVjMWE2ZjkyYzcxNzZiODg0N2I5YWJmNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmU2ODdhMmFkZTUzYzc1M2VlYWM4NzliMjY5NDU1Yzg0MmFiMWE1MWFhZDcwNDAyNzNhMGM1ZDJhYTYzOGFiZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e89b8cabc5b144b6b1108ac70adc6cc4",
+      "statement": "MySQL 驱动类为 com.mysql.cj.jdbc.Driver，URL、用户名、密码分别从 MYSQL_URL、MYSQL_USERNAME、MYSQL_PASSWORD 环境变量取值，缺省都为空字符串。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/src/main/resources/application-dev.yml#L104-L113",
+          "version": "repo-lines-v1:sha256:c8c9ef26b266e8cffda95236c48eda19395a9e5256c840a849ddad1ec98ee85e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmOGU4NWEwODFmODY1OGQ3OGQ0NDI2NGNmMjk3YzhhNWQ5Zjk0OTZjMjdhMGI3Y2NhMWJlMDBlNGVjYzYzNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiMWI1Yzc0ZmYzNzQ1NDA5ZDRmYmI0MTdlOTNhMDllM2EwN2FiZGVhYzYzZDRmN2UyOGNkNWIxYTQwYjk0YzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1YWU2YjUwOWVhZDNiZjQxOGY0MDcwNGI5MzZmNjFhZDc3OTdjZTczYjEzNGRkMzllMWE2YWM5MDY5ZGVlYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmZDA5ZTE2YmNkODhmMzViNDBjZGM3ZWZhOWYwYTQ2NDc1MDRjODczYzllNDNiYjE5MDA2OWZmOGEzNmVjODEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5eccbb7750ea49eda38c41224d43a561",
+      "statement": "application-dev.yml 除 MySQL 外还预留了 dm8、kingbase8、oracle 三套驱动类名与连接 URL，但账号密码留空，作为切换其它数据库的模板。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/src/main/resources/application-dev.yml#L104-L147",
+          "version": "repo-lines-v1:sha256:1943c5dc71718c0595c24a921201cd13d42bf169e7b88cb598374b37c18c78e0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmOGU4NWEwODFmODY1OGQ3OGQ0NDI2NGNmMjk3YzhhNWQ5Zjk0OTZjMjdhMGI3Y2NhMWJlMDBlNGVjYzYzNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1YWU2YjUwOWVhZDNiZjQxOGY0MDcwNGI5MzZmNjFhZDc3OTdjZTczYjEzNGRkMzllMWE2YWM5MDY5ZGVlYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkZThmZTQ2MTU1NTQ5Y2MxYTA3ZjNhZDI5YzRiOTY5MDZhYjViMTg1NWY0NGU0NmVmZGUwNmY4YTVmNzMwYTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e0f55bdbcd82497b8c72b50d6e98b8f0",
+      "statement": "Redis 主机取自 SPRING_DATA_REDIS_HOST，端口固定 6379，库号固定 3，lettuce 连接池 max-idle 与 max-active 均为 8，超时 10s。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/src/main/resources/application-dev.yml#L22-L45",
+          "version": "repo-lines-v1:sha256:fe573033567be00e9d663107da1340dfc8b9dd561b25605d7f8243bb91a894ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiM2NkZjRmZDRiNmMxZWNlYWYzNDMxNWRkYjkyZDcxMTFiNTBhNTBjYjc3MTRmYjNiNGQ2NjQxNjBiMjBjNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlYWI5OGViZTVhMmNiNDk3MGIwNjY2OWRmMzllODk3ZWVhMjc4ZmMxNmQzZjVkNGRmMjZkMTcwNTQ0NTU1MDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiZTI0Y2Q4YjRlOGY1NWYwMjZiMWM5ZGEyMjI1MTllNTg2N2M2MGU5MzFmZDA4NTExYTc4NjZkNThkNDcyNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkNmU5NDczYjJhM2Q4MTQyZDVkMmFmM2E1NDI3MGYzNTY2M2I2YjlhZWYwODM4MGI4ODUwZjVlZjg2ODFhYzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_76a8eabc58b544e5b930d8778fa91613",
+      "statement": "Druid 连接池配置中 stat-view-servlet 启用且默认账号为 qknow / qknow123456，连接池 maxActive 20、maxWait 60000、validationQuery 为 SELECT 1 FROM DUAL、filters 为 stat,slf4j、慢 SQL 阈值 5000ms。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/src/main/resources/application-dev.yml#L47-L89",
+          "version": "repo-lines-v1:sha256:6b894d24d9fb62f4687e8e3b2a787ecb897906f6ebcdcbc990a0cc86d68ce3c3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlZTMyMjE0YmNkNzQxMDBhOTEwZTgyZjU0NDUyZmFkZDc5YjZmMjlhZDhkOWFmOTZiMTgwODc3OTliM2UyMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiNTZlNzcyOTY3YzBiNDlhMTQ1ODQ5Mzk1N2IxODI2YWUyZGM0MDczMTQ3ZDZkYTNjMzlmNzgyNTNlZTdiYTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjYjA4Y2FhZDk5M2RjNjc0NTFkNjA5MTUyMzk5NGU2MWJhNmNiMmJkMzU3MWU0M2NmZjZlODJhZGYzYWFmNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyYzBhZjgyMGQwZmM3ODBmYTk1ZGZjOTU0MDcxZWNjMDc0OThiMGY5NzUxODIxOThhN2E2NzU5NThkMjZhN2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_59a31e42d2f54545b8841cf46d27aa82",
+      "statement": "工作流集成默认关闭（flow.enable: false），地址为 http://127.0.0.1:26859/。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/src/main/resources/application-dev.yml#L148-L151",
+          "version": "repo-lines-v1:sha256:86d0d71a289e5acc68a022c252e81f00b845ecf8fc5d6f7cf46a5e201103d977:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjAzYzMwZWI2MDk1N2M4OWNhMjYwYWZjNDlkMzc3NzQwNDc0YTdlNDM1NjQ0NmFlNzIxYjM3M2RjZjU0MGQxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjg0Y2U0NGUxMzg3YWZiYWE5ZDE4MDVmMzdjYjdmYWUxMDVhYjBjOWY3MTNmNGYyNDhkZWQ1MTY0NGQ5MzM2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmE3NGQ0MDI5ZmNkNGY3NzgxZTQ4OGJmOWU5YWI0YWNmOTM4ZGZkMzMwNTQ0Y2ZhOWI0M2M0MDc4ZjQ0ZWQzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_44d196a2fbf347e497d664ac00c2f70c",
+      "statement": "Neo4j 的 uri、user、password 三项全部由 NEO4J_URI、NEO4J_USER、NEO4J_PASSWORD 环境变量提供，配置文件中没有明文地址。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-neo4j/src/main/resources/application-neo4j-dev.yml#L17-L23",
+          "version": "repo-lines-v1:sha256:d8b1bda950aab62a2d34523ed09314c020bb9852b1d46f814cfd7d8a3b635eb0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFmOWU2MjVjNTBlNTI4OTgxZjBiMzlhMDcwNTFmOTcwMzA4YmIwMzI5YTk1YjkwMzRjMWFmYjVmNzRlYTdjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTEzNDg0MjIxNGY0NzE5ZDE3YzlmYzZlNGI5Yjc2MWNlZmQ4ODQyNGI5MjJlY2MzODE5ZTZiMTQ3NDRkMmE0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFjNmNmYjQ0MjViOWMzYTQ5YzhhYjYwNGNiOWFjNDE5M2NiZjEzM2UxMDVkNDIxYTVjMDVkZDE1NzYxNGIxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTZlYjI1NzVkMjAyODZjMTI2NWFmYzRmZjE3N2ZmNjhiNGNjYzQxMjkxYWJkNGQyNjI0ZjUyNjk4ZTM0Yjg4MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9173fc0b6e5a478b883b5e7d1243c6cd",
+      "statement": "图存储引擎开关 graph.engine 取自 QKNOW_GRAPH_ENGINE 且缺省为 neo4j，Nebula 的地址、账号、空间与连接池/超时/批大小/查询上限/索引等待五类阈值分别由 NEBULA_* 环境变量提供，并各自带数字缺省值。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/resources/application-graph-dev.yml#L17-L37",
+          "version": "repo-lines-v1:sha256:92136d0200a680140cb9eea3ceae5f74ce433243435e4d42eed864c73a81b191:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhMTBjNGI5MWFiMGFjNGNiOWUzNjMyNDc0NjZkMDlkZThiNGY4NTI1YWQ3NWY3YjY2Zjg3ODQzZGRlYzVhNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3MGEzZWI3YjE3MjlhYmZhZWVhZDU3YjBkZDg2MWRlNWNmYTlmY2VkZDhjZWMxZGY1Y2RiN2M3YjFhY2E5NGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhYzZjZmI0NDI1YjljM2E0OWM4YWI2MDRjYjlhYzQxOTNjYmYxMzNlMTA1ZDQyMWE1YzA1ZGQxNTc2MTRiMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1939e5660fbd444fa602102a788ee25e",
+      "statement": "Weaviate 的 scheme、host、apiKey 与 className 直接明文写在 application-ai-dev.yml 中，与“连接值只从 .env 取”的约定不一致。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-ai/src/main/resources/application-ai-dev.yml#L17-L21",
+          "version": "repo-lines-v1:sha256:df70aa3987f7df7d7030d8404d66bb9cf0574a581bd1d59e72f8428448e1c86f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNiMDM0ZTg0OTVjZGMyMjYyNDhhZDE0OGNkMzdhNzc2MGEyZjlkMTFiNzAwNWNhYTQ4ZDc4YWQzZTBjYzdiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZjY2RhY2M4MmVhMTVkNDg2YzUzZWVlMDkyOGJlYjI0MWEyZjU3N2RmYTc2MTM3NDNhZDgxYjg2NjkyNzhlMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFjNmNmYjQ0MjViOWMzYTQ5YzhhYjYwNGNiOWFjNDE5M2NiZjEzM2UxMDVkNDIxYTVjMDVkZDE1NzYxNGIxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a8dc21ad21ed49739759d0d8275caf69",
+      "statement": "模块级配置分散在各模块自己的 src/main/resources 下（如 kmc 的 lucene.indexPath、ai 的 weaviate），因此新增模块配置必须到 application.yml 的 spring.config.import 列表登记才会被加载。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-ai/src/main/resources/application-ai-dev.yml#L17-L21",
+          "version": "repo-lines-v1:sha256:df70aa3987f7df7d7030d8404d66bb9cf0574a581bd1d59e72f8428448e1c86f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNiMDM0ZTg0OTVjZGMyMjYyNDhhZDE0OGNkMzdhNzc2MGEyZjlkMTFiNzAwNWNhYTQ4ZDc4YWQzZTBjYzdiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZjY2RhY2M4MmVhMTVkNDg2YzUzZWVlMDkyOGJlYjI0MWEyZjU3N2RmYTc2MTM3NDNhZDgxYjg2NjkyNzhlMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFjNmNmYjQ0MjViOWMzYTQ5YzhhYjYwNGNiOWFjNDE5M2NiZjEzM2UxMDVkNDIxYTVjMDVkZDE1NzYxNGIxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/resources/application-kmc-dev.yml#L22-L24",
+          "version": "repo-lines-v1:sha256:2b6f4725fec9c2d72c89221135641c38475b6762e43e6c1dfd1829c96a979d9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzJkNTRhMDc0YTU3ZWMxNzcxOTNhMGNmNmRmZmJmZGRjZTVjMDllYmZkNjIzYzFjNGE2ZTU5ZGZjMmRkNGZmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjYyNDc4ZThlNjVjYTNjNGQ0MmQ0NjIzZjdiNmM1YWVhMDQ3ODFmMjE5ZjM4Nzc2NDljNzAyM2Y3ODY5YjJlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTNkMTFmMzdkM2M4M2ZhNjAwYjljMWExZGMxNDQzYTI4NGUxNjhkZGI2MDkxYTkwMmI0YWFkOTljZjQyZWI4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f2801cc7a364e2cb371903848f48264",
+      "statement": "根 pom 定义 Docker 镜像构建属性：docker.hub 指向阿里云私有仓库、docker.repo 为 ${project.name}-ce、docker.tag 为 ${project.version}，而 docker.print.skip、docker.build.skip、docker.push.skip 三个开关默认都是 true，默认只打印不构建不推送。",
+      "evidence": [
+        {
+          "resource": "repo://pom.xml#L53-L64",
+          "version": "repo-lines-v1:sha256:b1a54bb0493a18ab0d8bd65f09c346e4b287eb9bc5f5b7f50c2e1dacf5e8106a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1NDU1OGEwYzUyOTE5YTUwZTZmODY2M2JkOWU1Zjg0NTYwNTI1OGQ5NWY2MGY1YzFiMWE1NWFiNTgxMjhhZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlY2VmNzg2MThmNDQ5MTMwNTNmNzNmZmZkYzEzZTUyOTU2MTc1NjJiMGVjNmI2MmNkMDM3YmY0YWM1YjJjYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4MDI0NDI0ODA0NjEyNzY0YTYyMGEwM2ZmZGM5NjM2ZTg0NTRlMWZhNTBjYTMyNjEzNGEzOGNkNjQ1Y2Q0YTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ODY4NGM4MGIzNzRhMDY4MTBlNzcxYWUwY2FlOTU0ZTZlNWUyNTRjNDFkZmFiNmI1MTUxYmM3ODZlZThjYzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e7f877fd34e4a44a5255d310ccb5a45",
+      "statement": "qknow-server/docker/Dockerfile 基于 eclipse-temurin:17-jre，设置 C.UTF-8 与 Asia/Shanghai 时区，把 target/*.jar 拷贝为 qknow.jar，EXPOSE 8090，入口为 -Xms512m -Xmx2g -Dspring.profiles.active=prod，CMD 再补 --server.port=8090。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/docker/Dockerfile#L1-L29",
+          "version": "repo-lines-v1:sha256:7a6749cc599c7a23754e1d9b9d1bd28e5a1b8d8db1ac86dcaa03be6f1542efe2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyNmViNTk0YmYxMzEzNzRiYzU0MWY3YjdlN2M4ZmVjMGE3YmEyMDhlYzNkNGExODg2YWYwY2VmY2RkNGE1NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmNWM1Nzg1YWJlNmQ5MmMxZTBmODFiYjBmZGIwMThhMjU5OTE3ZjhhMDhiNjAyZWZiMzViZDkxNmFhMTY1MTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0039b3a428ea4f15a9e4a13460cababb",
+      "statement": "docker/build.sh 依次执行 docker rmi、带 HTTP 代理 build-arg 的 docker build --no-cache 与 docker run -d --name qknow -p 8090:8090，镜像 tag 硬编码为 qiantong/qknow:2.4.1。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/docker/build.sh#L17-L30",
+          "version": "repo-lines-v1:sha256:7118d9eaf600689a4bdc640407da9eca1bd6ebff4b467bec6a6d5b6e6d51042b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5MmJiYzJjYzVkYTFmZTEzZWQ5MjU4NjllNjc2NmRmNmI5MDY5MWJjM2Q5MWY4YTFkODIxNjA1ZDkwNjk5NDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1ZWYyNzJiYTg0MTRmZmYzOThjNTcwNThmOGQwNWY3MGYyMTI5YjEyZDM2ZGI0NTc5MzgwYTFkZDEzYWQwZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4MDY4ODE4YzJjN2EwYzliZDNlMTY5OWQxMTc3ZTYxNTRlNTU1ZTk3Y2U3MmZjMzNiZTM4OTllZGU2OTgxMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3cb10bf92c5e421a848af127cb4514c9",
+      "statement": "qknow-server 模块将构建产物名固定为 ${project.artifactId}，因此可执行 jar 名为 qknow-server.jar，与启动脚本的 JAR_PATH 约定一致。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/pom.xml#L312-L316",
+          "version": "repo-lines-v1:sha256:51c24d67938e45f6a03fd495ef884c6958da671d939c45a1e7dfe6533e2c662b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgxZDI2NmU3MjRlM2FhNzlkNjg1ZGFiYmZmY2E1YWY3NGIzNDc5YzRkY2MxNThjYzQ3ZDhjYmE1OTQ4YmZjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2JmNWFkMTY1ZDUxNzlmOGFhMjI2Y2VlMzNkMjZkMmFiMzFhOWJjYTNkN2U0NWE5MWIxYWZlYjMwODVhYzU5YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjg1YmM1ODAyMmIzZjA3MWVjZGZiNTRkOTAyZTEyNDEwNmM3ZmExODE2NjY3YzE5NTBkMTNmOTg4MWM2NzgxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjJhNTg3YWZlN2FmM2ZlOTM3YTM3ZWFjMDQxNWZhNWI1OTYwNjNhMzk5ZjdhNDhhOGM5YTNhZDUwOWY1YjBiYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0a47c24cf8924b5b9b2fef81356c1873",
+      "statement": "bin/restart.sh 用 jps 定位进程并直接 kill -9，重启时把 -jar 放在 -Djava.security.egd 与 -Dspring.profiles.active 之前，JVM 会把后一个 -D 参数当成 jar 路径解析，且标准输出被重定向到 /dev/null。",
+      "evidence": [
+        {
+          "resource": "repo://bin/restart.sh#L20-L35",
+          "version": "repo-lines-v1:sha256:18506509db8fe1bab03d8b870dba0c3fc0a5df90b8d75dbf03e96928a4514d5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZmExMWUwYzI4NjliZTk3ZmZkOGZhOTFmMTg1MmRlZGQzNmE1Y2IzMzUzMDczMzcxYTI0ZTEwYTBkMzlhNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3YzhkZjhiNDk3ZjkzYmE3NGM0YzVlMDIzYzhmYTZhNDZkNzI4ZWRkNWE1MzIwMDJiNDRiZWNkYTExYjY3MWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExOTNlNjUyMzVjMmM2OTU4Mzk2ZTMwNjJiZTEzOGMwMWRhOWM0MGI0NTQyNzcwYTY4ZGIzZjA0ZmU3OThjZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7d4a5b051e84a8ea354d9c403189653",
+      "statement": "package.sh 的全部内容就是 mvn -Dmaven.test.skip=true clean package，与 Makefile 的 pkg 目标等价。",
+      "evidence": [
+        {
+          "resource": "repo://package.sh#L16-L17",
+          "version": "repo-lines-v1:sha256:db0bc45e5e00babe01dc06772b426831cd90a3bd55e4541a0c9665deda65cdea:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgwNzZkM2QyOGQyMWUwMjAxMmIyMGVhZjdkYmY3NTQwOWE2Mjc3MTM0NDM5MDI1ZjI4MmUzNjhlMzMwNWFiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQ5NWViMzg1YzNkMzM2MjY0NzM0NDYwYzgxNGZiZDVhMTRiY2ZmNzQ4MDc1ZWFhMzIzYjhjYzVlYzQwMGU5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTBkMWMzNDJlODQxYjllZDc1MDhiZWUyMDQyNDA5NzA1MDExMzc2NjFlMWU5ZDU3ZWEwMDcwMmE1NDY1MmJlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0865a8cff4dc4338955696005806dae5",
+      "statement": "Vite 开发服务器监听 80 端口、开放局域网访问并自动开浏览器，配置四条代理：/dev-api 与 /v3/api-docs 指向 localhost:8099（前者去前缀）、/flyflow-api 指向 VITE_APP_FLOW_API、/kkfileview 指向 localhost:28012 且保留前缀。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/vite.config.js#L58-L87",
+          "version": "repo-lines-v1:sha256:08c16d4a30d44b3bb06bb25c63beffb9ebe1c4e46f34ec71fb1441ba76d2bb87:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkNzk1ZjgzNTg4ZmU4ODM4ODBkMGNmNGRiNWI4YjY2ZWU3MDdhYzBhYTZiNTBmMDQzZWVkNmJjMzIxYTVhMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNjczYWJkNDU3YTk3ZWVhMTdhNjAwNjJlYjBmYWVhNmJkZjA5NDg2OGNjNmI4ZjhjMGViZGEyZjYxZWQ0MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhYjZhYzU1MDRlMWRmZGQwYmMxOWRmMGJiZWU3MzM0MGM4MzMyMjlkMTNiOWM5ZjQ2MTc3NTNhYjE5Zjg5ZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkOWExOGQ4MTNkOGQxNjg0NTNiZDFlMjBkYzdiMzA4YTk1ZGY4YzI2MTM3OWIxYTM2OGY5NzVhZTQxNzk4ZWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e3f8d57297f42a68efbe749856adfe6",
+      "statement": "Vite 的 base 在生产与开发环境下都为 /，即前端默认部署在域名根路径，子路径部署需同步调整该值。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/vite.config.js#L28-L31",
+          "version": "repo-lines-v1:sha256:460b50a3b76a04772e8d2528ed8548cdeb1699fffeab307bf0f3d9bbd69ca051:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjU5ZmFkOGVhY2ZhYWU3NTYxMjM4ZGJkZmMyMTRiZDRkMWIzYzJmYzNmY2JmZWM4Mzk1MzNjZTIzYTBjNjJiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQwZmMyMGYyMDc4MjBkYWY1MGZlNThkY2RjZTM5MjliZDhiYzgzOWUyN2E2MTI1YzQ5NjM5OWEwNDcwN2MzYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjY4ZDk0MzMxNzQzY2QyNmEzZDI5MjMwOTVkOGFmZmY0NWFjZGM1NjFlNGUxOWI3ZGFiMzE2NDM1YWM0MWEzYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmM2OWVjMjNlNzdhYjFjZGYwMDA0YjY4NDQwMWVmMjE5NWUxOWVkZDE1ODVjNThlYzI4ZjNjYzA1ZDkxMTZjOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ea1c505cf3394f248a794e9c953bdb7e",
+      "statement": "前端开发环境变量文件把 VITE_APP_BASE_API 设为 /dev-api、认证模式 VITE_APP_AUTH_TYPE 设为 client、运行模式 VITE_APP_MODE 设为 demo，并提供工作流地址与 kkFileView 预览地址。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/.env.development#L1-L35",
+          "version": "repo-lines-v1:sha256:782768a1cceb47812e8e93d269d4bec3259715d8b9f4e4e0e7e0f15c1243f2e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkMWVmM2U1OWViNWNhYzJlNThmMGI4MmE1YWFiZDllODhjYzIzMjI4YmRlMmY2OGYwOWZlMjA4MDU5OThhNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzOWFjNDQyYTAyNDM4NGZiMTFmYTBkOGJlMDdlYWM3OGM1ZTg3MDgwMTI1ZjY4ZDk1OWUxZDkwMDI0YWEzOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_61e0d4ebec834744a37977748879df2b",
+      "statement": "前端生产环境变量文件把 VITE_APP_BASE_API 设为 /prod-api/，并通过 VITE_BUILD_COMPRESS = gzip 在构建时额外产出 .gz 压缩产物。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/.env.production#L1-L38",
+          "version": "repo-lines-v1:sha256:0d4d2bba6c6a494ae5a5e0102864e49e4123513552813ca2def35e42d79027ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkMWVmM2U1OWViNWNhYzJlNThmMGI4MmE1YWFiZDllODhjYzIzMjI4YmRlMmY2OGYwOWZlMjA4MDU5OThhNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzOWFjNDQyYTAyNDM4NGZiMTFmYTBkOGJlMDdlYWM3OGM1ZTg3MDgwMTI1ZjY4ZDk1OWUxZDkwMDI0YWEzOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5eb2e2161e3245a5bb31040eaa9d2881",
+      "statement": "DevContainer 把宿主机项目 bind 到 /workspace/qKnow，runArgs 注入 host.docker.internal 到宿主机的映射与 --env-file .devcontainer/devcontainer.env，forwardPorts 声明 8099，postCreateCommand 依次校验 java、mvn、node。",
+      "evidence": [
+        {
+          "resource": "repo://.devcontainer/devcontainer.json#L37-L39",
+          "version": "repo-lines-v1:sha256:13bac1e70f5811fdb2a95bc3b49f8ce1e0efe4103648d26a93352263bf691306:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTg0M2MzOGVhZWZiZWVjMDY5ZmJhNzU2ZjY1Yjk5Yzg5YTgwZTZjMmQ2NTVjMWU0N2Q3MjhjNjUzNzdjNzIwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmM5MjQ0ZGNiZjQ5MTZhZDhhN2Y4YTU3NjIxOTA5MWIzYTYxYTRiOGI3M2M4MzMzMjJjZGJlY2MwZDdlYTk4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmI4OWFkMDlkNDBjM2RlNDAxZjdiODdkY2Y2OTQ4NDc2NzQ5YTkyYzNiMjE2ZGEwMDY5NDAwMmZlY2Y0YTBkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://.devcontainer/devcontainer.json#L7-L13",
+          "version": "repo-lines-v1:sha256:af121d5d70361966f7555979cdc2ce1ca992a0413cc5d6ea36255f48665b070a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjkyMmMxNWJlODE4ZmU1NDQxNTdiOGJmNzEyNGJhMGMxMGYyODM0NjUzZjFkMzVjM2VjZWM4MjQxYmE5Y2EyYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTY0ZDhjMDczNDI5ODkzMTAxNTc2ZDg4ZDk5MTI3ZTg5ZDY4OTFkM2IxN2U4OWRmMDJlYzlhZTcwNzA1ZDhiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOThiZDhjNGMxOTYxZWNiNjRiZGI3NTVjZDA5ZWQ3MDI4NjM0MDhhYmI3MDc1N2M1ZTExMTZjZDllYzZjYjQzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2I0YWJmZDEwOTk5MTMyNjYyNGJiYmJlYTVkMDI5MmEwYWQwOTcyZjIyZGY1OWEwYjQzMGQ4YTllZjk0YzA3NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e9c616c2ca24968aa5f8f56b08d4a5f",
+      "statement": "DevContainer 镜像基于 ubuntu-22.04，安装 openjdk-17-jdk 与 Node 18，并下载 Maven 3.9.6 解压到 /opt 后软链为 /opt/maven 并加入 PATH。",
+      "evidence": [
+        {
+          "resource": "repo://.devcontainer/Dockerfile#L1-L18",
+          "version": "repo-lines-v1:sha256:30d19b84cb0998dca2b163d3f7bb083291d37465443e720674db178c71381899:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1ODQxYWY1MDk4MGI5MTJiN2M2NmE2NTk0N2U0OTg1OGUyYjE1NDIzYWY0MGM1NjI2YTYyMmQ3NmJmMWMwMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlYjhlYTVmMjM1YjdmOThlN2Y1YTljYWNmMjJlMzY3OTM4NWUwN2Q2MTlhNGI3NjIxMDQzN2ZhOGY0OGMzNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1af0e30138494b0fb2eaf8ecae858b7f",
+      "statement": "仓库内的 AGENTS.md 与 QUICKSTART.md 仍把后端默认端口写成 8090（包括前端代理目标），而实际代码、脚本与 DevContainer 均使用 8099。",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L28-L32",
+          "version": "repo-lines-v1:sha256:48b4590d56490db3cb372c36535ef48c201c37f5f292cd94e8da5ac52184f240:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjdhZGIxYjFkY2M2NWU4NTIyZjIyNzgxZmZjMWJkNDE3NTI1NzQ2MWE2MDVkNzU5NmZiN2FiNTk0M2FmNTliYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODkwZWRmNDE1OWM1NjQwNjQ4NzQ3MGQ2MDJhYmM0ZmRiMTdkZWIwY2NmYzY4ZTc0MmYzZDVmMWJkOTY1OWIyOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2UzNjM0ZGI4ZWE4NGFmNjc3ZTgwZDNiYzUxOGI5ZjlmYzRkMDU0NWEyMjMyMTYzMTNkMmYyODJlM2RlOTFiOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmU0NjhlY2Y3NTU4OGI1NTc2MmVkOGY3N2M3ODZmYjM2YWRjOTJhZDM1NjAyOWIzMmZhNDI0M2UyYjk2OTVmMyJ9"
+        },
+        {
+          "resource": "repo://AGENTS.md#L61-L67",
+          "version": "repo-lines-v1:sha256:2426c1b99b5c0460d4b2720f1dcc6e432d58712bcaddfea18524abd688cb3e5c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzYxMGI2MjQ1ODZmN2YzODI5MDcxYmQwZjY3YTUwOWUxOGMxNTQyNGRmNTlhZmEzOGI2MGIxZDQxNDU1MGNlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTY0ZWNkOGY1MzM0MTYyZGIzOGY2MjU4YjQ4Yjk1NzRiZGZlMmRlNDA2ODhjN2M4YzMzZTYyOGZkY2ZiYjc2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDA1YzM0ZDYzMjQzNWQwMzljNWJiNDllODJjNjVjZDJkYWZjYjkzM2Q4M2I1MWU3MmVjNzQyMDVkMGI4YjE2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2MzZGQ0YmRlMWJhZDEyMTY0YTI4MjY0OTJmNzM1YTE1MGY5YWNmOGNhYjY3ZDk5NzRlY2U5ZjY5ZDc0MzQwYSJ9"
+        },
+        {
+          "resource": "repo://QUICKSTART.md#L288-L294",
+          "version": "repo-lines-v1:sha256:9ce218c64b0207ecc41c09b0f01c36f0441f595ef20bcae54517a31f13cdeb0d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWNjNTYwNGFmY2ZlMGE5ZjhkMGFjMjRjNzY4MGM1YWFkMjcxYzM5NmM5NzZhNDM5MjhjMTc2MGUzMGM3NTIyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjFhNjY0MDgwODk5MzUxZjUxNjgxYzA4MTkzMjQ3ZGE3ZjZmNjQzYjU0YzYzNTdjNDFkYjQzMmIzYTZiYjZhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzU2YmFkYTIzN2RjYWM5ZjAzNTA2ZDVlNzk1NTdiMzFjZDhiM2VhYWFlZTRmZmFhN2VmZDczZmY0Yjk3MzdmNSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-21T15:52:08.469Z"
+  }
+}

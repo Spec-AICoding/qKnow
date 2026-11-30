@@ -14,6 +14,13 @@
       "Bash(mvn -pl *:*)",
       "Bash(npm run eslint:lint)",
       "Bash(npm run build:prod)",
+      "Bash(make help)",
+      "Bash(make env-check)",
+      "Bash(make compile)",
+      "Bash(make test)",
+      "Bash(make test-module:*)",
+      "Bash(make ui-lint)",
+      "Bash(make ui-lint-fix)",
       "Read(**)",
       "Grep(**)",
       "Glob(**)"
@@ -35,7 +42,10 @@
     "ask": [
       "Bash(mvn clean install:*)",
       "Bash(git commit:*)",
-      "Bash(docker:*)"
+      "Bash(docker:*)",
+      "Bash(make dev:*)",
+      "Bash(make build:*)",
+      "Bash(make pkg:*)"
     ]
   },
 
@@ -77,13 +87,32 @@
     "computer-use@qoder-bundler": false
   },
 
-  // ----- Hooks（项目生命周期钩子，共享）-----
+  // ----- Hooks（项目生命周期钩子，共享；Qoder/Claude 兼容 schema）-----
+  // 路径相对项目根，便于队友 clone 后可移植；若重启后未触发，改成绝对路径即可
   "hooks": {
-    // Agent 完成任务后自动跑（示例：提示前端改动后跑 lint）
+    "PreToolUse": [
+      {
+        // Bash 执行前：拦截破坏性命令
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": ".qoder/hooks/block-dangerous.sh" }
+        ]
+      },
+      {
+        // 编辑/写文件前：阻止改密钥/生产配置（不含 .env）
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": ".qoder/hooks/protect-secrets.sh" }
+        ]
+      }
+    ],
     "PostToolUse": [
       {
+        // 编辑/写文件后：追加审计日志 .qoder/hooks/audit.log
         "matcher": "Edit|Write",
-        "command": "echo '[qKnow] file changed, run lint if frontend'"
+        "hooks": [
+          { "type": "command", "command": ".qoder/hooks/audit-log.sh" }
+        ]
       }
     ]
   }

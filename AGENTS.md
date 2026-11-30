@@ -38,6 +38,8 @@ lib/                   # aspose 依赖 jar（需本地 install）
 
 ## 常用命令
 
+> **优先使用根目录 `Makefile` 的统一目标**（`make help` 查看全部）：`make env-check`（JDK/Maven 校验 + aspose jar 自动安装）、`make compile`（快速编译检查）、`make test` / `make test-module M=<模块路径>`、`make build`、`make dev`（后端启动）、`make ui-*`（前端全套）。以下 mvn/npm 原始命令仅作原理参考。
+
 **后端**（项目根目录）：
 ```bash
 mvn clean install -DskipTests          # 构建全部模块
@@ -116,3 +118,20 @@ npm run eslint:fix   # 自动修复
 - `indexDir/`、`target/`、`upload/` 等为运行/构建产物，勿手动编辑
 - aspose jar 为本地依赖，缺失会导致构建失败
 - 默认演示账号：qKnow / qKnow123
+
+<!-- OPENWIKI:START -->
+
+## OpenWiki
+
+This repository has a generated `openwiki/` evidence index. It is optional just-in-time context, not required startup reading.
+
+- Do not enumerate, preload, or search wikis at task start. Use retrieval when the user asks for it, when unfamiliar architecture or dependency behavior materially affects the task, or when source inspection leaves an important uncertainty. Stop once the question is grounded.
+- When those conditions apply and OpenWiki retrieval tools are available, use `openwiki_search` for just-in-time context and `openwiki_read` for the relevant complete sections. If search returns `workspace_required`, ask which listed workspace to use and retry with its ID.
+- Use `openwiki_list_workspaces` or `openwiki_list_wikis` when workspace membership itself needs to be discovered.
+- If the retrieval tools are unavailable, read `openwiki/quickstart.md` and follow its links to the relevant pages.
+- Treat source code and tests as authoritative. A brief's unknowns and review items are verification gaps, not automatic requirements.
+- Prefer the narrowest quiet validation that proves the changed behavior. Preserve complete failure output.
+
+Use the repository's documented maintenance process to refresh generated pages after source changes. Check its configuration and completed runs before relying on automatic updates. Do not hand-edit generated OpenWiki pages unless explicitly asked; prefer updating source code/docs and letting OpenWiki regenerate.
+
+<!-- OPENWIKI:END -->

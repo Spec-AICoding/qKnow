@@ -1,0 +1,426 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ffe215b33b05e40ae90e6c9e88f103e66afadb37654b23c524e9834cb3d6e45d",
+  "claims": [
+    {
+      "id": "claim_b0364258fb6341058d4c540ba783771b",
+      "statement": "知识库实体的检索行为由配置字段决定：indexingTechnique、embeddingModel/embeddingModelProvider、searchMethod、rerankingEnable/rerankingProviderName/rerankingModelName/rerankingMode、topK、scoreThresholdEnabled/scoreThreshold 以及 keywordWeight/vectorWeight。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/dal/dataobject/knowledgeBase/KmcKnowledgeBaseDO.java#L60-L104",
+          "version": "repo-lines-v1:sha256:01e505ad4907a27ea23a38a7eca44b74b5c3d2f988b18ee161e976ed520a217f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMDc5OTVjNDkyMzJjOTA2MzFkMmUyOWQyYWVmYzEyZThlYTZlZDJjOWI4ZDJiM2UwOGU3YzdkZDg4YmQxZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxNjFlN2NlNWQ2NTVlMDcyZGI0NzJmZmQ2ZjNkZjU1NTIxZTVhOTg5ZjkxNTNlMTBmYTBhNzcwYzhiNzIzZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViZThlZTJhMTBiNDkzNDhiZDlhODE2ZjE4Nzk4NGIzYmJiZmJkYzFlMjVlZWVmNTk3NzI1YmRhY2M3Y2FmZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1Y2U1MTUwZTE0ZjVmY2MxYjM3NjljZmY4YmUwYjg4MGUzZjMxODc5MWU1ZTMxMTA2NWViNTI0Y2Y2NTgzZTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_157a0983509b414bbf7f74df902622ca",
+      "statement": "知识文件实体除元数据外还携带切分与清洗参数（removeExtraSpaces、removeUrlsEmails、chunkOverlap、maxTokens、separator、docForm、jsonStyle）以及同步状态 syncStatus 与分段数 segmentNum。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/dal/dataobject/document/KmcDocumentDO.java#L79-L153",
+          "version": "repo-lines-v1:sha256:af7ef81272084a219a707eb2bd449de523569ce742110342791c7a3784bfeefb:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNTRhNWY3MzFkMzMyM2NkMjQ3ZjcyOGY2ZTYzOWMzMTY0ZWM4YWIyNjY1MTg3YmI4MDhkZGIwZjA4Y2RhZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ZTk2MGQ0MGIyNWI3YmExZjAwN2IxMWMwMzNkYmE4NGE1NDJjYjRiYTU3N2RlYzUxODI1NDA0ODhmYjkwM2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5MmQ1ZjFlZmM3ZTIxZTdiNGQ5ZWI4NDE1MTY4NWEyYTlmZWE2OGRiYmNlMjMwYTBhMzYxZmY1ZTg0YjhhYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwNGY4OWZjMGVjOThjOTgyNDE4M2U3OTVkM2VkZDE5ZTkzMGY3YmM0NzFmOTAxMmFhM2Q1MDNiZTJmODk3NGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e3efc02759c843c1a2ef661762917cc6",
+      "statement": "文件分段实体是 MySQL、Lucene 与 Weaviate 三套索引的共同写入单位，承载 qmSegmentId、position、content、answer、thinking、childChunks、parentId 与 docForm 等字段。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/dal/dataobject/knowledgeSegment/KmcDocumentSegmentDO.java#L58-L132",
+          "version": "repo-lines-v1:sha256:9b5baaed7b2b3eb94b5b0debd765cae71c1ab2c72069965db3c029239e03e267:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwYTZiNDVjMDZmOGMzZjFjNjhlMmQ0Njk1MjIxNDUwYTI2ZjMwZjRiYjU5YjBiMTQ1ODA1OTYyMDBiMGI3YWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1ZmIxOWU2ZTE1YjBjYzAwMzdhYzU5OGUzNmQyNzVlZDhiY2VjMzc0MTZhYTVmNzQ5NmRiY2U2YzVkMzJjOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxMDgwMjE4NTE1MWEwYzAxMGFmOGY5MGNjYzY4YjAwMTE4YmMwNGM4ZjQ0YzM2YTNmOGI3MTgxMjc5YjU4ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwYWMwMDRkZTg4NzcwODg3NjU4N2NmODlkNjU3Y2E3YjA1MGE5ZDE4ZWU4YzYwMTExMmMwNjVjY2JmNTU5ZjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f9132d74aad4633ba614d7002b9e82f",
+      "statement": "DocumentSyncStatus 定义了文档同步的四个状态：0 待同步（STAY）、1 同步中（IN）、2 同步成功（SUCCESS）、3 同步失败（ERROR）。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/dal/dataobject/document/enums/DocumentSyncStatus.java#L26-L29",
+          "version": "repo-lines-v1:sha256:09431c7435773527065d99e459a1bbebeabfff97ba9163bb0b448878c78ebf70:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcyYTQyOTM4MmIyZTE0NzE4ZTBlMzdiMDU3MGE4YTE3MDI5OTFmY2Q4NDk4Y2Q4NDA2MGE4YmY0ZjA1MDE3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQ1M2NlMjI1ZWM4YmJhZmM4N2ViNTFmYjE5NTA3ZWRkNzVhZjM5MWRmMzkxYmNhMzMxMGI0YTUwNjc1M2UyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTAwMjUwYWY1ZmFlZmI2M2I1M2MxMGVkMDViN2QzYzQ1ZTg5ZjNiOTI4YzFmNjMwNzkwYzM2NjliM2FiZWJmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODE5OWVjODg0ZGE5ZjkzZDE1NzEzYTRiOTkxODU0YzE3MDBhNjJlZTNjZmUyOWI1YjExNWEzN2VmMWYzOTRhYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8842c6ac7f58497aa71014b53c81d34e",
+      "statement": "Lucene 索引目录由 lucene.indexPath 配置，kmc 开发态 profile 中取值为相对目录 indexDir。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/resources/application-kmc-dev.yml#L22-L24",
+          "version": "repo-lines-v1:sha256:2b6f4725fec9c2d72c89221135641c38475b6762e43e6c1dfd1829c96a979d9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzJkNTRhMDc0YTU3ZWMxNzcxOTNhMGNmNmRmZmJmZGRjZTVjMDllYmZkNjIzYzFjNGE2ZTU5ZGZjMmRkNGZmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjYyNDc4ZThlNjVjYTNjNGQ0MmQ0NjIzZjdiNmM1YWVhMDQ3ODFmMjE5ZjM4Nzc2NDljNzAyM2Y3ODY5YjJlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTNkMTFmMzdkM2M4M2ZhNjAwYjljMWExZGMxNDQzYTI4NGUxNjhkZGI2MDkxYTkwMmI0YWFkOTljZjQyZWI4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e25f07c37584f3caa6944b8599e109c",
+      "statement": "LuceneServiceImpl 的每次写操作都是打开 FSDirectory、构造 IndexWriter、写入后立即关闭的短连接模式，进程中不保留常驻 IndexWriter。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/service/sync/impl/LuceneServiceImpl.java#L106-L126",
+          "version": "repo-lines-v1:sha256:96442a91670aaf136b1af75bc6a97038ce5cc8414e8419df0081a72c433dbe53:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwNTc1MjVjOTdmMzA2YmMwOGIwODFiOWZlM2RlN2ZjMmY5OGNkMGQ1ODBjZGI5Nzc2YzNlMGFmNDRlMDc1NTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3MjVjMDRhZmVhMzEzN2UxNDg2MmZiMDYxNDQyYzBlMTZlZjIzNTdkMmZkMjQyYWE2NGFiYTkzOTdkMjEwY2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiYzQ1MGNiMWNhMTBlODBiYzJlZmQzMThjNjI0MmZkZjJmYjI3ZmExNjZjZjg4YzEwNzA1ODI0MTA4MjliNGEifQ"
+        },
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/service/sync/impl/LuceneServiceImpl.java#L57-L79",
+          "version": "repo-lines-v1:sha256:ebf471539c2ea041c37663e36cd44f2721ac57e7ef011b07a390053b3170a45d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4ZmYxZDdjMTRiZDRmZmNmZDJjM2E0ODQ2NTllMDRlYTdjNTMzNzEzYjVlMjdlMTNhOGVmNzM1ZDYzMGIxYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5YmNiYzMzOGU2NjY1ZTVhNzQ2MTQzYTA4OThjMWYwYTlkYTNkOGVmZWRkZTYxMGY5M2Y0MGI5Njc4ZWY0MWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d96d76f1ecd4b58b2ef35cb573e7efa",
+      "statement": "Lucene 批量写入时以 knowledgeBaseId、documentId、segmentId、documentName 作为存储型 StringField，正文 content 为 TextField，答案 answer 为 StoredField，并在同一 IndexWriter 中按 documentId 先删除旧文档再批量新增。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/service/sync/impl/LuceneServiceImpl.java#L87-L126",
+          "version": "repo-lines-v1:sha256:d274d2353f216b5b4e6a37f2e535c124b30d01ef8e7de4f1aa08a59d3b72ed8b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1NTJlOWIwMmY0MzA0ZDExN2U2M2YyODU4NTIzMmQ4MzQzMjcyMzliNWQwYzM3NzYzZDg2OTQ4NmQ2NDA4NDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiYzQ1MGNiMWNhMTBlODBiYzJlZmQzMThjNjI0MmZkZjJmYjI3ZmExNjZjZjg4YzEwNzA1ODI0MTA4MjliNGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d353a226756c4553af790a771614ef9f",
+      "statement": "Weaviate 连接参数来自 weaviate.scheme、weaviate.host、weaviate.apiKey，开发态 profile 默认指向 env.qiantong.tech:50018 并使用 SpringAiWeaviate 作为 className。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-ai/src/main/resources/application-ai-dev.yml#L17-L21",
+          "version": "repo-lines-v1:sha256:df70aa3987f7df7d7030d8404d66bb9cf0574a581bd1d59e72f8428448e1c86f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNiMDM0ZTg0OTVjZGMyMjYyNDhhZDE0OGNkMzdhNzc2MGEyZjlkMTFiNzAwNWNhYTQ4ZDc4YWQzZTBjYzdiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZjY2RhY2M4MmVhMTVkNDg2YzUzZWVlMDkyOGJlYjI0MWEyZjU3N2RmYTc2MTM3NDNhZDgxYjg2NjkyNzhlMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFjNmNmYjQ0MjViOWMzYTQ5YzhhYjYwNGNiOWFjNDE5M2NiZjEzM2UxMDVkNDIxYTVjMDVkZDE1NzYxNGIxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_45ee68255a664e57b70c8fec029dbba5",
+      "statement": "WeaviateConfig 构造 WeaviateClient 时，只有 apiKey 去除空白后非空才注入 Authorization: Bearer 头，因此自建无鉴权的 Weaviate 可以不配置 apiKey。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-ai/src/main/java/tech/qiantong/qknow/ai/config/WeaviateConfig.java#L35-L56",
+          "version": "repo-lines-v1:sha256:43340aa4cb5b44017b9b90dbda29b8a927aafc8269887f6297ef6036aa9cc5f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczNWRlNzljNjhiM2VhNjcxYWRkZjNhMTFkYzQ0MThmODc5ZDRkNzhmYzAxMjk5ZGNlOWQ3NzBkODY3ZmY2YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyNDEyNWJlZGYwZjYyYjYxYzYyZDk3ODA5YmQzOWZkNmE1MmJjZTNlMmI3MDg5NTBjMTc0YjYwZjFiZWExNDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_530c17014256495cb3de00c292ba1a93",
+      "statement": "VectorStoreServiceImpl 每次调用都新建 WeaviateVectorStore，指定 objectClass 取 weaviate.className（默认 SpringAiWeaviate）、一致性级别固定 QUORUM，并通过 filterMetadataFields 声明 knowledgeBaseId、documentId、segmentId 三个 number 类型可过滤字段。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-ai/src/main/java/tech/qiantong/qknow/ai/service/impl/VectorStoreServiceImpl.java#L54-L69",
+          "version": "repo-lines-v1:sha256:73174e181344b8b0b3a4b33a937d1967d25ec651da84c25ccef173345f0ceffe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMzc4NWU5MzM0NTBhYzY5YmY5ZDlmZjA5MWFlNTExOGU1MjVkZTA2ZWZiODA2N2NjNmY1YWI1MDA4NDAzODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8dd0e01073634a7aab7793ead5ba55cf",
+      "statement": "WeaviateConstant 集中定义四个 metadata 键：kmc_knowledgeBase_id、kmc_document_id、kmc_document_name、kmc_segment_id，其中 document_name 只用于存储而不参与过滤条件。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-ai/src/main/java/tech/qiantong/qknow/ai/constant/WeaviateConstant.java#L26-L32",
+          "version": "repo-lines-v1:sha256:7845affd1392843613e3498d05460e4b5231f9deb402783ebf19341bf3db42b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ0YTNkMzhjNTRjMDQwN2EwMjY2MDE0ZWU0NTNkOTRiNmFkZTk5Y2E0MjgzODA5OGFkODg5MTE1OTRiOTA5MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmYzNTgzMDFlOTM5NWJkMzI4YjgzY2QxNDlhZDE1ZGI5YjE0MTAxZTc4ZTkwZjg0OWU2OGEyNzkyYzBmM2I0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d21f5a24090045fa8835b33571dea6d1",
+      "statement": "ContinuousWhitespaceEnricher 用四条正则把连续 2 个以上的回车、空格、换行、制表符分别压缩为单个字符，并对清洗后为空的文本段直接丢弃。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-ai/src/main/java/tech/qiantong/qknow/ai/transformer/ContinuousWhitespaceEnricher.java#L35-L63",
+          "version": "repo-lines-v1:sha256:ea2d31415b93bcd16d0af6bd6ebbcf9198d0e35fdb029659a399d63fde3ff0e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllMGI2MmI4ZGU5ZWE2NTY1MjM5NmY3MzhkODcwOGQzNTkzNWI5MmRhMzkwYWVlMzA3NjZkMGFiODliYWQ1OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2ZmYwMTJlODIzN2E3ZGYzODMzMTg4NjAxOGUyYTU4NTk3OTU4NTE0NGYzYTdjMzg1MWE4MzVjYmExY2U5YzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhMDVlYTllM2IyNDIxNTU3MWE3ZjA2M2RhZmIzYWJhZGVjYmY5ZWQwN2QwOWQ2NjRhOTM4NzA5ZGI2Nzk2ZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3NmRkMDEzZTgxMTdkNjdlMjA0YjYzM2EwOTEwOTk3MzA1NzExMjYyYmZjNjA1ZDE2MjAyMzNmNTU1MjgxMjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_36f09f6dc8174f82abfac79f4ac8c16a",
+      "statement": "RemoveUrlAndEmailEnricher 分别用 EMAIL_PATTERN 与忽略大小写的 URL_PATTERN 把邮箱地址和 http/https/www 链接替换为空字符串。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-ai/src/main/java/tech/qiantong/qknow/ai/transformer/RemoveUrlAndEmailEnricher.java#L35-L65",
+          "version": "repo-lines-v1:sha256:bc50fdbc3255c2c9c008162d7d38198edad620b3ac1435d20c14b83ac9f94064:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMTE3NTA5MzU2NzkxZWE1YTM1NzljOTMzYTQ5NGZkNTk0YTQwYzM0NTdiYjdjMTIxMThiNWNkM2FjN2UxZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjOTU0NzFjOGFlNzVhZDk2MjlhYmM0NzhiMDEzMDIwYTM1ZjE3OGEzNjIwNTRmNmM4YzA5Mzg3NTM2ZjVmNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhMDVlYTllM2IyNDIxNTU3MWE3ZjA2M2RhZmIzYWJhZGVjYmY5ZWQwN2QwOWQ2NjRhOTM4NzA5ZGI2Nzk2ZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3NmRkMDEzZTgxMTdkNjdlMjA0YjYzM2EwOTEwOTk3MzA1NzExMjYyYmZjNjA1ZDE2MjAyMzNmNTU1MjgxMjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0a2fe1a891cd45618ff8657f67192c92",
+      "statement": "GeneralSplitter 的切分流程是：先按 separator 正则分段并 trim 丢弃空段，单段超过 maxTokens 时按定长硬切，最后按 chunkOverlap 拼接前一段尾部与本段头部形成重叠。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-ai/src/main/java/tech/qiantong/qknow/ai/transformer/GeneralSplitter.java#L33-L71",
+          "version": "repo-lines-v1:sha256:c0c85db0f3aed8143036b3bd2c0e15a5c136ad091a201629c2bcfb270e0ae1a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1NDkzZTJkMDU3ZWVjNmIzOGRmN2Y1N2M2NzBjNjkwMDFhMzYyMWE5MGFhMTU1ZTQ1MDNmOTIzOTUwYzU0MGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhMDVlYTllM2IyNDIxNTU3MWE3ZjA2M2RhZmIzYWJhZGVjYmY5ZWQwN2QwOWQ2NjRhOTM4NzA5ZGI2Nzk2ZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlZGFjZTQ0NjcyYzljZWZiZTQ4MTM0OThkMTA1NDk0YjZhZGIzNGY3MDA1ZjNlYzdlMjEwMDcwMWFjNzk2M2UifQ"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-ai/src/main/java/tech/qiantong/qknow/ai/transformer/GeneralSplitter.java#L79-L118",
+          "version": "repo-lines-v1:sha256:ff5316e9897cb33a9d881870853dc5616d41730d9055c1b5c10ac674d9dc07a2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDc5YWQ2YTNlMzczMWM1YzY4NzgxZDRjM2VhNjVjM2RlMzhhNzRlOGFkYjI5ZjA1N2YyZWIwMDFmNTc5N2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkN2RiZjVlNTRiZjllYTBhOTZiMTg5NDcwODBhNGJkY2UyZGUyM2Y4Y2RmYTlmZjEyZDhhZmNkNmUwOGU1MDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjOGViOWM0NmU0NzBmZjg3OTBlN2MyNjU1NDNmMzE2M2M2MzY5Y2Y0NzQ0MWJlNWNiNGU2MDI3ZjMwZTI4N2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_50b7757d3d5242afbf0a5db5f090fb43",
+      "statement": "GeneralSplitter 的重叠拼接按字符数截取而非按 token 计算，且 setOverlap 中访问 chunkList.get(1)，当超长文本被切成单块时存在越界风险。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-ai/src/main/java/tech/qiantong/qknow/ai/transformer/GeneralSplitter.java#L126-L144",
+          "version": "repo-lines-v1:sha256:fff87c673356512e7dfbd3e8dfa75603a40a222c12d42bfee7bfa7ba543d8793:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmYTYxOTY3ZmZjOGU4YTNjZjdhMTk5OTZjMDBiZDg5Mjc4ZGM1YjNhOTM5ODE4OGNkNzVhY2E4YzNhZWNiMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3ZjAzNTI5ZGY3Mjk4ODYwMDNlZmM3ZTg5OWM1NWRkOTE2YjI0M2FhMWFlZDI3ZDY3MDViOGNlMDM4N2I4MjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-ai/src/main/java/tech/qiantong/qknow/ai/transformer/GeneralSplitter.java#L97-L118",
+          "version": "repo-lines-v1:sha256:f1035680c44e60385bf85a006fd9a95fc26cc508ce121c5630787bdede27bfd3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1N2RlYzQxMTU0ZWQzMGU1ZjliYmE3NTgzMWJjNDhjNTcyYjVjZjAzYzk4ZmU1ZGU2MzQ4ZjVkYjJiOTliYjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjMWYxYmFkMTFkMDFiYmI1ZjM2NGU1NGQ0NWUzY2MxNjAzMjM3ZmI5NjRjOWRlYTFhYmViOGJkZjI2NmI5N2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjOGViOWM0NmU0NzBmZjg3OTBlN2MyNjU1NDNmMzE2M2M2MzY5Y2Y0NzQ0MWJlNWNiNGU2MDI3ZjMwZTI4N2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d552e01d697404b82bcf0d5ac0dc710",
+      "statement": "QuestionAnswerEnricher 借助 ChatModel 与 BeanOutputConverter 为每个分段生成问题并把答案写入 metadata，但 kmc 的同步链路只实例化 ContinuousWhitespaceEnricher、RemoveUrlAndEmailEnricher 与 GeneralSplitter，并未引用该 enricher。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-ai/src/main/java/tech/qiantong/qknow/ai/transformer/QuestionAnswerEnricher.java#L35-L91",
+          "version": "repo-lines-v1:sha256:4f02063b5638069215432b262bb1470e48aead1ccecb6fd77d700337daceff00:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNDg5MTU5ODMwNTE3MjFkMTZmMGZiNzdhZDJkMjMzM2E4ZDE2M2E3ZmYzM2ZmNGE1ODdlYjZmMWU0OTM1OTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkOTMzY2JmZDdmODE1NmFkZWM1MDIzZDIwMTk0YzJiNTQyYzY4M2UxOGY4Yjc2MGI5OGMxNGE4MzlkMDVlYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhMDVlYTllM2IyNDIxNTU3MWE3ZjA2M2RhZmIzYWJhZGVjYmY5ZWQwN2QwOWQ2NjRhOTM4NzA5ZGI2Nzk2ZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0YjhmYTgzYWFmMTgxMjA4ZWQyYzEwYTgzYTFlNmU0Mjk3YTA4NzYyOTEzNjk5MGMxZDIxMWYyMjYyNWJhZWYifQ"
+        },
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/service/sync/impl/KmcSyncServiceImpl.java#L337-L352",
+          "version": "repo-lines-v1:sha256:4540c9193f3f0e6e8db0acfe24a427f5f680c99f0a33fb6eefa5839a31bd9782:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3M2JhZjJjODI2MDBiYjIxM2M1NzJhNWVmNmY3YzliYjJjZjE3NzNiYWIyZTliNDNhZWE4YzMzOTI4ZTgwZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MzIzYTQ0NzY0ODUzMjMxZGYyZWI4ZjBkYzE5YWE4OWJjMjliY2E3NzIzYTU3YjUwYzdmYTUyZjUwNjFkMjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkYzQ4M2M4OTc0NTFiODEwMGIwNjNlOTJlN2U0N2U4ZmU1ZWNkYmMxNjk3ZmVlNWM2MDA5OGVkYzA2MWVkNzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjYWE3ZWMxNTUyNzI2Mjg4YjM0M2VkNjBiN2U5ZjU3ZTE3YzRjM2Y0OTAyYTQ5NDVlNzhiNDRhM2QyMmU4Y2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_73850dd159f74d51a0b6986f3e1166e1",
+      "statement": "createKmcDocument 采用逗号拼接的 name/path 批量约定，逐个文件用 FileReader.safeReadFile 预读校验内容（读不出内容直接抛异常），批量入库后对每条记录调用 syncToCreate 触发索引。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/service/kmcDocument/impl/KmcDocumentServiceImpl.java#L97-L127",
+          "version": "repo-lines-v1:sha256:d4dc2241cf640ab5b305816090d2fe17f1d6aa744e5d5a879e3e01b3ab70f5ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyODY4ZWFlNzU1NTJhNzNlYTdhMTk0ZTBjOTEyODNmNTIzMGZhYzI4ZWM3OGRkZWMyNjY3NThlYzg5Y2ZlMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkYzQ4NzE0ODZmODRkZGVhMTZlODU4YjMzNzI2MTAxODNiZmUyY2YxMzhiYTMxNzNkNjE2NGMwNDc5ZjNhNzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_57ad181cb7f4441b80a6554344e42e6e",
+      "statement": "updateKmcDocument 先把 separator 中的真实换行转义为字面量 \\n，再对第一条记录执行 syncToUpdate、其余记录作为新文档插入并执行 syncToCreate。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/service/kmcDocument/impl/KmcDocumentServiceImpl.java#L130-L163",
+          "version": "repo-lines-v1:sha256:635498ee7d0b8c4b9fb0cfcfa4c139cf9c3d9ec3590a87c12f5ce223be8021d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNjZjMjViNmYzOTc3ZTU0NDc5NGE4NjcwYzZkMGJkMGVjMzM3Zjc2Mjg5Njg1MzY2M2U2YjQwNDhhMDllN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlZjA0NzU2MWEzODljMTNjYjgxZTljZTk3MWNkZmM0OWM1ZTcwNTMzZTZhOTRkZTk2Mjk5NTJjNzcyM2M2OTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyMmM5OWU2NzJmZmMxZGU5YWM1YjIyMmMzZDlkNjdlYzYzOTA1YTM2NzNkMzU3ODMxNjAwNzM5OWIyYjYwZjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_91c8309491844e62a8516ab797710878",
+      "statement": "syncToRemove 先删除 Lucene 索引，再根据文档 syncStatus 决定是否删除向量：状态为 ERROR 时跳过向量删除，避免因模型未配置等原因导致删除失败。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/service/sync/impl/KmcSyncServiceImpl.java#L295-L307",
+          "version": "repo-lines-v1:sha256:487b94fed81e66c270d72855c58d2c6920b97116e203a8be6c54245942dbc6c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiMjMwYmJlZGIxZjZiNzI5ZmYwODgxNDQ5NzVlYzA1NDdiOWE0NjFjNTQ3NTY0YjA1Mjc2MDlkYTRkNjZjYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmNTVlZGM0MTU5MjQxNDZkNDNhN2U2YjQyMGY4MTU0OThhZTU0ZTllNzA5NzIwMTA2OTY5NmVjMjAxZTQ3MWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExYWYwZmI1ZGFmNmQyY2FlODRhZjVkN2IyMGRkMWQzZjM3NDI2ZWNjYTU2MDkyMTQ1MDNiZjg1MmUzYTNhOTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b4e544249d9b434db7c3c135646e7888",
+      "statement": "KmcSyncServiceImpl.updateResult 是一个未被接口声明的补偿入口：扫描 syncStatus 为 IN 的文档，跳过已删除或已禁用知识库，重新读文件、清洗、切分并写索引，成功回写 segmentNum 与 SUCCESS，失败置为 ERROR。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/service/sync/impl/KmcSyncServiceImpl.java#L330-L393",
+          "version": "repo-lines-v1:sha256:fc6aadf29c5738857d4d56976ebac1fccbe999705a67db960eecfd15ff92bb55:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlNDhhNDIxNzRhMzFhYzEzMDBkNWI0OTFkMzRjYTgxZWQ5MWU0NjNiNGUwYzA2ZWQ1NTdjY2Q5ZDVjM2Q0YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxOWIxMDBlMTM5MzhmM2YyMGU5ZTgyMDdiYjhkY2NmMjNiZmY5YmQ5MTNhMzA1ZWMwZDc3NzBhMTgwZDZkYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwNDQyOTA2YTUxNTUxYjczMDM4MTZhOGZhMDZjMDc3ZjE0NThjODRiMmJlZDVlMzc3NDZmYTg1ZWU4M2Q0OTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_188e63d861524237816694ad5f26e0c8",
+      "statement": "fileType 为 json 的文档绕过切分管线，按 jsonStyle 选择结构体后由 streamReadSave 逐条解析并即时落库，其中 .json 走 readSegmentFromJson 的数组游标读取、.jsonl 走 readSegmentFromJsonl 的按行解析。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/service/sync/impl/KmcSyncServiceImpl.java#L355-L365",
+          "version": "repo-lines-v1:sha256:9f45aed339ece19899ae9a8d2b99a0163bbc5882ff66641549cb08364acd70b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmOWI2YWRlYTBjNDc5NjQ3ZWJiMDM5OTgxZDU2M2UyYTM3NTM2MzBkNGM0NjJlNTJmOWZiYzliOWMwZTk2ZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjZjUyMjkwMzRjYjViYWIxNjYwN2U1MWM2NTkxMDU1YTRhODAxM2NiMmY2ODUwNjc3OGM5YjkwNWYwMmM0M2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkZDllOWUwYjJkNGEyYjAyYjIwYTY0ZmQwMTQyZGJmN2MzMjI2YTQ0YjdlNzFiM2E1YTZhNmYwNmYwMzUxOGQifQ"
+        },
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/service/sync/impl/KmcSyncServiceImpl.java#L402-L430",
+          "version": "repo-lines-v1:sha256:a6b6d294b66619197c06d36b4d641c23c350aa5103f9206f36b2c2a2828e1caa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5MTFkMTkwMDFmYzJjZTVjNDFjZDk1ZDE3NGIyNjg1ZjI5YjUxZWVkYTRhNzU5ZDBlN2M3YzEzYjQzYTI4M2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2MWNkZTA2NTAzNTY2YjliMDcyZmQzMDM3MzFkZTQ0ODY2ZGRjYjg5ZDRhZGFhMTI5NjA5NDNkNWYzZTlhODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5NDE1NWI2M2NjYjAyODhlMDJlMWJlNjg2OWYzZTlkZmNmMzk0N2VlNTk1MDhmMmRlZjQ1NjQyNTc1YjlmYWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_db698776ba4545ea84f1c7816071f9df",
+      "statement": "saveSegment 固定三步执行：先 save2sql 按 documentId 删除旧分段再批量插入新分段并返回 qmSegmentId 到分段主键的映射，随后写 Lucene 批量索引，最后仅当知识库 indexingTechnique 为 high_quality 时才写向量库。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/service/sync/impl/KmcSyncServiceImpl.java#L518-L530",
+          "version": "repo-lines-v1:sha256:143db51c78d0ad401da001717a8ecb49c0374edef49d934765b4b2abf72244ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MGYwZTU2MGY3NjMzZmI5NTQ2Zjc4N2ZmMjgzZDE5YjViN2ZkYzVjNTlkYzBlZmE0MDQ2NDgxYmYwOTdlZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5MWMyMmZkMmUzZWZjZjM1NzRjODE0MjA2NWY0ZmZjZjM5YzhlMzJiYWQ0OTI1MjZlZmY3MmM4ODMyY2Q1MGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwMmE5NzU2MzEzMGQxMjgzMDBiNzQ4N2IwMTJmODdjZWJiN2NhYzk5ZTQzY2M1YmNjNWJhZGVlMDQ2OWZkNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiZTQ2ZWUzN2UzN2FkOGVjMTk4ZTkxNGIwMzRjMWJmNjk3ZWNhZDFmOTJjMjM1NDUyNjg3YTI5ZDM1ZTkxYzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba7f6508d9e145fb85675e3e3ebbc669",
+      "statement": "save2sql 把 qmSegmentId、position（按分片下标加一）、content、signContent 与 metadata 中的 answer 写入分段实体，并返回 qmSegmentId 到数据库主键的映射供 Lucene 与 Weaviate 用作 metadata。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/service/sync/impl/KmcSyncServiceImpl.java#L534-L560",
+          "version": "repo-lines-v1:sha256:02228af4d1e1b247193cd7b014bb02682769ed52fa7299c6a35f7e55f2afad5e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhNDIwMWNkMjY3YTM0ZmZjOWVhZGYwMjczNTZmYWMxOWY0YjQ1MTNmZGJlYzQ2NDI3ZjYyNWE2MGVlNjYwOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiZTQ2ZWUzN2UzN2FkOGVjMTk4ZTkxNGIwMzRjMWJmNjk3ZWNhZDFmOTJjMjM1NDUyNjg3YTI5ZDM1ZTkxYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1MmQ1OTZmNDZmMjMwMDU1ZjFkZTM2YjlhMmNkMmY5Mjk5YTY0ZDY3OTQzYWNmMmQzOWM0MzJhYmI1ZWYxNDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_16bf90ae81504d3fac7bdad766372501",
+      "statement": "save2VectorStore 按 5 条一批 Lists.partition 写入向量，且顺序是先插入再按 documentId 删除旧向量（先插入以便 Weaviate 自动建 Schema，规避 no graphql provider），删除失败只记录 WARN 不中断流程。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/service/sync/impl/KmcSyncServiceImpl.java#L574-L614",
+          "version": "repo-lines-v1:sha256:4d4f538f1aa8897a441d3849399af696ceb4280494fede973d85860d77bff20d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ZTVkNzJhZjNhM2VhYWFjYTc0OTVhNzliNDE3YjRmM2YyNzRkZWFlZDY4MjlmMDVhZmYyNWJkZGMzNGZkNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1YzdkMjJkNmI5ZTllN2JmMjNmMThlZjIxNGM0M2RhNzZiN2IwNjY4Mjg2M2Y4MmVkYWZmNzBhM2FiNjIyMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3YWY3NTQ1OWZlZDgyOTJjZGY0MzgyYTMzYjBlNGM2Nzk1M2ZhNzBlMDVmYjk2ZmI2NTM0YzI3YzBmZjYyYjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2085b1e3cf52431da5c975f35fd812b3",
+      "statement": "分段维度删除向量时，若知识库 indexingTechnique 不是 high_quality 则直接返回，跳过向量库操作。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/service/knowledgeSegment/impl/KmcDocumentSegmentServiceImpl.java#L538-L552",
+          "version": "repo-lines-v1:sha256:a631225c32f07d221c5790ef2064fcddc5b0dc2b4c561e500f5921d5288019fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YTQzODQ3ZmQyNGE5ZDUwNjc5M2RhMmYwYWVmYzJhYjkzNWU0MWRhMTBhYTVjNmI4NDVlOTdhOWNkYTcyNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmNTljNjI5MzRhNDExZWFhZjRkYWNkNzYxZjE4NzEyN2QzMTk5ZmU3M2Y4ZTdkM2FlODkyZTMxNmI4NmVlZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkNzQ3ZjIyYThmMDMxZWFhOTU0Y2ViOTVhMTA1MTBhM2M5ZWRjMTA4ODM2NjA2NTllNzVlYmU3MzQ3NDgzZDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e889ef79cce41d89121b6e8d697f0f4",
+      "statement": "分段修改对应的向量更新是先按 segmentId 删除旧向量再重新 add，而非原地更新。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/service/knowledgeSegment/impl/KmcDocumentSegmentServiceImpl.java#L599-L611",
+          "version": "repo-lines-v1:sha256:66feb904611048b43faefb9e0d9a39faf8ec6dbaf527135929811be43e2c8699:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMDExZTFmZjIyNTMwOWJjM2MzZDc4Yzk0NjFjMzY4MWY4MTcwNTM0MmMxMjhkNGRlYjcwZDVhZGI1ZjdlODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwY2JlMjg2YmFhZTA2MzZjN2U5MGQ4NzgwMjNjMDQyMTUzMzI0M2E1MTk1OGE1YzUxMjAwMzM1N2U3MDZmZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2MTMyNGQ1ZTA4MWQyZDYwZjc4NzM0YWUyYTQ5MDczOThlNDM2YjZhNGQ5Yjc4NDZjZGE2MDdhMGQwMDAyZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a8593030d682446292e9d207e9d8b695",
+      "statement": "召回测试端点 POST /kmc/knowledgeBase/recallTest 未声明 @PreAuthorize 权限注解，与同控制器内其它带权限点的端点不同。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/controller/admin/knowledgeBase/KmcKnowledgeBaseController.java#L153-L160",
+          "version": "repo-lines-v1:sha256:3b9c2f68f0a51a371b6d6a5ba00c2dbe866a4aab0a4ecc90464fcf73ce9e2a62:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmJmZTUyMWY1MjVjMWU5ODI4M2E5NGFjNWExNjRkMTZmNThmNmYwYmQwYjRhNjY2MDA5MWNmOWNmYTc0NDc2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjI0MDVhZjU3MzUzN2JmNWJiNThhNDI4NzU0ZWFiMGE0ZTU3ZWNiMmNkMzlmYjYxOTUwNjlkMGNjNTkzMDE5MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d356ee0f96c044709d0d2c1dbc918d4a",
+      "statement": "recallTest 的第一步是写入一条召回日志（工作区、知识库 id、查询语句），随后才按 searchMethod 分流到混合检索、全文检索或向量检索，并在 rerankingEnable 时追加 rerank。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/service/knowledgeBase/impl/KmcKnowledgeBaseServiceImpl.java#L299-L328",
+          "version": "repo-lines-v1:sha256:3069e32f3721fb55b62b7613729446cc992df7914d98a36eaaca5cd68d70175f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0M2RlYjRiNmE0MTE4MmM1ZDlkZDQ2OGZiODNmMDg2YmMxYjQ3ODg5OTJhMmU3MzdlZmZmNDQzOTRjNmJkM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlMDVjYmU3ZmM4ZWNiN2I4MWQ0YTQzZDZkYWJiMzg5M2RhYzgxNjFjMTc4OGU5ODRjNjQ4ZjZlMzQwYzA1MzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2NjYwZWI2MGZkODQ0MGUyYTAxOGE3YWY4ZjQ0NGQ3MjVkNDZkYzFiMTA0ZDQ4NmM5YzY3ZjdiZWRlYTFhOWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_14c688f1954c4077bcbffc79a16b07ce",
+      "statement": "semanticSearch 用 FilterExpressionBuilder 按知识库 id 构造过滤表达式，rerank 开启时先把 topK 放大到 200，scoreThresholdEnabled 时把阈值传给 SearchRequest 的 similarityThreshold。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/service/knowledgeBase/impl/KmcKnowledgeBaseServiceImpl.java#L464-L500",
+          "version": "repo-lines-v1:sha256:07a5202d481d752e05c54f20a9ba5902366a7ceb5a0158eb49289fa3f34e50bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjOTBjNDIzZjkzZmNjZWE4MDg3NDEwNjBjOTk4YzBmZmU0Mjk4ZTU5MzljNDlkOGYxYzZiZGU2YTVhZDFmYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3OWRjNzg0YjEyY2VkZWM1N2MzYTJlNWNjNmI2YTI0YWM3YjE4ZGUxYjE1NTU5NzJkNmZjZTRlYzIxODZiZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExYzFjZDQ2MWVjNTE0YWVjYWYxNmU4YWU5N2VkNGEyNDNkMWM5ZWI1YzUyZGY4YzBjY2MwNWJlOWY4ODg3YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5YjA1YzY0N2Q3NTIwYzMxY2Q5Y2ExYWVlNGYxMzMwZDZjOTNiYjAyZjhjMTE4OGJmMTFiZTk3NGEzNDdkODcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a6c59870f98a4287984ff60d975fbc63",
+      "statement": "fullTextSearch 打开 Lucene 索引目录，用 StandardAnalyzer 与只解析 content 字段的 MultiFieldQueryParser 查询，并以 knowledgeBaseId 的 TermQuery 作 MUST 条件限定知识库，阈值过滤发生在拿到原始 score 之后逐条比较。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/service/knowledgeBase/impl/KmcKnowledgeBaseServiceImpl.java#L503-L557",
+          "version": "repo-lines-v1:sha256:93e79161296951d58da181c78d0f61e0ceba6ccc3ea8f74628a263ca805ad9b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjZjkxM2ExYjJlYTBiZmMwZmY0YmRjMWI4MTBlNDExOWExYzdiM2QxNDA5ZWZmYjM3YjkwNjdlNGY4OWI2ZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExYzFjZDQ2MWVjNTE0YWVjYWYxNmU4YWU5N2VkNGEyNDNkMWM5ZWI1YzUyZGY4YzBjY2MwNWJlOWY4ODg3YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmNzIzMTg2NTNhZjViZDc4NGNkZjhkNzUyZGVjODg3OTU5MGZlYmNhNzRhZTQ2NGIyNDcxNmU4NWUwYjUxN2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7de80bd1ca1e4688b7764a9df3149596",
+      "statement": "hybridSearch 用固定 3 线程的线程池并行执行向量检索与全文检索两路 Future，再按 rerankingMode 合并：weighted_score 按 vectorWeight 与 keywordWeight 加权累加去重，reranking_model 则直接合并交给 rerank 模型。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/service/knowledgeBase/impl/KmcKnowledgeBaseServiceImpl.java#L563-L616",
+          "version": "repo-lines-v1:sha256:c91256c54123143bd68f644970a1d439c040aadb0027b247ae8df7156499152e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyMGM2NTFlYzExNDRlMGMwYThmZmYzY2MzMjdmZDQ0NWY1MzNhNTE4MzJhY2I2YWM2ZGU0MDlmMjIwOGU3OGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkMWUxZTI2MGJkYTc3MmZhYTk4MTU1ZDM4MDhmMDk1YzhiZDJhN2U5YTUzNmNiNzdiOWE0N2M3MTQ0NjE2NzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2MGQ5MzdmMGJjMGFhZGQxMTAzZGYyZDM3MjY1MzAxNWIyYzQwNzdlYjRkM2I1YmFlODA5N2FjYTY2NTkzMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2MmRiZjM1NDFjNDU0MGUyMjY4Mzk5YmJhYzAxNzY4YTdlMjQ3YWViNGRmOGE2OWFmMDE0MWMwYmQwMGYyYjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_41fdc96324654a22937f6bb0864c4507",
+      "statement": "混合检索的线程池由 getOrRebuildExecutor 提供，核心与最大线程数均为传入值（混合检索传 3）、队列容量 1000、拒绝策略为 CallerRunsPolicy。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/service/knowledgeBase/impl/KmcKnowledgeBaseServiceImpl.java#L758-L783",
+          "version": "repo-lines-v1:sha256:3967c191a93d40ba171d0bf14980a8b245e4fc8cc9cb53d836e3c9afe4d843f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxZjFiMDJkYjhmM2JiZjI5YmM1ZjQzZjcwYjdmNmMwMGZiNTllYmU0Nzg2ZDk0NWZhY2UwOTA5ZTIxYjk0NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkMDc4ODM1Y2IxYjI5NWZmZmVlMTdmN2NhZGZkYTRiOWI2ZjllOGUyZDVhNTI4MDkzYzlkMjhjMDBmZjhhOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb174041e0404a4c992630e0e5eb1974",
+      "statement": "reRank 通过 aiModelService.getRerankModel 按 provider 与模型名取得 DashScopeRerankModel，把候选文档送入 RerankRequest，按返回分数降序排序后截断到 topK，阈值过滤在排序前逐条执行。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/service/knowledgeBase/impl/KmcKnowledgeBaseServiceImpl.java#L681-L727",
+          "version": "repo-lines-v1:sha256:b79917eea9cecd26750b365d1e20ab017bf99db8b679dd0e5232dab5a254d381:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwNzg1ZDVhMGIxMzU5YmYyNDBmZTg2NmM0ODcxNjM1NTUyMTA0MTI5MDJhZGM5M2ZiMTA2ZGI2YzA1NmM3MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczNjE1M2JlZTI4ZDMxZjQzMjAxOWVlYjc3NmRkNTI4YzA5NmYwMGFmNjYwY2RhNmIxMzdiNzVlNDkyNWYxZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiNjUyNjBiZDM2MDlmNGU2YTJjNDM3ZWMxZmYwNzIzMTczNmIzMDkxNTkyMTc0ZmI1YzQyOWE5ZmM4Y2U0YWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0OGQ1YjI4ZWJjNDc5OGQ3NTk1MTc4YTUwZDBjZTE1MTBhYmQyZGU5YjM3ZDIwMDIyNTdkMGJkN2M0ZDQ4M2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_885b481666854b69a4c08230d83ca44f",
+      "statement": "IKmcApiService 对外暴露知识文件查询、知识库查询、分类树与 recallTest(knowledgeId, query) 等契约；KmcApiServiceImpl 把 recallTest 委托给知识库服务的检索并将结果逐字段复制成第三方风格 RetrieveResult。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-api/src/main/java/tech/qiantong/qknow/module/kmc/api/service/IKmcApiService.java#L30-L75",
+          "version": "repo-lines-v1:sha256:a084889edd2ba22486ccbe6868cbbe5ae555630523ae5db2c2be093b25125d75:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNjEwZmZiNDEwYWZkMDhiYzMwNjk4YmUzMjM5ZDYxOGMxN2IzNTI0NzRkODY2NzZmYzM1Mzc5ODE0NjYxYTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3MDc4YjI2OTU3YzhhMzg0YTVhZjM0NTQ4ZTIxNTI1NTZjMjIxOGI1NDg0NDMxMGQzZGU4YmE4MTU4MmUwZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzNmRlMmViZTg5MDkzNjNlNmU2M2NkNzE3NzA1OThkYjAxNzZmNzhjOTY4M2JlYTlkOGQwNGNkMDg0NjQzMjUifQ"
+        },
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/api/KmcApiServiceImpl.java#L125-L161",
+          "version": "repo-lines-v1:sha256:96a17b0dec945a0b59ed98d8938eb08dee95cfab55ce5d034bb8c05bb125aaa8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3NzM2ZTE4MGE0NjEzYTQzMzg4MDVjM2I1YmUwYTljYzUzOGIyMWFkZmU3MTExZjFlZjc0OTIxYzcwZmIyMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3Nzk4OTU2OGE4YmJmYzA1ZDRiYzNmN2MxNzc0MTVmNzMwZGQ1ZGJlMDE1MjU0ZDNmZWQ0NmQyODhkZDY3OWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4bd3cc125ce243d89dc2e4778a2ec185",
+      "statement": "SearchKnowledgeTool 以 Spring AI 工具形式封装知识库检索：apply 调用 kmcApiService.recallTest 并把结果序列化为 JSON，命中为空时返回“知识库中没有找到 … 的相关信息!”文本。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/tool/function/SearchKnowledgeTool.java#L36-L55",
+          "version": "repo-lines-v1:sha256:3516f41935edbc3bf7c1da4124e6864154eafd9ed002caaf66666be95a3d8220:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YTE2YmZiYWIzM2NkNGZiNzFiN2M3Njc0MWMzNzUyZmRiZjE1NGI1YjA0MDYzNDBlMWYwODk2ODk2NDlkYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhN2VhNWUyNjcwYjQ0ZTI3MzMwNzhjZDdmZWJmNTFjYmIwNDg4ZGQ0N2UyNTgwN2M3YTVlOTExZjdhZDQwNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_294e7d9a72c8450ab3133ddc51b7669b",
+      "statement": "kmc 在 /kmc/sync 下提供 testConnection、fileTree、fileList、filePreview、fileDownload、resolveCandidates、importDocuments 七个第三方存储浏览器端点，前六个使用 kmcDocument:kmcDocument:document:list 权限点，导入使用 document:add 权限点。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/controller/admin/sync/KmcSyncController.java#L134-L188",
+          "version": "repo-lines-v1:sha256:cd97eb44fae2d1c6981da10d167590ad6669ac55c5ff087088ce9db3a2f32d0f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmODM2YWEwMDRhZmU5NzY0NDFlZjMzZGY2ZTYwZmVkZmMzZGJlODM4OWU5OGMzMGYyYTM3MWI1OTQ0MDM5YzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjYjRlYTUxMTMzMzg3NjE5ZGNmYWMyOGI5YWM1ZmFmMDlhN2NjYTg5MDBiODY3YmJlZjY1NjFkYTJkNGE3YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwNGY4OWZjMGVjOThjOTgyNDE4M2U3OTVkM2VkZDE5ZTkzMGY3YmM0NzFmOTAxMmFhM2Q1MDNiZTJmODk3NGIifQ"
+        },
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/controller/admin/sync/KmcSyncController.java#L61-L61",
+          "version": "repo-lines-v1:sha256:76473372442001c824ab217abc2201f1ddcc58b60628df6027d6997e807119ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzY0NzMzNzI0NDIwMDFjODI0YWIyMTdhYmMyMjAxZjFkZGNjNThiNjA2MjhkZjYwMjdkNjk5N2U4MDcxMTllYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzY0NzMzNzI0NDIwMDFjODI0YWIyMTdhYmMyMjAxZjFkZGNjNThiNjA2MjhkZjYwMjdkNjk5N2U4MDcxMTllYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmZkMzQwMzRkOGFiZGQ2ODNiNjljZmYyNzVlNWE4Mjg4MjE1OWIyMTBiYWJlMzgyOTRhY2Y3ZDNjNGNkMTE4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTA2N2IxYTg5NmNkOThjYmZkYTE2NWNlODIxZWNjMTU2YTg3ZDZmN2YyMTdjZDg3ZDljZTU3N2ZhMWExYmUxNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_355d0347e39c4e1ea7fc85e6c31dc4fc",
+      "statement": "前端召回测试面板允许在 semantic_search、full_text_search、hybrid_search 三种模式间切换，组件内默认 searchMethod 为 hybrid_search。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/views/kmc/knowledgeBase/components/recall.vue#L182-L236",
+          "version": "repo-lines-v1:sha256:6b0c54863a50bf0393139bdbac28b8dc636f17c826f642d66a0a622644f8fc55:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmODg1ZGE4MDhiMTA2Njg2OWRkYjg4OTFiZDhmNDEzZDE4ZDRiYjA4MWVmY2IyZmZlNDE0YzFhNzNlZWQzYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNDM1ODY0ZTM0ODA1OGUzMzBlYjJiYjkzZjM5ZDI3OWQ3MjJmNDRiNzE4ZmZhYjJkM2U5ZmY1M2NjMTRiN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkZWM2MjdhODUxMDM2MDhmY2Y4OTUyMjhlMDNmMDkxYmM0NjhhZTIwNWM5MDM0NWUwMmQ4MDk0ZWQ5MTA1MTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzMzE0YzM5OTA2YmJiYjcwZTk1NTRhMTJhZDQ3NmY5MjE1YWY0M2U3MzEyOWZmZjRmMDIwMzc0ZDdhMjM0OTkifQ"
+        },
+        {
+          "resource": "repo://qknow-ui/src/views/kmc/knowledgeBase/components/recall.vue#L745-L752",
+          "version": "repo-lines-v1:sha256:8b8f67c1f6e91d00ad39f7b5256fbd4d1551718d1443cc6f8cb64bcf7c1879b5:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk1MTM1NjI0MGFhYWY5YWM2MThjNjUwMGNkYjA0MDc1ZDEwNTNlMDhlMDgwZDlmOGM2ZjE5M2NhYzZmNDFhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWEwMzYzNjc5Y2U0ZDE4NDkzNGNiZWIxZmU4ODRmZmY0OTQ3N2YzZDg0YzE3ZTM0ZDUxNTJhOTRlNGQyZmJjZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmUzY2FmNWE2YWZmZmIwMjExMDA3ZGMyNzBiNTYxYzU3NTZlZWY2MjkwMTEwMmI0ODFiNjI4NGM5MTk5MDBjYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_916e347307eb468cb7377ae511c5d1f1",
+      "statement": "前端知识库表单新增时默认 indexingTechnique 为 high_quality，编辑态下若已是 high_quality 则该选项被禁用，不允许把高质量索引降级为其它索引方式。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/views/kmc/knowledgeBase/index.vue#L127-L138",
+          "version": "repo-lines-v1:sha256:3d24f618398a0d1c30c579ac43461703dda3adadecf4214b59349a0e4c6cb613:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmOWM1Yjk4ZDNhOTVlMjEzNjM5NDZlYThhMTA3M2NhZDE1NzRhZWRlOGU3YjUyMjJiNGQwNDhkODY3ZTQ4YmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmYWQxNjQ1M2M4YmM1OGU5NTFkMTkzZGVkYWZiNTk5YzNlZmI4ZWQ5MTY3M2ZjN2Y5NmY3MzQ4N2YwOGYxNDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkYzJhYTk0ZjlhODAzMmMwNDE5YzRiMjU4YjM3YWIyMTA2NzYwZTMyMmQxMzMxZWMzMjBlYTY3MTJkYjY0M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyMDY2ZGI3NzIxMDAyYjgwMjMzMWQzY2Y5OWNhNWEyMDQxMWYxZTNiZmI3MmIzYzNhZjBhOThkMDZkNGY3N2UifQ"
+        },
+        {
+          "resource": "repo://qknow-ui/src/views/kmc/knowledgeBase/index.vue#L575-L580",
+          "version": "repo-lines-v1:sha256:9d81733be702ccf5f0dc2ca296bdb181f62eb6c789912b79ee90977919e4215d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjgxNjcwMDJmNTQ2NjQ2MzU5YWE3MDE0N2MzOWViNjk2ZjBhZDQ2NGVhZDgzNTQ2OTBkZjFmM2Q0ODBlZGRhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc0MWU2NTEwODJiNzk3YjczOTdjZWRlMWEyOTA2MjVkNmM0MWJjOGZjYjJlZjYxNjhmOWJmNDQ3ZWEwM2Q5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWUxZDkwZjcwMGQ0ODVhY2FjNGUwNzFjMTlhMDVlNWRjOGFjZWU0MDliM2M5NGIzNjZmOWM1YjNlNzg5NTU3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmZhYWVmZjNhM2YyZmE4MjI5NDE4NGI5NGI4ZDZlY2ZhYzQ3YmFiZmRmNWI4MDUwMzg0YmUxODg1OTM1ZmUwZSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-21T15:52:08.469Z"
+  }
+}

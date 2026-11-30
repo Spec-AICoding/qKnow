@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:3806133c95ac9ba3fe0aab626479d5009d9fb96ad3ba612e86053115d5e6038a",
+  "claims": [
+    {
+      "id": "claim_e930008f3a9a4c57afea00895ce1f51c",
+      "statement": "`.qoder/rules` 下四个规则文件通过 frontmatter 的 trigger 区分生效方式：backend-layering 为 always_on，commit-pr 与 db-migration 为 model_decision，frontend-style 按 qknow-ui/src/** 的 glob 触发。",
+      "evidence": [
+        {
+          "resource": "repo://.qoder/rules/backend-layering.md#L1-L3",
+          "version": "repo-lines-v1:sha256:fd269b1b93b718a2ffb4d583db4085007af5219111cf2e2c7a7ef2cc50e42b36:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDJmMGI0ODY2NzA3ZmQxMGU2OTIxNWE4NjczZDlhM2YwYzQxZDUyNDg2YmI2ZDY4MmIyOTUxY2M0ZDBhNTI5NCJ9"
+        },
+        {
+          "resource": "repo://.qoder/rules/commit-pr.md#L1-L4",
+          "version": "repo-lines-v1:sha256:26e9498a0f643608c9d55e2608b7ff907e962e70b434f13474e32fb15c963d48:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjVkODI2ZGIzNTVmNGExZDZlYmRjZWExOTQ0NmM4OGM2ZWJmMWVkZjBkZWUzNWFlMmNkMGFlMjY2OTc1ODg0OSJ9"
+        },
+        {
+          "resource": "repo://.qoder/rules/db-migration.md#L1-L4",
+          "version": "repo-lines-v1:sha256:efaa9b2115dc5e7b67436dff25818d319ed910a21b7a4f3ed34198df3171ab1c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjAzNDkyZjZkZDg3OGYxNDVlOGJhNzY5ZjVlOGIyN2E0YTk0NzU3Y2Y5MWFlMzNiZDMwZWM5NzFiYmYwZGFiOCJ9"
+        },
+        {
+          "resource": "repo://.qoder/rules/frontend-style.md#L1-L5",
+          "version": "repo-lines-v1:sha256:4b24b25076569a0db6e52799db5573780e972fb2d67642518347c0c9bb24a139:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDZhMDU5MDc5YTBkOGZjMjQ4MzMxMDk2NGUzYzZmYTAyZDE4NWUwZWQ2ZjhmN2VkMzQwYjdiOTZmOWUxOWI5NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2181d68c8a941a9abfdea883c27f8a0",
+      "statement": "后端分层规则要求包名根路径统一 tech.qiantong.qknow、业务模块一律拆 -api/-biz 双子模块、新增能力优先复用 qknow-framework、启动入口只保留在 qknow-server 且业务模块内不得新增 main 方法。",
+      "evidence": [
+        {
+          "resource": "repo://.qoder/rules/backend-layering.md#L7-L10",
+          "version": "repo-lines-v1:sha256:89e0c5bc50240fd29abb424ebddcd26aec35e702d3742ef0adfcaa11688289f4:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjYxNjgxOWMyZjhiZmU0MDQ4YTA4OGI2YWVkNzRhZDJiYmZjMzJmMzg1MDFlYTdhNzQxZWUzNDUzZDFlZDkyOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTExMTU3ZjU5Y2M2ZDBlMjIxZDdkNzMwMjkzZGNhODc0ODNjZjZlNDYxYWJkNmExMDdiMDVhYjllMzYyNGVlZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDJmMGI0ODY2NzA3ZmQxMGU2OTIxNWE4NjczZDlhM2YwYzQxZDUyNDg2YmI2ZDY4MmIyOTUxY2M0ZDBhNTI5NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b85ad09ed188448fb2d6ad84078270aa",
+      "statement": "Makefile 自述为构建/测试/运行/前端的唯一真相源，要求 AI 助手与人类贡献者一律通过它操作；make help 的目标列表由各目标后的 ## 注释自动生成。",
+      "evidence": [
+        {
+          "resource": "repo://Makefile#L1-L3",
+          "version": "repo-lines-v1:sha256:63aad6d897c08d9cbf7c2a52aac43283b7c0d114db219de75fecb403153dfef4:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmM4ZmVjZmMzOWYwYjNmYzcxMTRkZjFjM2NlOTE4NDdmZDdiMGIzN2IyODM5ZTJjNDEwMTZlYTE5MDUzMDdiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQ1ZTQ4OTBjYTZjNzk1ZWM5M2I1ZTRkNzRhODFlNzQwNzdjN2VkZWM0YTBkNzhkYjhlYzU5NzA5YTMyODdhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWQyODMyODZiYmZjNjMwMDBkNjdjY2U3YzQyZTZiY2E4ODA4NDhkOWM1MjRjMDYwMjYyNGQ3MjEwNDY2ZjI2NCJ9"
+        },
+        {
+          "resource": "repo://Makefile#L16-L20",
+          "version": "repo-lines-v1:sha256:d22b39a82814bf7d9959a28b9fd9d2816208b57ad49daa4ae61e765d170ed07e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjc1NmI5ZjdiNzYyNDdjNjRiYmU1ODhkZDI3M2JkODc0OWUxNWI3ZTI0NmFkZTAxOWVhZDcyOGQ1ZTA1ZjMyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjVjZTNlMGRhZmZhODY0YWYzMjAyYzA4ZmZiM2JjNDg1OTNiZWM1YzZjYWMyYWU3ODUyMGQ1NDMzZWVmYzMzMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjExYTM2NmU5MjIyZTFiNjEyMzkyMmUxM2ZiYjg5ZmU3NDQ3N2M0ZjY0YTM2YTg4ZDM2YjczZmU4MGJkMWM4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTA0ZWYxMWRkMzNiZTY4YTgyZWIxYWYyNDY2NzM5Yzk2MmE0YjAzNWI2ZDhiODI2MGNjZmMxMjE1MmExNTdmMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3997b8b96446477086e3e178e7c08915",
+      "statement": "make env-check 会检查 ~/.m2 中是否存在 aspose-cells 21.8 与 aspose-words 15.8.0，缺失时用 mvn install:install-file 从 lib/ 下对应 jar 自动安装。",
+      "evidence": [
+        {
+          "resource": "repo://Makefile#L22-L35",
+          "version": "repo-lines-v1:sha256:615a905ce43dc54e6cd8b2ba1fc2a8f93e8715247d65be49eaa127ec0071d110:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmMDE3ODk5MDk4YjJhZjdhZmY0NjFkMmE0OWJhN2U4N2I3NDk0YWQzZmFmYWQ3NTQxODBiNGVkN2RlOGZjMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiY2NkNjQwMDdjN2M4NThiNGYxZTVjZjY5MmJjMTE1MjU3OGRhMzY5ZTBkNTA1NjA0MjlhNDNiYzU4MDJjZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwODdiYWNmMzM0MzQ2MDk0NDFjZDgwNTRkNGQyOTA0ZmYyZjg4NTg1MDQ4MDA2NjA0MGE5MzNhNjczYzI1ZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkYWUzNWU5ZGZiZmZiNmZmOGFjNjg1YzE0MTUxZmIwYjJkN2Q5MTdkNTBmM2VhNzAwYjZjMTRlNGRjZjIwZWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5359a4deeb0d4c7e8f93da8d6de03b4f",
+      "statement": "make test-module 通过 mvn test -pl <模块路径> -am 运行指定模块并连带其依赖模块；make compile 使用 -T 1C 并行编译做快速检查。",
+      "evidence": [
+        {
+          "resource": "repo://Makefile#L40-L48",
+          "version": "repo-lines-v1:sha256:312dc90d5da4cc607a6a910e3934d89ec23c6cc1f92e1d0f9767ec40e7ad81b1:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk4ZjAxMWU1NjI3NTViYmE1YjljZTE4MGM0MDMyMzNjMTg3N2Y3ZDc0YjlkZjk5M2ZiNDI1Nzk2OTJiZTg3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNhZDBjY2I0OWExNWRjYjg5MjllNjNlN2IxOGNmYjY1YTk2YzgwMjE5NDY3YmMxMjgxY2VhNTdjMTkzNzJhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2Y5MmJhMWJiMzljNzQ4MmFlNmViYjJiNGE3Y2M4ZTczZDg3NDUxYjMzNmMwMGFhM2I0MTkyMDc2MzY3NTMxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzZlZTA4MzFlNWY4MmI4Njk4ZTg5ZDk4Y2QzNGU2NWZmYzExNWMxODA2NjEzZTQ5OGZhNzdmMjVjYWVhM2MyZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a142f4a604c64bf692a6d9b9c6a7244c",
+      "statement": "默认端口存在不一致：Makefile 的 dev 目标注释写端口 8090，而 qknow-server 的 application.yml 中 server.port 实际为 8099。",
+      "evidence": [
+        {
+          "resource": "repo://Makefile#L50-L52",
+          "version": "repo-lines-v1:sha256:3f5e8a828c304547c2d09dc969196355224acdd11b834813c45a5b2d5447e106:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjI5ZTNhZDdiZWMzZWUzNmE0MzdmNzliYzZmNjM5MDQwN2RiODAyYWFlM2EzNThjNTdhNGI3M2YyZDE2YjQzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjAzNjA1ODMzYzFjMTJhYTE4NjIyNWI0ZTA3OTdmYjRjMzY2ZGQ0NjhhMDBmNDljMzVjMzQ5NmQxODc5Mjc5OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTJkNTI4NWQ2NDZhYzJlZTAzNWY1ZDQ0ZTQ5YTc1ZWNkZDI4MzhiOGQwMzNhNmVlMDE5YWFmYjg4MGU1NjkxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjhjZTRmMTM2ODFiZjcxMWQwY2E1MTQ3ZTZjYjI1YTM0YjAyMzlhNGJmY2QwZjljZmFlODdiYmM4NDBlYWMzMCJ9"
+        },
+        {
+          "resource": "repo://qknow-server/src/main/resources/application.yml#L35-L35",
+          "version": "repo-lines-v1:sha256:84bcb7cb9da09cbced123ec303b8bc2ef4fdac9a1b8100465e54dfb5728c1817:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODRiY2I3Y2I5ZGEwOWNiY2VkMTIzZWMzMDNiOGJjMmVmNGZkYWM5YTFiODEwMDQ2NWU1NGRmYjU3MjhjMTgxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODRiY2I3Y2I5ZGEwOWNiY2VkMTIzZWMzMDNiOGJjMmVmNGZkYWM5YTFiODEwMDQ2NWU1NGRmYjU3MjhjMTgxNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZThlYTE5YjRkYjc5MDFmMzEwOTAwNjk3N2Q3M2M1ZmU0ODViMjNjNGVlZTFjMTY1MTBmMjdlNmY0MTZiMDRjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGJkMTYxMGVlN2IyNjIwNzVkOTExZjQxZmJlNDFlOTA4Y2U3ZTM1NWM2MmQwYWQzMTZjMTBkMDZlMWQxYTNhNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a18b83ce8d874d24a07cbfe43640f029",
+      "statement": "前端 ESLint 采用 flat config，组合 @eslint/js 的 recommended 与 eslint-plugin-vue 的 flat/essential，并叠加 no-var、no-multiple-empty-lines、vue/no-mutating-props 等自定义规则。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/eslint.config.js#L23-L57",
+          "version": "repo-lines-v1:sha256:14ea84c44563f8471c885de7a07c4138774bc90ba29bed08526023864d22e628:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5NjdlMTBkYTY3NDI3ZWE5NDk1YTFjMDk1NTMzZDg3ZGE0ZmE0NjYxNTdlNGMxMDYxMTExMGMyNGYzNmYzYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxZWIwZDJkMDMzYmY2YjcxMzFjYWQ0NjA5NTVlODQ4NDNiMjMyNjJjODMxYzY1YWU3NjI1MmJkODMyMzk1NGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2NDY1YTE0NWUyNzZlYzQ3NGU2ZmFmZDVmYjY4YzFjNDlmYjIxMzhhNDQzNjkwNjg2NzhmY2IzYjU1ZjYzNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViNGY5YjU3MmJkZWQ2ZDEwNDRlMDFiZTJjYWJjMTdkYzU2OGZkOWRlNTNiZWE5MmUyYjk4N2IyZjEzNmEzNWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8f8171efe78d4ce5a3e58b5df0540ccd",
+      "statement": "qknow-ui 的 package.json 只提供 eslint:lint（eslint src）与 eslint:fix（eslint src --fix）两个检查脚本，没有独立的 format 脚本。",
+      "evidence": [
+        {
+          "resource": "repo://.qoder/rules/frontend-style.md#L10-L10",
+          "version": "repo-lines-v1:sha256:1bef6dee595adbea5e69b068ef0a5acb338d919b11e6d73700e03a41aca227ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJlZjZkZWU1OTVhZGJlYTVlNjliMDY4ZWYwYTVhY2IzMzhkOTE5YjExZTZkNzM3MDBlMDNhNDFhY2EyMjdhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJlZjZkZWU1OTVhZGJlYTVlNjliMDY4ZWYwYTVhY2IzMzhkOTE5YjExZTZkNzM3MDBlMDNhNDFhY2EyMjdhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGIzZTY4YTY0YTg5NTM0YjVlYTI2ZWUzMzg0MWY4Y2E1Nzg4ZWNiM2M0NzQzOTNlOTk3MGI1MDkwN2ZjNTUxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjBhYWUyNTJkM2MzYTk2MDUwNDA3M2ZmODg3MGYxNTg4MmRkZDJiNWM5NzM2MGY2NDcxZWQ1NzE5NTcyODcwMSJ9"
+        },
+        {
+          "resource": "repo://qknow-ui/package.json#L8-L15",
+          "version": "repo-lines-v1:sha256:6e2465446c75ba9082408432acee0e30beb7878443ffaac81e23aa36edb71f0f:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjFkNmM1ZDlhMDMxOWViZmNlODg0OWNiZDA0ZmRjZThiMzY4ZDI5ZmFlMzY1ZDUwZTQ2ODk0OGMzMDRlYTNkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjcwZDMwMWEyMGRkODdkNDQ5MTNiM2FkYWQ5M2ZjODc5ZDJmYzdkN2IxYmNkZGNjNmFlMDUwZDFmZDYxNWIxZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f2cef25167f4e129d4a808f63136e20",
+      "statement": "提交规范要求分支命名为 类型/简短描述（feature/fix/docs/style/refactor/test）且目标分支优先 develop，Commit 为 <type>(<scope>): <subject> 且 subject 不超过 50 字符、首字母小写、句尾不加句号。",
+      "evidence": [
+        {
+          "resource": "repo://.qoder/rules/commit-pr.md#L8-L10",
+          "version": "repo-lines-v1:sha256:0bbcbe0c28debeb6b9ba29f5f9fb8f7cd8c140d17a11bf1499dc52e462ed90d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNlYjZmMTM0NzE0OWY2MzczMDQzMjBkNDEzMjk3NDFjNWI0NDc0YzBlYmY4YzI5YjczMDEwOWE2ZjZlMjIxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZiODViNjAwOWI2YWZhM2FkYTBmMzM5MDY0YTA0NDgyODQxMTA0NmI4MGYyMzY5MjU0OWI3MWI5ZTc4NGNlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjVkODI2ZGIzNTVmNGExZDZlYmRjZWExOTQ0NmM4OGM2ZWJmMWVkZjBkZWUzNWFlMmNkMGFlMjY2OTc1ODg0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://CONTRIBUTING.md#L19-L46",
+          "version": "repo-lines-v1:sha256:f79c9b5fc9e6d371fb0728cdbcf94908603a9d8b3f2eb4e16b8b0580819f0c34:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkODBmMGViZWVjNDM0ZWUwNTk3YzBhMTA1YWYwNTAxMGY4ZTZkMmMyOGEyMTc1YWM3MjIzYmVkNTYwYTJhMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1M2M2MTk4ZDFmMjJmN2Y1MzE0MGMyOTYyYjliMWJhNWZjY2ZmNDc1NjIyODdiYzZmMTRiMWM5YzgyNTVkYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwMGYxMGNkMGVmODI0NzI5NjcxOWM1ZjBkM2VlNzlhZGY5YTg2NmVhYWFkMjk4NGRjMGY4YWUwZjQzNjg1NjAifQ"
+        },
+        {
+          "resource": "repo://CONTRIBUTING.md#L47-L69",
+          "version": "repo-lines-v1:sha256:8ea478ec285f69fbc48cd7ab39d5c20f549190f30dc3d333e2d9780db0de31fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmYjE2ODgzYTY1OWQwNGVhZjYzMTU3NDg5ZWNiMjgxOTE4NTUxMDQ0NjkxN2E4ZjMzNzhmYTVmMzI5ZjE1NzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4NDhiNzMxNGMxYjM3MmFkMDIxMzg1NDQ4MjU2OWIzYWI4NGE3OTZiNzk4MjU2Nzg1NzEzOGQ5ZTU0YTY3ODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2NGY4ZGYzMjVkNTQyMWQ4N2E4NjBkZDY2YmYzMzI2ZGMyZTI0MTU2ZWZhZGYzMDk3Y2M2MjkxNGQ3MTc5OWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwMzI4NGYzNGFmZWUwOGNjMjBmZjFhNGMzNDhkMDA1M2U5YThlNzc2Njg2MjkyZjkzMWM0NGVhMmRlNzQ1OTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7aabc626aa444549d61a01ae97dec61",
+      "statement": "PR 描述必须使用中文并按固定模板分五部分：PR 目的（关联 Issue）、实现内容、测试情况、其他说明（不兼容变更与文档同步）、截图或录屏。",
+      "evidence": [
+        {
+          "resource": "repo://CONTRIBUTING.md#L90-L117",
+          "version": "repo-lines-v1:sha256:1c22cb08fb48396a1290f4a3881abc4cbcb9eb727baa51f10eeebad8bf02c953:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyOWViMjBhODFlNTQ3ODkxMTg0NWEzZWZmM2E5N2I1YzkyOWQ0Njk1ODkyMGY4YWE2ZThmZGY2NGE0YjhiYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5YTYxNjUyZTRjYzg2MTBlOWRmYzQzZGZhNzBhZjQzNjBkMjIyNjlkNDg4YTZmODMwMzJiODY3ODA1OWNiOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjM2FmMjYyMmQwMDVmMTJhNzc0OGJjZGFiNGM0YmJmNWU0ZGJjMWQ2NDcyZjk5MWZkMTRkZjgzMzU5NGI1NmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0299b9ccc7c48559fca18b540ea2e71",
+      "statement": "数据与存储变更规范要求 MySQL 结构变更同步 sql/mysql/、Neo4j 变更同步 sql/neo4j/，MyBatis-Plus Mapper 改动与实体、XML 保持一致，Weaviate 与 Neo4j 等有状态服务的变更需评估存量数据兼容并提供迁移步骤。",
+      "evidence": [
+        {
+          "resource": "repo://.qoder/rules/db-migration.md#L8-L10",
+          "version": "repo-lines-v1:sha256:01b31a13ad84729e7c6e5785d22f1f345d8a196481923d9cbb28512a449e8d92:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Q5NjE3MWE3OGZjNmM3MDZlMzk3YzdiODhjOGU3MDY2YjZlYjEwNGMyMjU2Zjc5Y2MzZWRlM2E3NzIyZTRhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTU2ZDg5MGYyOWM0ZmZjZTlmZThjN2I4Y2VmYmYwMzU5MjYwNWJkYzY4ODM0Y2JlNzY4NmIxZDM5NTdlMGE3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjAzNDkyZjZkZDg3OGYxNDVlOGJhNzY5ZjVlOGIyN2E0YTk0NzU3Y2Y5MWFlMzNiZDMwZWM5NzFiYmYwZGFiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fcaad8850d394a6d9be944fde37f9417",
+      "statement": "sql/nebula 的 Schema 由人工在 nebula-console 中按 01_space.ngql → 02_tag_edge.ngql → 03_index.ngql 顺序执行，程序不执行任何 DDL；CREATE INDEX 后需 REBUILD 且重建异步，只有 SHOW TAG INDEX STATUS 全部 FINISHED 才能把 graph.engine 切到 nebula。",
+      "evidence": [
+        {
+          "resource": "repo://openspec/changes/add-nebula-graph-store/proposal.md#L14-L14",
+          "version": "repo-lines-v1:sha256:75f65e6eb18ecc9a72f21b1c9e47185d354765d7300d338dd0b7ea54e0b8f525:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzVmNjVlNmViMThlY2M5YTcyZjIxYjFjOWU0NzE4NWQzNTQ3NjVkNzMwMGQzMzhkZDBiN2VhNTRlMGI4ZjUyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzVmNjVlNmViMThlY2M5YTcyZjIxYjFjOWU0NzE4NWQzNTQ3NjVkNzMwMGQzMzhkZDBiN2VhNTRlMGI4ZjUyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjE3NGMyNjMyN2ZiN2VmN2FlMjBkYjhiNTkwY2JiZGQ2ZDFiZWY2NWJiODY4OTlmODYxNzEyMTE2M2FkOWQwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDQ4OWE1MGZmNDk5ZWY2ZGE0MDI1MzZhY2JiMDYyMGU5NDY2YmRjZTgwNjkyYTBlM2I3YWFlNzAxZWI1M2VjNCJ9"
+        },
+        {
+          "resource": "repo://sql/nebula/README.md#L33-L50",
+          "version": "repo-lines-v1:sha256:d5dc54cf067675d8ba7e375dd35e9e3111f6038254592a269fa7ddb12fff4ba0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNDczMjA5MTQ4MGQyNTE3ZThiZDcwYTc2MjIzZjc5NTU5N2RlZTczYzQyNjkwYjRjNjAyMjcyNDZjZDQxN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxMWVjODcyOTc0NmJiOTM3MmI2YWQ3M2VlMzkzMzYxZDZiMWQxZGFmYjMwNTdhMzJjY2JmOGJhOTE2ZWY0NjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwYWRkZWJkNjRmZTJjZDA1YzRmZmYwNGMxYzVlMzU5MGQ4YjdhZmY1Yzk1MTJhYTE0MTNiODk1MjRhZGY4NmUifQ"
+        },
+        {
+          "resource": "repo://sql/nebula/README.md#L6-L25",
+          "version": "repo-lines-v1:sha256:41df66a648e3588c2d55427a98c3ddc49acdae9367c4a984ec4df1035ca858ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwYzBiZDIzOTk2ZjYxZmNiYzExYTJhMzAwODlhZmU3ZDNmNDEyNDVjZWFlY2EzOTUxYTdhNGZlZGNjMmZhYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3ZWEyMTZjNGFiOTg0ZmY3M2NmN2Y1OWNlNzBiODRlYTYyMWQzMmQwNjhiMmIyYjhjNTQ4NWFmZjNiYTllMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYjY0ZDBkNjEyNWFiN2UyMWE4ZTgyYzdmOWMwOGJmNmNmYTkyYTRkM2E2MGE0YzRjMDVlMGRkYTE5MDc5ZGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c72ef53d3cd24150bf7c9e45d358dc47",
+      "statement": "Nebula Schema 每次变更都必须同步修改 Java 侧 NebulaSchema 常量并在 sql/nebula/README.md 的变更记录表登记原因与生效版本，否则启动自检会因标签枚举与登记表不一致直接阻止启动。",
+      "evidence": [
+        {
+          "resource": "repo://sql/nebula/README.md#L101-L110",
+          "version": "repo-lines-v1:sha256:052fb8766a9d74209fe17cbf3d5e75477533a3aa0aa036b2860e7ade69c4c28c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMDY2OGU4YTJmYzdkZTBhZmQ0ZTY2ZDIxNTVkNGNlMDFiYmU1ODc4MzU1Mjc1YmFiNjFmODBlMjFkMzliN2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzODU1M2VmYzY0MTc1MzIzYTdlMDJlOTMzOGVkNzllZDgxZDVmMjcyNzg1MWE1NjdiMWRkYWEwNGI4YmY5ZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjMWY1NzIzMDkwN2MxNTkwOWRmNDg5ODY4MTRiYWVmZjMwZDU3ZmFmODY1MTdmMWVhODViMDUwZTk4NGNlNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxZDlhNjNhMjVkZGFhMDQ4ZWFkZmU3Yzg4NmVkZWJjYzFmYTJmNTdjMTk1Y2NlYjJkOTQwMDliMmQ1ZjM2YTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_79ea23b9d4614720a2f39da6f60aacd2",
+      "statement": "GraphStoreContractTest 是只依赖 GraphStore 接口的抽象骨架，由子类提供 store() 实现；每个用例用 ThreadLocalRandom 生成随机 task_id 作为命名空间，并在 @AfterEach 中就地删除自己写入的 ExtUnStruck 与 GraphEntity 顶点而不依赖清库。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/test/java/tech/qiantong/qknow/graph/api/GraphStoreContractTest.java#L40-L76",
+          "version": "repo-lines-v1:sha256:2fa5ed3f882ef48c0658fa98530aea6cd6be6032ba00b56261c2f0162aa62245:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1YzBhMGY5NzM0MjIxNTBhZDEyMzllNjJjMzJlZTAyMjhhZmFmZDVhODkxNTZlNTYzZGRlM2IyNmM0ZjlhNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1OGU3YjM2MjE3Y2QyOWZlYjYwODZlMGJjN2ZhOGYzYzhhNjgzMjU2NTMxNzM0MGQ4MzE3MTliM2MwNDVhMWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_669743084cb74a59820df9bf5873ad4c",
+      "statement": "契约测试固定了写入语义：saveAll 必须把顶点标识写回实体、保留业务标签并落库未提升属性，同一批数据重复写入后顶点数量保持不变（幂等）。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/test/java/tech/qiantong/qknow/graph/api/GraphStoreContractTest.java#L78-L102",
+          "version": "repo-lines-v1:sha256:a7deabac8bf71dfca15ce281a318ec28be46134b6aad849f242e907f0f683d90:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmNWFiYTUxMjZlOTEwZGY1NGQzNDFiZGM0ODgwOTBmMjBmY2VjZDg3OTY1NDMzNzU0YWMxNjMxYWM3N2M0MGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmYjg3YmJmODYwMWE0NDkyZWM2ZTc3ZjY0ZmNjZWRkMzAyOTY1NWI0OWVmNzJlOWY0Y2E4MTZhODA3ZTBkNTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ebf6c7a402741ebaf16ca839106c33d",
+      "statement": "契约测试要求 mergeRelationship 后 relListMap 必须包含 id/startId/endId/startName/endName/relationType 六个固定 key，且 nodeListMap 的属性 key 必须带 dynamic_properties_ 前缀并不得泄漏 com.vesoft 驱动对象。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/test/java/tech/qiantong/qknow/graph/api/GraphStoreContractTest.java#L124-L163",
+          "version": "repo-lines-v1:sha256:01cdd7c01a99104f8b44c54ea0dff3e83548f754554f3cafd703fe21be9b4e8f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhMzQyODdlZWQ1ZWMzNTVhZWI3ODgxOWYyNzQ1ZGFjNjlkOWNkMDM3Y2JhMDY0ZGIzNWVhZTlkOGIyN2U1NmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhOWZiYmIzOGIwZGVkZjczZDA4YzZjOTRiODBjOTdhYzcyODI2ZmM3YTAyNDYxZjY0MjBkYmE3YjEwZTViZGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0472f40f9a484d80a093143828c5eef4",
+      "statement": "deleteRelationshipById 在契约中被定义为成功语义的空操作：调用后 countTriplets 必须保持不变。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/test/java/tech/qiantong/qknow/graph/api/GraphStoreContractTest.java#L174-L191",
+          "version": "repo-lines-v1:sha256:68381a31c88839c234154d77e37a79dd93d5ba928225284e7a801fa9b8993c90:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyM2QwMzFlODFhYzE3ZjIxODhjNjQwOGE2OWQwZTAyNTU3MjhlZTVkYjAxNzIyYjVkNDM4NjNmNTYxNTg1OWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljZDhjZTRmMDcyYmEwZTVlMTNkNTlkYjZhN2MwYjk0N2I0ODQ5MjcyMWRhZjJlMzc1NGNkN2Y0N2EwNTBhM2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d530e4c86a5d42fc88478b8e622769af",
+      "statement": "Neo4jGraphStoreContractTest 整类 @Disabled，原因是 Neo4jGraphStore 依赖 DynamicRepository 与 Neo4jClient 两个 Spring Data 代理对象，且为 qknow-graph 引入 spring-boot-starter-test 会把应用上下文拖进框架层测试路径、违反框架层不反向依赖业务模块的约定；类注释给出加 @SpringBootTest、注入 GraphStore、删除 @Disabled 的启用步骤。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/test/java/tech/qiantong/qknow/graph/neo4j/Neo4jGraphStoreContractTest.java#L28-L53",
+          "version": "repo-lines-v1:sha256:380a88667faf887bab957e9fb5c6cff374bd18846636a9e5bdfaf5bb17d49fe3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyM2NiNGMxM2Q2Nzc1OWQ1NGY3NjcxZDQ0MDM0OTcyZDA5MDNhMzlkMDhhZmFlNzNiYjk4MWViOWFiMGRjZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MjFiODY3NWU5NTA0ZTVlYjA2ZjA0YzcwNzAxZjhmNzY2MjY2OGIwMjI3M2Q2MjkzZjllOTg2YjBlMmNiMzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlYjFmZjY1NDRmNjc0OGMxZTE0MGIwNGE3NGMzZDI3ZTRlNzNiZmUzOGUwZDY0ODNjN2VjODk3YWRjMDVjNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3ODk5OTg3N2ZmNWFiYjg4MTRiZTkwODMzMDc0OTI1NjRjNTY5NzY1NjU5NzBhMGNkMWVmOGIzZGZkOWFlZDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_72f617ab6d894036a5b4b0c6c1e781c8",
+      "statement": "NebulaGraphStoreContractTest 通过四个 @EnabledIfEnvironmentVariable 门控 NEBULA_HOSTS/NEBULA_USER/NEBULA_PASSWORD/NEBULA_SPACE，四个变量齐备才执行，运行前需先执行 sql/nebula 的 01~03 脚本并等索引 FINISHED，从而保证 CI 不依赖外部数据库。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/test/java/tech/qiantong/qknow/graph/nebula/NebulaGraphStoreContractTest.java#L28-L58",
+          "version": "repo-lines-v1:sha256:d7e7ce0c13e76b60561286146b5141d5d83d63f116b129811cd58213f8560807:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwZmU0MGRmNTIzYmQwMGQ3ODMwNTA5ZGZhMTQxMjhmZWZmNjMxMzViOTAwNjVhOWQ4NTZlMjllM2M2Y2QxOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxMjNhYmExOGRkNDc3ZjhlM2U0MmI4ZjNlMjc4YjU2OWVlYTk4NmFjNjY0YzYxMTgyY2MzNTNlNDc2Mjk4NTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlYjRlNTcyZGYzZTYzOGFmNzdiNThhMjlkYmRkN2E0MTFmMzlmOGY5NzBmNmNlNTkxOWVmOTdlY2Q5NGNhNTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec9bb1d13d4d4bb0a72851210693d3c6",
+      "statement": "GraphIdTest 以纯单元测试守卫 VID 派生契约：同一业务键派生同一 vid、vid 恒为非负 63 位、2000 次抽样无碰撞、空键直接抛 IllegalArgumentException，且 edgeId 由两端 vid 与关系类型共同决定。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/test/java/tech/qiantong/qknow/graph/api/GraphIdTest.java#L31-L88",
+          "version": "repo-lines-v1:sha256:6a628704070de4c8f3f3a5e1c74452b65c7983b98df20ba482f2cafd6ee38fe2:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1YzUzYzc2MDhlNTY4OTg2YTZiMDA0YzRlNzdiZTE0NWE4MDA1OTAzYWQ0N2E3ODAxNzc4ZmRmNDU3ZTUwYjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiNzMxNWRiMTk0YjkyMzdhNmM3OTk4MWMzZTk1ZjliODc2YjNkZTNkNjA2ZTY2NjFjYzYxNjVkNDE3YjkxYTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c37812431ae46eeb3b453d844f4ec4c",
+      "statement": "业务模块的测试基本是空桩：DmTest 与 KmcTest 只有一个空 test 方法且 @SpringBootTest 被注释掉，qknow-server 的 ProjectRenamer 是需要交互式输入路径与包名的改包名命令行工具而非测试用例。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-dm/qknow-module-dm-biz/src/test/java/tech/qiantong/module/dm/DmTest.java#L19-L29",
+          "version": "repo-lines-v1:sha256:36b44b717b6a5a065b3bfecfa9ad816a639dbbc3c515abca2b1e525eff02c701:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxODU2NzBkZTQ0MTYzOWMzYjliY2E1YjY3NGRlMjhjMGUwYTY4NjM5MTNhYWNiMmEzMDkzZmU3ZWNiNzA0NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlMTRkNjQxYTc0MTgzOTI0YmFhYWE4OTIyZmMyMzkwZjI5OTVhNDNiZjZlZjVhZDAxZjgwNjQ4YjRlNzk3MGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjZjRiY2NmNGU5NWIzMDNjZTNkNGEyY2FiNGM3NDk5YWQyMjA3MzM3ZmZlYzg4NDYxOTljNGFhZWRlNjZhYmUifQ"
+        },
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/test/java/tech/qiantong/module/kmc/KmcTest.java#L19-L29",
+          "version": "repo-lines-v1:sha256:e70d84edf4b7df543a15da674916ece3cf3a2bdd1339d790dc468d682c64aac9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5ZjYxYTlmN2MwYTg0ODk3MTBhM2NjZjk5MDAxNzllYjRjNTM4Njc5MDA1YTcyZTE3YTg2ZTYxOGE5Njc2NDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlMTRkNjQxYTc0MTgzOTI0YmFhYWE4OTIyZmMyMzkwZjI5OTVhNDNiZjZlZjVhZDAxZjgwNjQ4YjRlNzk3MGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjZjRiY2NmNGU5NWIzMDNjZTNkNGEyY2FiNGM3NDk5YWQyMjA3MzM3ZmZlYzg4NDYxOTljNGFhZWRlNjZhYmUifQ"
+        },
+        {
+          "resource": "repo://qknow-server/src/test/java/tech/qiantong/qknow/server/ProjectRenamer.java#L19-L40",
+          "version": "repo-lines-v1:sha256:45d044c2c91c15b5f5b48d480019377ee1d507ef0a65e18f03d8d69a79d6c522:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1ZWNhYWQwNjM3YmVmZGI4YmM0YThkNDExMWJkNzYyYjQ2N2IzZGExMTBiZTg1Y2I1ODJlMTI0Yjc0ZTkxYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4YWM1Y2NkNjQ3ZjlhMTdmODQ5ZmI2OTljNjFmZGQxOTFiMDQ3MDRhZmRjOGIzNGY2NWFlYzg2ZDI3YWUwMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlMTRkNjQxYTc0MTgzOTI0YmFhYWE4OTIyZmMyMzkwZjI5OTVhNDNiZjZlZjVhZDAxZjgwNjQ4YjRlNzk3MGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2ZGI5OWE0MTgyYmFhYWZlMTAwYjc3M2U5ZDFlMDRlYTE2MWViMDI0NWMzOTc0ZDA4MTE1NGY2YmZiODM1ZGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7bd9370df7244da5b17a2a9d36043698",
+      "statement": "OpenSpec 以 config.yaml 声明 schema: spec-driven，一次变更放在 openspec/changes/<change-id>/ 下，包含 proposal.md、design.md、tasks.md 与 specs/<capability>/spec.md，规格文档用 ADDED Requirements + Requirement + Scenario(WHEN/THEN) 描述可验收行为。",
+      "evidence": [
+        {
+          "resource": "repo://openspec/changes/add-nebula-graph-store/proposal.md#L1-L38",
+          "version": "repo-lines-v1:sha256:dc33726548da3729159d5d9c9060effe57a472da0e40bbbe72a9961c14d01520:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhYzBhZWIwMTc4ZGVjMWRmNzQ5NGE3OTk2MGM1NzJmZjQzZDU2YzQyN2ZkZmQyZDkyNWNjZjQzYTgzZjU1NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YTliNDYyZDdjNWM1MzBjZjAwM2YxM2IzNDkwNTEwNzMwNTQxMWY0OGRlOGJlNjQxMGQ4YzE3ODY2NzQ5NWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://openspec/changes/add-nebula-graph-store/specs/graph-store-switching/spec.md#L1-L23",
+          "version": "repo-lines-v1:sha256:e213496d044a5078a4faeeecf5bc1c28c4f162fefa4efd199c194b49437793ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNTFlZDcyOTZkMzNhNzcxYzhiZTY2MjRjOWJlYmQ3ZTVlNGQ3ZDJiMWQ0NDNjNTAyM2U4YjkzNzRkZWZlMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhY2Y4ODNlN2ZjMTc4ZDdmYmI5YmE3OGRhZWY0N2VmMjVhMmQ5MGRlMzY4YjgzMTljODkwOGY3MDk0NWE3NDQifQ"
+        },
+        {
+          "resource": "repo://openspec/config.yaml#L1-L1",
+          "version": "repo-lines-v1:sha256:85b53dd24fbe7d19c8b0f0ddccf5e82600c5c372c76b57a2a89dc34dfb0fc5b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODViNTNkZDI0ZmJlN2QxOWM4YjBmMGRkY2NmNWU4MjYwMGM1YzM3MmM3NmI1N2EyYTg5ZGMzNGRmYjBmYzViOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODViNTNkZDI0ZmJlN2QxOWM4YjBmMGRkY2NmNWU4MjYwMGM1YzM3MmM3NmI1N2EyYTg5ZGMzNGRmYjBmYzViOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGZmOGFjN2U5ZmRjYTJiYTFkZWQxN2UyZmJkMGViNjFiOWUxMThkZTVlZTc3OGYyZGIyOTY1NTA2MTU4OGYwOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_07410018214a4a9d8414feb65c541d23",
+      "statement": "add-nebula-graph-store 的 proposal 明确两个仅 Nebula 模式的 BREAKING（单条关系删除降级为 no-op 并返回成功、name 模糊查询由索引化 CONTAINS 降级为受限全扫描），并把数据迁移、双写、两引擎功能完全对齐、变长路径查询与自动建表建索引列为非目标。",
+      "evidence": [
+        {
+          "resource": "repo://openspec/changes/add-nebula-graph-store/proposal.md#L16-L17",
+          "version": "repo-lines-v1:sha256:a30ff540e6910e08226c65b896bca47063567b84d6ef2cb2798b5e72c5fa5298:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDllNDFjNDA4ZWY4YWQzNDcxNzU0ZjcwZTYxZmUwZmNiOGU2OTNlY2JkMDFjNjkzMTMyZjk1MjNmM2UzNjViNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzdiOWE1YzBkNjU0YmMzNDdhNDVmZjU3ZGQwNmNjMzE3NmMxYTQ3NTA5ZDkzNGM1YTczZjYxOTZkMTlmODE2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmVmNjczN2Y4NjA2MjkwNzE5NTQ4MTZlNGVkYzgxNjk3Yzc1Zjg3NWRmNTAxNGRkM2QzNzU3N2YzYjkyOWMwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTdmNWQ3MmExODlhYTQ2NmYzZTRmN2YyMDk1NzA4Y2M0YWFjZWRjMzkyM2Q4NjQyMzJlMGU1MzdmN2FkYWI5NyJ9"
+        },
+        {
+          "resource": "repo://openspec/changes/add-nebula-graph-store/proposal.md#L38-L38",
+          "version": "repo-lines-v1:sha256:59a9b462d7c5c530cf003f13b34905107305411f48de8be6410d8c178667495c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTlhOWI0NjJkN2M1YzUzMGNmMDAzZjEzYjM0OTA1MTA3MzA1NDExZjQ4ZGU4YmU2NDEwZDhjMTc4NjY3NDk1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTlhOWI0NjJkN2M1YzUzMGNmMDAzZjEzYjM0OTA1MTA3MzA1NDExZjQ4ZGU4YmU2NDEwZDhjMTc4NjY3NDk1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWY2ODg1MzQxMWIzNDhjMDVmYjNjMTZhOTc1MDA0YjNmMTc0ODkzY2Q4MGMzOTE0YmRhNTA0NTg0OGIzZDhmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_214f4f2451ea4597afc312366d81e890",
+      "statement": "OpenWiki 更新工作流由每日 08:00 UTC 的 cron 与手动 workflow_dispatch 触发，检出完整历史后执行 openwiki code --update，删除瞬态 openwiki/.run.json，再在 openwiki/update 分支以 docs: update OpenWiki 为提交信息创建 PR；失败时保留已完成页面并以非零退出码冒泡失败。",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L3-L8",
+          "version": "repo-lines-v1:sha256:1627ec45bb26bc9d76040dc54bb60043a4179f2707353927d655d84b3d62e33f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2ZGM0ODE0OWY1YTgzZDFlZDZkYmIzOWJiYzdlMmI5MDJhYTNkMzRkNmJkNWFlNGIyOTFiNjhkZjBjYTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzUyNjI0N2VkZTAwNmU5YmRhYjljNjg1MDcyODQyNWQxYjQxNjZjYWY1Y2FjNTBjZjA5NTVjNDRkMjRjMWE4ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzViMWYyNGU2MTgwNWVlMWE5YmM3ODA0N2UxZTRiM2Q4NjE1N2Q2ZTM3ZDhhYzBiY2JlYmQ1ZTY1ZTVlZjFhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTZmN2QzN2ZiMjk3Mzk5ZmVhMmE1Y2VmMWNjNDAyOGM4OTk3OWE5MDUwYTkyODU2ZjBkOTZlMWMxOGJhMTlhNyJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L50-L52",
+          "version": "repo-lines-v1:sha256:9a839067f47beb1ca08c710b71e598b0402cc1fd184fbaffb0641be925ef8a7a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzc5Yzg4MGY2MmQ0MjI1MzhiY2E4NGNiNTVlY2U4ZmUxMGU5NjU4YjA2MTExNWMzZmFiY2RjN2IzYmVjZjQ0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg2ZTgzZTdmOTYxYjVhN2NhZDhlZWZmZDZhM2Y0MWY4NTczZjBiZWRhODQxZGQyM2YyOTZjNTc5NGVhNGJjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDE5MTM3MzI1ODJjM2U2MDM1OTA3ODZjODY4MzY5NTFmZjM1ZTliMmQwZjhkMzEwNjdkNGY0Yzg3NDNkYjJhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTJhMDEwZGE3MWU2MGZhNjQyYTVmYzhkMTZhOGY2MDZiMTVmNzU5YjIzM2Y4ODU1MDg3ZWU2ODQ2MjRmZTVkZiJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L64-L80",
+          "version": "repo-lines-v1:sha256:1df68d0a960fabb957120f6ac85430f081908c9b80ecedf0d156a1a29dbd7c3a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxY2ZmNGFkMzNiYTkxYjE0OGUxYjFiODI5MGI4ZmZmMjdiMjAzZmFiZmVlNTg3MDI4MmRlMzY3MzgzYjFiZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzNjE3ODE1YmY5YzBlZGQ4MjRhMWVmNDcwOGI4NTgyZmRjN2I3MTk5NWU5ZjlhOGJkYzg4ZmI0YmRjMTRkZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZTFhZGFkYTE3YWUyZjRmM2Q4ZDQ3OTdkYjM2ZDUyNjc1OGJmNDlhOGM0YTc0OTg5ODY0YTQzY2NiMThlMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyN2Q5ZWE2MGMzZTBmMzUxMDdmYmE5YThhZjY1ODRiNWM3OTQ1NDEwYTRmZTgzOGM0M2ZlMzRjMWQ1MzBjYzcifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L86-L88",
+          "version": "repo-lines-v1:sha256:fd6f0cbd8d9f20e4111509ed1d7e17265ef0726a5b025ee59f6b717d085a3a96:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA1ODRhOTc2NjVmNWNlZDg5ODlhNTBkMzI0M2Y4NjAyNDkyZmYxNzczNTdkODYxYzRmNzZkYTg1MjQ3ZTUzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY3MThmMDY3YjVlNWMxZjA5OTFhNmU3NDcyNmZlMmEyM2QyNjQzNDVlMDhlNGVhZDA0ZmFmNzNjMjdlZDQ0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDAzYjQ0NmY1ODYwZjAwYTY0ZTNhOGY4NjljMmZkYjQyOTJjZGEzMDc5YzQyODgwYmYzOTU1NjYzYjBiNzg4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c91f9851a34d44a59b4502cfa5c8c2bb",
+      "statement": ".qoder/settings.json 把权限分为三段：allow 放行 make help/env-check/compile/test/test-module 与 ui-lint、mvn -pl 等；deny 禁止 rm、sudo、curl、wget、git push --force 以及读取 .env 与 application-prod.yml；ask 对 mvn clean install、git commit、docker、make dev/build/pkg 强制二次确认。",
+      "evidence": [
+        {
+          "resource": "repo://.qoder/settings.json#L7-L49",
+          "version": "repo-lines-v1:sha256:8fd7ed5b2f1b10fa98ca4fd9332690595faea61ff756b3c2ebc37325d8595ea3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5NmQ5NGM2NGI5NGI1M2E4NDFmYmIwOWE2YWY2N2U5ZWUyMWMwOTcwMmFhMTE2Y2Q5OWIyZDY4ZDA3YWI1MjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkZDI0NDU4MmI2ZmIwM2QyM2I4NDE1YWJlY2QzNDZiMGM5ZjQ2NmI2Zjc1MmIwNjgxODljZTdlOWEyZGMzNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzY2E2ODAxZTQ0M2MzODFkNjBkYmY0NDQwZjVlMzJlZWVhZmUyZjdjZDUyNDc0NzY5ZWQ4MjBkMDI3NzZmNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiZjE3OTVjMjQ4YjFkZTJhYjJmNGRiMWIzYjJhYjliM2MxNWVkYWY5NjIxYWYwNGVkZjgxYTg1ZjcyNDFhOTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_94746871b9cb4ff4acce55f3c3cfd8eb",
+      "statement": ".qoder/settings.json 注册了三个 hook：PreToolUse(Bash) 调 block-dangerous.sh 拦截破坏性命令，PreToolUse(Edit|Write) 调 protect-secrets.sh 阻止修改密钥与生产配置，PostToolUse(Edit|Write) 调 audit-log.sh 追加审计记录。",
+      "evidence": [
+        {
+          "resource": "repo://.qoder/settings.json#L92-L118",
+          "version": "repo-lines-v1:sha256:76da7937fb1dd2ba39ca11bdd6c2c4471341ac93076db0b82f022080b5040304:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhMmI4NWIxOTc1M2Y2MGRkODliZmY3NWUwN2Q3MjU1NGJhN2E2Mzg0YjVlZWExZjhiN2U3YjQxZTU4MWY0MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3NzBmNWJlYjliMzhlOTk2NmFkYjA2YzU5NTVkZjhkNWE0NmQ5ODE4NTVjMDJkNDY2NjlhMTgwMWRmOTFjYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-21T15:52:08.469Z"
+  }
+}

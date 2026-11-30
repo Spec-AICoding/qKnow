@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:40d174a34e6e762aff6c02f7c24c07c9f2ee03e4692365e0aab9997f2af3b691",
+  "claims": [
+    {
+      "id": "claim_2a7954db2b9c4e8e88a03394f2aa8644",
+      "statement": "GraphStore 是引擎无关的图存储契约，业务层只依赖该接口而不接触 Neo4j 或 Nebula 驱动类型；graph.engine=neo4j（缺省）与 nebula 两套实现互斥装配。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/api/GraphStore.java#L28-L56",
+          "version": "repo-lines-v1:sha256:b697c8e225556574c94c2da4258daa448cd848a829548365a831b4e039d422b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzOGFiMDRmMWRkYTU4ZjM0ZjllMjU5NzRiNzFjMDk0NTcxOTc0OTMxMjhhODZiNWQ3M2UyYjFhMzA1Mzk4MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyOTQwYTIwYTFlNWEyOGY4ZTg1MDlkMjhjODZjZWJiMGFlZDE2MDk5NWRjZTMzZmM0OWI4Nzc0YzVjMDJhYzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhYTFiY2QzZjk0MTU1MDI2NzEzNDRjZDFhNGFlNmQ1OWVmZDAxNzY4YTExNTYzOWU1NWFjMGEzZDhlZDM5YmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_33bb19bc1ac749aebd339652abd083ac",
+      "statement": "GraphProperties 把 graph.engine 的合法取值固定为 neo4j 与 nebula，默认 neo4j，并提供忽略大小写与首尾空白的 isNebula()。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/config/GraphProperties.java#L36-L53",
+          "version": "repo-lines-v1:sha256:adf7869b38b4d27a7f42d27b8dddfb99a59d25f19c871cff855b410fbac59de2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5NmRmOTA3MjY1Y2QwZThjM2ZjZjRiYjI1ZjUyMTU1YjU0M2ZjZWNiMDE2NGRkZmM3MWRkNzY4OGRmM2FlZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwYTk3OWI1NWI2YTc2MTFhYmI1MTFjMTk3N2ZkODI4OTQ5YzIxOGFhMDg0Mzc1NGUwMDRlMWNkY2Q2YTcxNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViODY2MDU0MGRmMmJjY2JlZjc0YjIyNTc1OWE5MjMyMTg0MTNjNmNhMzg2YmFkZGI3MGJmZjE2ZmVhNmM0YjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTRkMDJhODEyMTk0NGQxNzZkMjY1ZTliYjljYzU5ZjZhYjg5MGJjYWRmOGFlZmRlYmRiYmI0ZjJlYTg0NDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_69da92566c7045f3aca1e96b39131db3",
+      "statement": "GraphStoreAutoConfig 用 @ConditionalOnProperty 互斥装配：Neo4j 实现带 matchIfMissing=true 作为缺省，Nebula 的 SessionFactory 与 NebulaGraphStore 仅在 graph.engine=nebula 时创建。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/config/GraphStoreAutoConfig.java#L52-L77",
+          "version": "repo-lines-v1:sha256:afba7d08ba92cd085da0bb6a30d64905f46f3eebbf50b4da1697dfd580b52d37:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhNDM4NGM3MGYzMzQ2ZGNlMzc2ODFjMmNiYzc1NjQ2YmM2ZTlhZjY1YTZhNjZkOTQwNjJlYjlmMGEyMmNiZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxY2Q5N2U5YTA4NjJmZTgzMDgyN2JjN2QzZmYwNWMzNmFlZGY4YTc3ZGUyMjQ3ZGFlY2I1OTJhODIwYmNmYzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7bafb28e1f16415aa8d4855018f2d5eb",
+      "statement": "对外暴露的 GraphStore Bean 按 graph.engine 从 ObjectProvider 取对应实现；取值非法或实现缺失时抛 IllegalStateException 并给出实际值与合法清单，不会静默回退。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/config/GraphStoreAutoConfig.java#L79-L104",
+          "version": "repo-lines-v1:sha256:3bff5f2ff2f3cc14dddd00a3e4317564ee208f040bc7c25e9e7f0882913227cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0YzE4YmJjYTA1Y2RiNTQ4NjgyZDJmMjFmM2Y1ZDAwMWU5YjRlOTc0NmQ0MDgxYWNkOGQwMTAzNTVkYWNkOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1d3a3efa7718454da5c9ba49610fa063",
+      "statement": "GraphEngineEnvironmentPostProcessor 在 graph.engine=nebula 时把三个 Neo4j 自动配置类追加进 spring.autoconfigure.exclude，并对非法取值在环境准备阶段直接抛错。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/config/GraphEngineEnvironmentPostProcessor.java#L34-L68",
+          "version": "repo-lines-v1:sha256:de27a8f5139c35959d687f75e67169f69fe8dfbee6fc532ef16624ceff8a92a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxNjk0NTIwZGI4ZTE2MmM3YjRkNWRkYmM2NTk1NDc3ZDM1NmFkMzc3OWIxN2M1OWFkMmU5YjI4Nzg4NDFmZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5ODc0NThkY2U0ZWU4MTA5NDAwNDVjOTI4ODM0NWFiOTg1MDM2OThjMzNjZWNiYzQ1MjNiY2EzMTYyYWFkMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlOWI0OGVmNDlhOGZhYjc1MTZiYzk1MTA3NzU2MzNjNzgwNzE2NTg2YzRmYmJmNWY1ODFkMDNjNmI1MjZkODAifQ"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/config/GraphEngineEnvironmentPostProcessor.java#L70-L104",
+          "version": "repo-lines-v1:sha256:cdb762f839aec8a56f5a099cf64c117652138b66adb8454ca81390732df6d316:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczNTc3MDNiYjI5NDk0MzYyMDc4ODNhMWM3YmUyOTg3ZWE4YmU2MGFhODA1YzRjN2FlYmZhMjU1ZjJjZWJlOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlZGIyNGNhMjU2ZjhlNWNkM2IzODhjNmJmMzczOWY2NDBlZDYyOTU1NDc4NzczNGJjMGIzNmEwM2JmZTdhNGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5a6d7cd899214bb1875e8f7257bc98f2",
+      "statement": "该环境处理器通过 META-INF/spring.factories 注册为 EnvironmentPostProcessor，并取 LOWEST_PRECEDENCE 以保证在配置文件与环境变量加载完成后执行。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/config/GraphEngineEnvironmentPostProcessor.java#L106-L109",
+          "version": "repo-lines-v1:sha256:ee016ef4c6108e9847632e382a100443a688ab901eab1187cce9fc0adafe696c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjMmIzMTFhYmU4NzU3MmU4YTdjYzBkOTk2YTY1ODQ0MDc2ZTUyMzJkMjFiN2E4NTQ3NWY5YjQwNTViNzQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGE1NjU2NjFiODViNTE1YWUxMGY3OGJhOGViZDdlMzY1ZjNiNWY2NDExNjRhMzMxNjljY2NjOTU4ZTgzZTkzYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/resources/META-INF/spring.factories",
+          "version": "repo-file-v1:sha256:13116c045069709050717fb3ff4903a788709f59829b65b6602bb6193644ab02"
+        }
+      ]
+    },
+    {
+      "id": "claim_19977fed976f494e85122a68dfcd8d42",
+      "statement": "GraphStoreAutoConfig 不是 spring.factories 中的自动配置类，而是依靠 QKnowApplication 的 @ComponentScan(basePackages = {\"tech.qiantong\"}) 被扫描装配。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/src/main/java/tech/qiantong/qknow/server/QKnowApplication.java#L34-L35",
+          "version": "repo-lines-v1:sha256:a172d837f1a2457ba30ba98715b01c38a55cab24f0a6cecb66d9c66d11552ef5:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzE2ZDdlZGQ4ZDIyMWY0MzY4ZWJjOWE3MGJmZDBhNDEwMjBmZWQ0YmJmNjY4YzkyZWNjZGJmNTgxMzQ2ZWI5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmY5MTA2NTc0MTQxNDliMmIyNzc2YTE1MDAxNzRlOWM2ZDhiMzUyODRlMDQyN2NmZDIzNGViYTEzNGI2ZDM2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGY4M2ZkZmFmMWI0MmE1ODYzNThmMjE4ZDk0MGQ4MzY5Njk2MTFhMzljYTM2YjJmZGRjZDExMDkzMzdkNzdkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDY2MjQwNTA1YjBlMjZiYTZhODllN2VjNTFhYjUzMjE2NGFhZDM5MmY0Yjc4NDZiNDIyZDM2OGM3NGJmYzJlZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6aa3b032f19849d2b2e183bd46eee033",
+      "statement": "图存储配置通过 spring.config.import 按 profile 引入 application-graph-${spring.profiles.active}.yml，其中 engine 取 ${QKNOW_GRAPH_ENGINE:neo4j}，连接值全部来自 NEBULA_* 环境变量。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/resources/application-graph-dev.yml#L20-L21",
+          "version": "repo-lines-v1:sha256:8a93076e809104cab57a88e2634738f4f5a4bf4dff33965cf31e30e4b3f18ce0:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAxZTIxNDY4M2IxMzFhZjQ4ZWNkZjdiMmFkNDlmODg3OTIxNmFlM2NiNzhlYjkyODVkNzA3NmU0ZDU0MDE1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDU5MjU0NWJkNWMwZGU4YWQ2OTJlYjFmYTBjNWEwYTEzNjdhYjcyY2YxZmFhM2E3OWE2MWU3M2NmZTEwMjk2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzE2MWEwNDJkZTQ0NzAyZDM1NDc4MTc0NDM5ZmE1OWUzZTcxOTMzMzZmNjM3MzE4NGU3MDRhNzVlMDE4ZTQwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmZhMzI2YTgzNWU0NmQzOWQ1ZWM0MzdhMTJmZGM2MGIyYjJhODUyOTllNTM3NjM1Njc2NzgwYmY5MDkxOTQwZiJ9"
+        },
+        {
+          "resource": "repo://qknow-server/src/main/resources/application.yml#L96-L97",
+          "version": "repo-lines-v1:sha256:01f0e4959b280ea5bcab89ac9aa845ceb4e4bb156d7983bd6a9896122692f81f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjllZjRmY2EyNDk3N2JkZGI1NTk0MDU3ZWI5MTFhMzAyZWQ3NDg5MWZmZWMxYWZlODMzYzA1ZDdjZmRjZjEzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjAxZDYxOGYyMzIxZTQ5ZTkxNjJkYjliYTNmNjYyMWY1MTM0YmE0YTkzY2MxNjU1ZTcyYzQyMWI5ZjA0NDY1NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWVhYWUyZmY5NDA1N2E2OWRlNWQ0ZDRjYzA4M2RlMmQzMzk5MGUyMTYyNTQyZTM1ZTZiYWI2YTgzOTc4YmE2YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWRjZTU1YTk5ODliYWVmZTI1ZTJlYmVkYTgzOWEzNzgxMDZkNTc0ZTdlNDVmYmU2NWMyNmM2ZTc3OTFmNjEyZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5acfae5d86e04342ad414b7111e3ab22",
+      "statement": "Nebula 必填参数由 NebulaProperties.validate() 在构造 NebulaSessionFactory 时显式触发，因此 neo4j 模式下缺少 NEBULA_* 变量不会导致启动失败。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaProperties.java#L87-L105",
+          "version": "repo-lines-v1:sha256:a42fb5e898ba65ecc98e05999d5220a3a7df24f57d7b74c5495e855f085a8a62:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkZDIzNzI1NGI0NzQ1NDVkYzc4YzU3MWQ1ODY5OTcxYjBmM2RmYTJlOTNjY2Y2NTdhN2JjYjQwMTc5Y2FlNGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViYjlhMjNjNjk4NWZkNzJmMmE0OWRkYjI3MzFiYjE0ZGVkNWFkNzg2OWNjMzc1NjVjZTAwOWZkZDIzOWE4MzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhY2NlMDVlYjI2OGFmM2Q0ZGM0MzQ1Nzc5ZWQ5Njc1OGQ4MTlhNzMzYTU5MWU5MTlhNDA4YzRhZTUwZTQxMDIifQ"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaSessionFactory.java#L58-L60",
+          "version": "repo-lines-v1:sha256:4ccfea6c5835cfa11105bc8eb6b512426b31be5ae4657b4d2b47be2a8f5c0573:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk5NjdkMmU0ZDY4NzNiNmYyMTdiMGYzNmU2Njg5YWZlMTAzOWQxMjQzNDBjMTgxNzgzYzA2ZjA5NDZlNTBlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGExZGNlMDRlZmJiODBiZjM1NzQ4OTNlNTJmMzZkODg2NWQzMzJhYjY1YmUwODJiOGIzYzY2YTU3NzA0OTg2ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTA5NzQyMWZmYzA2MTZiYWZlMWQ3MjEyYmFiMWM5Nzc3ZDkwNGY0M2NlMzU5YzUyMjczZTIyNThkMzRkN2FlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWY5MGZmZDAzMTQ4YzczNzFiODFhMDg2NDQ4ODQ5NTU4ZjYyMzgzMjcxMDUwMTkzMzk5YmM5MGNmYTYzZjVmMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_48a62376e6ef453398d032be67dd6512",
+      "statement": "NebulaSessionFactory 构造时初始化 SessionPool 并执行 RETURN 1 AS ok 探活，连接池或探活失败即抛 GraphStoreException，不允许应用带着不可用的图存储启动。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaSessionFactory.java#L158-L168",
+          "version": "repo-lines-v1:sha256:34eb4bf1fe091ad86f6bedd7ef810b365c836b3f8e670b73dff10d3bbec14e7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NDZiZTgxNmFlN2E1ZWY3OGQ0YzFhYTliOGM5Y2FlZTE5YTRjZTkyNTZhZjcyYzhkZjQ3ZTNiZTgxNWYxZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyNDM0OWExNGJlZWI2YTc4YTdkMTYzYTRkMjE3NGMyMjEwN2FjYjg5MjAyMTEzODE4Mjc0NjA4YjMzZmI4OGUifQ"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaSessionFactory.java#L58-L78",
+          "version": "repo-lines-v1:sha256:7fbe3fa1e7e2047869d10314b11a2e0a4c6d6f8a292cc16e324d808e7a537892:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5OTY3ZDJlNGQ2ODczYjZmMjE3YjBmMzZlNjY4OWFmZTEwMzlkMTI0MzQwYzE4MTc4M2MwNmYwOTQ2ZTUwZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwOTc0MjFmZmMwNjE2YmFmZTFkNzIxMmJhYjFjOTc3N2Q5MDRmNDNjZTM1OWM1MjI3M2UyMjU4ZDM0ZDdhZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0MTcxZmI0MjIxNGZhMWZkZDliZDMzYTY0MjhmMDkzOTJjMTE5YmNlMGFlNDJjMDRkOTAyM2ZhYWMwMzQ3YTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fdbc1e953015443394ddc298fe3e3f6a",
+      "statement": "Nebula 的顶点标识由业务键做 SHA-256 后取高 63 位派生为恒非负 Long，与 Neo4j 的 Long id 契约一致，并使重复写入天然幂等。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/api/GraphId.java#L26-L40",
+          "version": "repo-lines-v1:sha256:14eb3a1cbaa8ec1d287718a6e9d17d247484925d254b491bed8bf9f7033ab3ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1NTQyN2UzMTE2YWZlNDMzZjJiMGExNmQ1ZjM3NWJlODBlNzU2MDY1M2Q5MGM2MGMwNzk5YzVmMTdhODk2MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3OTI4MTNiMWM2NTY1YjU1ZGNiODE0ZDQzYzhlNWE5ZTQ4ZGVkY2M1NTZjM2M1NTg2ZGVmMTUyMTI1N2E5N2UifQ"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/api/GraphId.java#L57-L68",
+          "version": "repo-lines-v1:sha256:d0cbaf62d461681193c9c8d805910c44ba28d535213a39cad68bd532b7175a54:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxZmMxZTVhOWJjYjU0NmE1YTUyZDkxZmNmZGQ4NWU1OGFmYWIyNmRmMTVjZjcxYzQxMTc5MTBhYzlhMWM5MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmMWM4NTcyZDFhNGEyMTQ5YTE0ODA1ZDliNDA0ODJiMWM3ZWMzNWEzZmFkMDE3Mjc1NTBlZjlmMmJhZThlYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjZjJiZmNkYjM5NzM1ZjE3YzFkZTk5MjEzOWRjYjU4NDYzMTE1M2NkZWIzYTRkYWY2MThlZTYyZjRmZjNmMDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_91cf91b1fb7f4c60b9331e1f25eedb44",
+      "statement": "业务键分三型：非结构化 name|task_id|doc_id|paragraph_index|entity_type，结构化 table_name|primary_key_data|task_id，手工新增 manual:<uuid>。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/api/GraphId.java#L77-L97",
+          "version": "repo-lines-v1:sha256:28d7a80b817d4c7e2fc4e11fcd4f147e1bd991212e7d50c68729f4860bd0b8b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0NWYwNGFhMzVmMzdiMWUwODY2MWVhZDhlOGFhYmRiZWQwZjdlMmVjZjFhM2NmMWMyMzhiYzUxNDI4MzlmMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2ZmJmYzNiNDEzZmExMDUxNjUyNjRmYTU5MWVhNzc3ODQ5MWFjODY4YmJiMGYxNjc1YTU3YTc5Y2RmNzg2NDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_adb491a58864490d892346bdaf32317e",
+      "statement": "GraphId.edgeId 派生出的关系标识仅用于前端渲染，不承担删除定位职责。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/api/GraphId.java#L35-L37",
+          "version": "repo-lines-v1:sha256:84fba65ca8540e13a41bbaa4fa005d9ddb186f5c69fc6677e0140ff55fb5b01a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTBmNDU4NjYzMDBlODA1Y2Y4OGZiZTM0YjVmNzIwYmZiMmRkMGQxNTUyOTYwMGU2NTA2YzA3OTE2MWFjMzVjMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk1ZTNhYjRmMDMxYTYyNmQ0ZjdkMWVlMDk1ZWFkMWExZTllZTcwODJjNjFmNGJkZmQ3MGNhZjhjNzAzODJhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjljYjEwMWRiMWQ5NDU2NzBlYTkyZWY2MmY1ZjY3ZmE1OGIyMmJhN2VlY2Q0MWJmZTBiNzBhZDJhMGNmOTEyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTc5ODcxNzg3NjRiM2I0NDY1YWUyNGUwYTUzMjAzYTY4ZTc4M2EyNWUzMDhjMzY4MWZlYjdmNWI1NDk1NGFjOCJ9"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/api/GraphId.java#L70-L75",
+          "version": "repo-lines-v1:sha256:b7d49cde03285cee276c58564981578a31a18ef3d4abbdb9bfe627829173c012:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzljYmJjNjU0NjlkYjFjYTI4NDJlZmQ5N2RmN2VlMmNlNmNjMTU3MTQ4MmQwMWExOGI3OTBhMTBjN2M1MTBmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGI4OTAyNWQwMDRhNTZjYTZlOWU5Mzg4NGJmYmZjOGEwNmEyYjFlNjliNTc0ZjhiODJiMTMxZDhiM2M0ZWQ4NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjJhYTc1YWE1NzNhMWUzNzgxMGE3ODgxODFmM2EzY2Q3NmYwZWY3ZmYzMTM3ZjkzYjE3MzI1MzdhNDVkOThkMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_19b20c6732564ddc9c6a434d6c0fbd9f",
+      "statement": "Nebula 侧只有一种 Edge 类型 RELATED，业务关系名写入 rel_type 属性，因为 Edge 类型属于 DDL 无法由运行时字符串决定。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaSchema.java#L62-L69",
+          "version": "repo-lines-v1:sha256:5cc38602fe331f5babaef6223504c915b899af409b46f3bb1632deb12aadd990:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzljYmJjNjU0NjlkYjFjYTI4NDJlZmQ5N2RmN2VlMmNlNmNjMTU3MTQ4MmQwMWExOGI3OTBhMTBjN2M1MTBmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg2MDA2ZDRiZDgyYjA0MGM1N2U4MGI2Yjk3ZTdhMjEzN2Y1ZmY1YTFlNzc2ZWYxOTllZjVkNGVjOWQ3NDAwMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDNhNDA5YTdlNTg4Y2E0Mzk1MzFmZjI3YTNhODdjNGZkY2Q0NjEyMzFiNTNlMGQ2ODBmMzBhOWM1ZjJhOWExOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2I0OTc3NDUwY2RlMWMxMTcwZDJkZGEzZTJhMGM2NDI3NWEyNGRmZWE5ZWU4MmQ0ZTIwOWZmNzMwZWE2MTc0OSJ9"
+        },
+        {
+          "resource": "repo://sql/nebula/02_tag_edge.ngql#L58-L61",
+          "version": "repo-lines-v1:sha256:f3bec4584dc108dbf5779f25a6295b0f3fa82c6dce0c2d531414f5fb67e9c4e5:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQwNWE4NDQ4Yjk0MGQ4ZTk2NjRjYTZkNWIwZDBkNGE1YTNiNWMyMTU4MmM5M2Y0YjYwZWE2MjU4MWNjODcyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M4ODIwNGY3ZWU3ODRhNjczMjk3OGU5MmEyMjA3MjgxZDViZGM5MTRjYzg0NThjNjEyYTU0Yzc5ZWNkN2RiMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2VlNzA5OGZlNjFmMGE2NmI4MmI0ZWE4YzkxN2Q3ZDI4NmM4OGQ4NTgyYTFjNGQxYWYxNTY2MzdiMjg1NGJjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTk1NjU5YjQ5ZGQ5MWFkMjA0ZTFkNjhlMmI0MTI3NDI3ZTE4Njk4MmEwMjE5MWMwNjVlZWI3NThkMTk2OWQ5YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_32e5c67e3e384ada963691dbf8d185a0",
+      "statement": "边 rank 由业务关系名 SHA-256 取高 31 位派生，使同一对端点上不同关系类型互不覆盖、同类型关系写入幂等。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaSchema.java#L251-L271",
+          "version": "repo-lines-v1:sha256:a5d99ba0184c3fcf7cce0deea0cf0a2d16a345ec0c28573ed2380e5bfb92851e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlZTEwZjNlODJjZTU3MGU5YjEwODVmZWIxYmIxMGNkYzFhZTY3ZDM3NDE2YWE2M2EzMDgxNzVmMWI0YjYyZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwYmFjNDNmYjU5MjM4ZmFlMDRiZWNkYjQ2NjUxNjk4NTVjMDc1YjRkOTM2YmNhMmM5NzkyN2QxMzJiYzI4NzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_68980e8394fe41cba68455f470492e38",
+      "statement": "属性按列分区写入：公共属性落 DynamicEntity，业务属性落业务 Tag，登记表之外的属性统一序列化进 props_json；每个 Tag 都写 props_json，它同时是顶点挂载该 Tag 的判定依据。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaMapper.java#L436-L464",
+          "version": "repo-lines-v1:sha256:b1a498c066e07a87f30646152b4ebd6ac8ca3a74f0c4aa835d62f9e3692ca16e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNTlmZTdiMzQ1NzQ5ZmQ5Y2RiZjJhMDBiMjkxYzUxMjM4MzU4MWYxN2E1MDQ2OTE4MmRjYzAxZGQxODIyY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyMWRmZTEwM2JhNjA1NWQzZDcxMjkxZGE3NTFlZTQ3MzIxYzcyYmMwNWMyZWFmOThmNTY5OGQzZWJjNjYyMWUifQ"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaSchema.java#L41-L44",
+          "version": "repo-lines-v1:sha256:1675b6664e377cf63d7c264e2ae450b7bb7b970904ba0eb9eb1cc4fee9f1feba:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTBmNDU4NjYzMDBlODA1Y2Y4OGZiZTM0YjVmNzIwYmZiMmRkMGQxNTUyOTYwMGU2NTA2YzA3OTE2MWFjMzVjMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk1ZTNhYjRmMDMxYTYyNmQ0ZjdkMWVlMDk1ZWFkMWExZTllZTcwODJjNjFmNGJkZmQ3MGNhZjhjNzAzODJhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjE4MTc1ZDljNGMyZGZlOWIzNDU0YWQ4MmY1Yzc1ZTFlNzZkYzMzZWM1M2YyNDNiZDYwOTJjMWUyY2E5YzFlOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTc5ODcxNzg3NjRiM2I0NDY1YWUyNGUwYTUzMjAzYTY4ZTc4M2EyNWUzMDhjMzY4MWZlYjdmNWI1NDk1NGFjOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_20da76a06c584f01901526cfaebdb827",
+      "statement": "Nebula 的 nodeListMap 投影使用 id 加 dynamic_properties_ 前缀的属性键，对齐 Neo4j node.asMap() 的形状，使前端感知不到底层引擎。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaMapper.java#L275-L307",
+          "version": "repo-lines-v1:sha256:97cf016bc3142978c8d45d2aafa4e00a14744b3a0df85f0b69f3d7ac0a81d832:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljZDg2ZDMxMmY2MmYyMmM3MmUwNWFhZGFhNjRkNDM3ODQwY2IwNjk1OWU0ZTRlOTQ0M2UzNDFkOTMwNzVhM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMmI5ZTIxZmRjODZmYzJjMmVlNDQ3MjE4NWQ2NzY0NjdiZGQxY2JmMmUyNGI0ZGM2NDRhYjFhYmIzMzI1NDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhYjU1YWRmNjgyZDE2NWRkMTNhYzk0OWYwNGQyOGFkNDQ3NjFlYzdjOTA3YjczNTNiMjlmY2E1NmFkM2I1MTcifQ"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaMapper.java#L58-L60",
+          "version": "repo-lines-v1:sha256:55d1d17ac4c93a576cbf5a09382932c1add333b08ea99e92f55723208e7f73a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjEyYTQ3NTBmM2Y4M2MzODg4NDRiNGZjMTQ1NzY5NTg5YjVlY2IzNmI1YWU5YTgxMWMzZGUxMzJhZDQ1ZThkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWVmYzI4MDBhZDdjZDk4M2JmMjQ5NzA1ZmJkOTc4OGU1NGJlODUxZWI4YzVhODIyOGVjYmMwYTBhOTI3MzcyOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWYyMGQzMWQ2YTI5MWQ5MjljNWU5ZDdiNWU4YjNmYmZmNDFlNGM0ZDNkYTFhOGE0OWU0N2ZjMWIwODNiOTUwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzJmZjdmZTM1N2VkZmVkZjUyOTRkZTBiODI1ZmIzMTE5ZmVjOTY2YjlmOGY1OWY1YTdlMzhkN2Y1N2E5YjQ3ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ab3ded513b0149e39f9fa27f27a58473",
+      "statement": "Nebula 查询一律使用无限定 Tag 的 MATCH (v) 加 v.Tag.col 谓词，因为带 Tag 约束但该 Tag 无索引时会报 IndexNotFound。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaGraphStore.java#L51-L67",
+          "version": "repo-lines-v1:sha256:6b017d483769ee97a2cc9039e36a085b63591fe13de526f33aeba1882e864efd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2ZGQ1M2YyZWMwNTY2NWRmZDUyNzg2MWI0ZTYyNGMwYWVmY2Q4ZDlkYzc4MDExYjQ3YTRlMTJkMmI1MzQ5NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlNjQ0Yzg3OTg0MDFmZTI3NzNmYjY0M2Q2Y2NkMjFkNWIxYjVlY2NmMTMzNWVmYmUzNmVjZmNlY2M2NDE3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhYWFjYzQ0ODViZGFjYTBiNTA5NDJlMDMwM2Q2NWE4NmE5Yjk4ZDg1NzI5NjU5Njk0MjUxMDFiZWYyYTk3MWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1ZWM3NjU0NDQwNDc5N2QwODE0ZjU0NmY2NWYwNjg2MTkwNzY0ZWE5OTMzNzc5YzRhN2Q0MjA2YzE5MGQ2ZWYifQ"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaNqlBuilder.java#L151-L160",
+          "version": "repo-lines-v1:sha256:1afa1034ad691fd841d314be3baeb42a2f6d8a306f6a8c74aba1b8f11ce40c36:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZTY0YWZhYmUxYjVjOWZkMGRiYTFiYmNlMDIxYzIwZjAzYmU3OTcwMzMwZWRjZmIzOWI0MzI3ZDc1YmUyYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxZTA0ZGU2YTFkNmU4MDQ5YmU0M2VlM2JkNTBhOWViNTdlYjYzODE5MWNhZmFiMmYzNWM5MGZhMmM5MzEwODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiNDU3NDg5NzgxNTc1NjQxODUyM2MyMTcxM2VkNzk4OTc2MzZlMzIwNzQyZDhhMGI5OTRiYjZjM2Q5ZTYwMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjNGZjOTMyMzQxZTMwYjg1MWFjNmQxN2M4MzIyN2NjZDVmYTUzYjBjZjRkNjdkZTBjMjQzMmJkZDUwYmFjYjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f865d5892f404aa6a1e6a5530d3088e4",
+      "statement": "Nebula 分页为两段式：先投影 id(v) AS vid 排序取窗口，再按 vid 取实体；因 MATCH 不支持 SKIP，用 LIMIT offset+size 后在应用层截取。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaGraphStore.java#L237-L251",
+          "version": "repo-lines-v1:sha256:0f54bc1344da69b33aee6649c71efc16cbe1ca31a6a95732fc980e793b833900:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlYzFkZmE1YTUzMjc0Y2Q4Y2ZmNGRmYWZmN2E2YmQwZDUzZWQxYThlY2IzMjdhOGE1ZGEzZDdhMDU4M2I5NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3NGE2YTdiMDBiMTFhZDE4Y2MxOGU1MDMxMTBhOTNjNmU0NzRhZDlhZjZmZTU4ZjE1YWNkMmRhZjk3NzFkMmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhMjM5NzUzM2UzMTk4YWE4N2VhZWViZmUyMzQ0NWRjYzcyZGFkMzJhZDEwZWMyMmYxNDcyNGNmMDE1Y2RhNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkifQ"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaNqlBuilder.java#L271-L279",
+          "version": "repo-lines-v1:sha256:a7a5faa38eb07e26ced4712eb76296eb82320a68b84802dd8dea7cf868a01397:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmUxY2M4YmJlMzI0MzcxMzIzMjY2YWM3MTdjNGQ3ZDJlYzc2NDE2YWQ3MTdmYjZiZTkxMzcxMGYwOWYwOTYzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjI4NjljOTE2NDJiODJmZWJmNjYxMWJiZThjMzNlMGY3ZDIyMTBmNjhmY2E3MTY2NDRkMTVhMWRlNTUzZGM3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzU5NWMwYTY4ZjU3MThkMGJkZDY5NGNhMjZiYmI3ZjIyMzEwOWNjNjFiNmUzM2YxOGYwMGFiN2JkYjMyNzVhNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8b5aa4d675c0435db8dda1e60f1a955a",
+      "statement": "无法下推的属性在应用层做 residual 过滤，结果集达到 query-limit 时截断并记录 WARN。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaGraphStore.java#L492-L521",
+          "version": "repo-lines-v1:sha256:809e460fe3dcd8ba9bc97ca470fd88c226138ac8f2a1e6a487dcfd3d394e8b25:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkMWUxZTI2MGJkYTc3MmZhYTk4MTU1ZDM4MDhmMDk1YzhiZDJhN2U5YTUzNmNiNzdiOWE0N2M3MTQ0NjE2NzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkZTcxMThhZDVkZTBkZDJiYzg3YmJjYmVmMjVjMzBmNWY0YTcxMmVjOWZmMjAzYTM4ZjkyZjFlM2E2YWJjZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3OWE5NmM4Y2YyYzIxNGZiOWE0ZjYzMWNjM2EzN2VjZGM4NDliMTA0ZmJmNDNiZmExYzUwZjZiNWM3YjI3YjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxNGQxODI1OGRlNTE1MjIxNDFkY2NjNjAzOGUyMGYwZjJhMTY3MGI4MmU0NjNjZjc5YmM1ZmIyNDk3MWQ2MmUifQ"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaGraphStore.java#L799-L803",
+          "version": "repo-lines-v1:sha256:436bff2d3b2e0ccecaa19927aebcd06a73ce7fcf2bbd860750da512fb7f3a9ee:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc2MWMyOGQ2OTRlZDFmMjBhNDgzOTlkYTU1NTBmY2YzNDNiMTBmZDc3YzcyMjkyOGMzNmIzN2Y2MGUwNDAxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDM2YjMyYzAzMzdmZTY0NzY0ZjI0YzdkNGUxYmFhMDNlMTU1MzkxMzRhNDAwYzM4ZWE0OThlOTVlYzM4MjI0MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2I1OTBjMTdiOTMzOGFjYzc5NzVjNTY5NjZlM2EwMmYyNzA1OWIyODFkNzkzZTk5NDJmZGU5OTM1ZWMzODAzMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_10fcb530cc4f42fd97bc2ba073781c91",
+      "statement": "Nebula 的 findAll 受 query-limit 硬上限约束并在截断时记录 WARN，契约注释也限定该方法只供 Neo4j 兼容路径与统计使用。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/api/GraphStore.java#L112-L119",
+          "version": "repo-lines-v1:sha256:d364cb06edd99e34021fa20058319093ca29b6aa1cb31148e44dcbe02a02f871:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzljYmJjNjU0NjlkYjFjYTI4NDJlZmQ5N2RmN2VlMmNlNmNjMTU3MTQ4MmQwMWExOGI3OTBhMTBjN2M1MTBmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJmZGFlM2JiNWI0MDUwNGFkM2FkY2U5Y2IyZjA4NjY5YWQyOTY0MTU0OGNiOTQwZjU3OTYzMTcxM2VmMWRmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2M4Zjg3YmE3MTJhYjU1OGI0M2I3NTljMmQ3MDFkNDhhM2FhNzdkOWI2ZWU5MTI1NjUwZGE2YmI3ODM3ODFjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjAwMjg4ZTk4ZmFlM2Q5YWMyMTdkZDU3YWRhMWJlZDk2NDUyNDdiNjhlZTlmYzIzNGNhNDhlMmI5OTJhZjUxMCJ9"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaGraphStore.java#L159-L164",
+          "version": "repo-lines-v1:sha256:0144c86df2dce7329a666d6be6a51e496e936558eaefd1d1fd30971b9e189d06:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDczN2NkMjI0ZWY4ZDY1NTJmOTAyZDA5YTk1ZWY1MGFkMGQ1NDgzYzA1ZDFiMWEyNWI5NGZjYzBiMDU0MmEzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzY5NDZlMTAxZTVlNzhkOTBhNTEwYzY5ZjI2NmVmNzY1NDBkMzA5YjFiODIyNjk1YjUzMTcyZWQyY2FhMDI1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDQ3MzE1MzY1ODFlMTdiMTFkM2ZiYTcyOTQ0NTBhZTQzYjA3MWM3NjdjNWE0MDc5N2ExNzE5M2U3M2IxZGJhZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d3530e593b84042a9e1aaaf16ca7db6",
+      "statement": "按关系标识删除单条或批量关系在 Nebula 实现中是 no-op 加 WARN，并返回成功语义，因为 Nebula 没有全局边 id。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/api/GraphStore.java#L227-L243",
+          "version": "repo-lines-v1:sha256:4763d3d24a2d9854626369e535030db2059681730d696241714dbdd9f3e85a31:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0ZWUwMDBkMjEyYWY2MTIzNTY1NGQ1YjFiZTFmNmQyOTBjYzQyZDQxMjVkYjM1ZTM1YmViMzAzNTVlNmY1MGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmNzc1MGRlNjQ4YjA0MTg4ODMyYmY1ZTBkNDVkNjQ1ZDE1ZjYxNDM5NzE0YWRmMWUxODEyY2Y2MDdlNTlhYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaGraphStore.java#L426-L435",
+          "version": "repo-lines-v1:sha256:46d7670d3a7bc76f493730c05177b08a50e8e1bb7492c0d43cca687f98cb5d50:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3ODk1Nzc5OGQ4ODU4YmUxOWUzNTE3NTllNDcyYzIzNWQ5OTRjZmJjNDJiZjkzYmNiZGU3Y2JlZWU2M2I1NzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjOGNlM2RiYzA1NGI2ZDBkYWE0MzY3MTFmMjVjMzUwYTg3ZDYyZTI4MWQ5ODNlYWM1MWUxMTQ0ZGU5YzdjMWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_593ed33582fc48be8985aaf4fc97d271",
+      "statement": "NebulaGraphStore 构造时执行 verifySchema：标签枚举与 NebulaSchema 必须一致、Space 必须已存在四个 Tag，否则抛 GraphStoreException 拒绝启动；索引未 FINISHED 只记 WARN 不阻断。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaGraphStore.java#L106-L113",
+          "version": "repo-lines-v1:sha256:c42b7a1287b8fadbdc977b53670f15e651c47ef876c4443b167045f2f14b245f:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDM1ZWYwODM3ZWM5YjhjZGNiZjc3N2E1Y2Y5YWM2ODE3NjUyNDJkMjNkYmRkZWQ3NTBjZWQ4ZTUyOGViZjA4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTkxNTkzMDZlZTBhYTU3YmQxNDFhYTgzYTlmZTM1YzlkZTRiMDRiYmFiNDEyYTFlMzg1OTQ3OGIyNjUyOTY3MCJ9"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaGraphStore.java#L749-L795",
+          "version": "repo-lines-v1:sha256:388ffb2f11df9c8d1f76b7b5ecbe66811f2b580c1bfed4a0c7fc7d5da960ea18:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwZGQxOTY5MmUwMGRjNmQwN2FmZjAxNmZiNjFiZTU5NWM4MGM1M2QwMDE1ZTc0MzZkMDNjYzViYmQ0ODRiN2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkNDVkM2Y2OWQ2MjE5YTRlMmUxNDRhODc2MTQzMjAyOTFhNDBkM2Y5NmVmZTk2ZWIwMWE0Mzk5ZWY1M2M3YTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzNmIzMmMwMzM3ZmU2NDc2NGYyNGM3ZDRlMWJhYTAzZTE1NTM5MTM0YTQwMGMzOGVhNDk4ZTk1ZWMzODIyNDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_42ebbeb98856462abb35f83babf94fbe",
+      "statement": "NebulaIndexGuard 在依赖索引的查询前轮询 SHOW TAG INDEX STATUS 直到 FINISHED，超时抛错，不把索引未就绪伪装成没有数据。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaIndexGuard.java#L31-L84",
+          "version": "repo-lines-v1:sha256:24ba750b2edfe09f336356a43bf82f3b64ffc502b313f3105563254f2a4ae16d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1ZmIwZTdkODFhNWU2YTBjOWM0OTk0ZmUyZWIzZDQ0ZDllZTk1MGFhMzE5Njc2NDQ5ZWZmOGY5YzRlY2Y3YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkMjI3YWI0ODQ4OTA3NTk3ZGM5NGM5NWFjOTMxZWY3OGZmOTU0YmVmMjUyYzIxNDMyYjQxNjA5ZDRkZWIzZTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e13005fedd44a23a1d3c583237a52ad",
+      "statement": "Nebula 写顶点按 Tag 与列集合分组、每组按 batchSize 分批执行 INSERT VERTEX；语句失败重试 2 次并以 200ms 递增退避。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaGraphStore.java#L438-L461",
+          "version": "repo-lines-v1:sha256:122b30d1ffebb9d31085ce4e2bae8249afa96a9efd100c4e261971c8ef0f9625:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNzUzOTk3YmE5NTVlNzc1NGMyZGEzZGNkYjcxZDgxODQ2YjE3NzA3NTBiNGY4NzMzNmMxODViZWUxMDE1YTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyNmUzZGZkNjIzODQ2YTIwNDY5OTdiMzljYjEwYzRhMzliOWZmM2NmOTY5OGQxNzBmNTJkOWM4Zjk4OGNjOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzMjMwY2UwZmFkZDY3ZTZkYTkyYzZjNWRmZTNlMmM5MTY0MGJlYTUxN2FhMzQxZDNlY2ZlMTExMDA3NTEzZWQifQ"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/main/java/tech/qiantong/qknow/graph/nebula/NebulaGraphStore.java#L85-L87",
+          "version": "repo-lines-v1:sha256:001a8b03040debd31d462af261cb4ca52329bfd60f7601adc560895e58d320fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzYxMzdmZGZlMGMyMDA5MjA3NmZhYWFlYmQ0YWJiY2U2YjEzNGVlNjg2OTYwYzAyMmJiMmNhZDNmNjUyZDk1MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGUyNjZmOTIzYmJlNzI1OGI2MTk4MTgyMTI3NTVhODNmZDBmN2FiMjJmOGVhMzk3OTcwMmJmNjg2YmQyZjQ0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTlhZGQ1NDkyOGZmN2RiMzVjODYwNTE2MzNhZmRhZTNjNWEyN2Q3ZmVmNjg5MWYwYmE5OGIzNDg2ZDExMmE3MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWMwNWUzNTQ3ODcwZDAzM2RiYWMzMzk0Mzg1YmM5M2Q5YTU5NWIyZWQ1ODY4NjFkMjljNmIwMzcwMjliMGFlNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_de5ff2d738d94a21a99bf16e70908bbb",
+      "statement": "app 模块的 AppGraphService 有 Neo4j 与 Nebula 两套实现并按 graph.engine 条件装配，Nebula 版类注释记录了三处刻意行为差异（统计方式、忽略 relationshipIds、按 Long 复用顶点）。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-app/qknow-module-app-biz/src/main/java/tech/qiantong/qknow/module/app/service/appGraph/impl/AppGraphNebulaServiceImpl.java#L60-L91",
+          "version": "repo-lines-v1:sha256:c2a9415b4ca051a6186dd3fa912788bcd0c7c069a90df268c03486c77f190720:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhMWQ0OWRlZmZlMjJmMTNiY2U2NTU0MDJiNDQwNGE0NzliNDdiY2U0NjJmZDgzMDE3OTk1NmYzYzc2NDAwMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWI5ODVmYmMyYjFiZjYzZDg1OTZiZmQ0YTQ3NDQzYjU4ZTk0YjMxZmFiYTY2YzExYTAzZjIyNjJhZDE4YjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3ODY4NTkzY2U0YzAwYjA5ZGRmMjY0MWViMzNjODBlNWQ2NjNmZDAwMjk1M2JkYWVkNThkNzU5MjJhOGE2MzIifQ"
+        },
+        {
+          "resource": "repo://qknow-module-app/qknow-module-app-biz/src/main/java/tech/qiantong/qknow/module/app/service/appGraph/impl/AppGraphServiceImpl.java#L67-L68",
+          "version": "repo-lines-v1:sha256:1bb7a5105642023bf2d27abbd68207111402fc1b87a7ba2158cc5170d06cf08e:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2M4YWEzYWUzNjAwZDBmYjE0ODFiOTUyNzY5M2UyYTZmMTZmYzdjYWM5MjJhZWJlZGRhOTJjNjhmYjliNGQ4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjA5NGZhZjJjODUzODJkMzZkMmYzYTY4OGY3NTUxMTIyYWZjZWQ2YjQ4ZjRlNDIxMmVjMGIxZDkxZThmNmU3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTA3NGQ0ZWY1NTJjZDFlYTE3Nzk2NmFiNGQ2Y2VhYTI2OGFlZDVjYWUzZGNjNzFhZDM0ZDJhMjcwMTYyNTM5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWFjNmI5NmVmYzczMWQzMjA2MGM2ODllYjBiZDBkOGQzNDAxNjQ3NWVjMjg4OTRmMmE5ZWRjYjc5OGY0Njg3MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_99dd7c0e1181496db31a5c152953bc0a",
+      "statement": "ext 模块的抽取结果读写同样按 graph.engine 双实现，通过注入 GraphStore 并使用 DynamicEntity:ExtStruck / DynamicEntity:ExtUnStruck 标签串写入。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/neo4j/service/impl/ExtNebulaServiceImpl.java#L90-L103",
+          "version": "repo-lines-v1:sha256:871257fe57aed300633621bd520b89c02bca92eb5e494e8a2ae26869e92d46c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlN2QxYWEwZGViMWI3ODE4ZDYzMTE3MGRmOTM5M2ZkYTM4YTM3YjdhNDcxZjZiOTQ1ZGM5MjViMTI5OTIyMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4YjcwMDdkYTY4YWEyY2MwZDA2YWEyNWJkNjQxZmIyMzE3OTcyMzNlM2E1MWU0MDg3NjAzODJjNDBiYTA4NTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyMmRmM2VlNGFiMTM4OWJmZDVmNjJjMzEzNDhmZGRhYWU5YTk0MTMwNWZjNWMyYTk1ZjA0OWI0Mzg3NDE2MDcifQ"
+        },
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/neo4j/service/impl/ExtNeo4jServiceImpl.java#L62-L62",
+          "version": "repo-lines-v1:sha256:3c8aa3ae3600d0fb1481b9527693e2a6f16fc7cac922aebedda92c68fb9b4d86:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2M4YWEzYWUzNjAwZDBmYjE0ODFiOTUyNzY5M2UyYTZmMTZmYzdjYWM5MjJhZWJlZGRhOTJjNjhmYjliNGQ4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2M4YWEzYWUzNjAwZDBmYjE0ODFiOTUyNzY5M2UyYTZmMTZmYzdjYWM5MjJhZWJlZGRhOTJjNjhmYjliNGQ4NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjFkNzlmYTJiZjBkMDc5YzdlODBlYWIzYTc1YjdmOTMyNTMwNjQ5ZDUyYjNhOWJkNzI4OWI2MmI1OWRlMGNmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWY1NDNiY2M2NmNmNzA5NDllZWU3NjE0ODBlY2Y4ZDVhYTc2MzNjY2VmNjAyNjkwYmUxZmZjOTlkNjUwODU2OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_69eec647700b4f9783b13409d0530733",
+      "statement": "契约测试骨架用随机 task_id 作命名空间并在 @AfterEach 自清理；Neo4j 子类被 @Disabled，Nebula 子类要求 NEBULA_HOSTS/USER/PASSWORD/SPACE 四个环境变量齐备才运行。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/test/java/tech/qiantong/qknow/graph/api/GraphStoreContractTest.java#L60-L76",
+          "version": "repo-lines-v1:sha256:10a5670f370dced6fa7d7d20720a9bc969e9253b43a2b7fea7c8e18ece500bff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjM2EwMzFlMTRiNzE2ZmQ4ZmE1Njg4YTcxZTU0OWZhZTcwNTNlOTMzMzlkNmFjYWZmMGU1YzBkMDZiNDM4YWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3OTg3MTc4NzY0YjNiNDQ2NWFlMjRlMGE1MzIwM2E2OGU3ODNhMjVlMzA4YzM2ODFmZWI3ZjViNTQ5NTRhYzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1OGU3YjM2MjE3Y2QyOWZlYjYwODZlMGJjN2ZhOGYzYzhhNjgzMjU2NTMxNzM0MGQ4MzE3MTliM2MwNDVhMWMifQ"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/test/java/tech/qiantong/qknow/graph/nebula/NebulaGraphStoreContractTest.java#L50-L53",
+          "version": "repo-lines-v1:sha256:3de03356a66703ed3da387c3aa29807347db4d74eeee017ab6df2dc0fc284890:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQwNWY4OGRmNTYzMDdkZmU1NGE5ODU1N2NkMjZhMTlmZTYzMjE5MGE1YmNlOGEyYzRjYTgyMDZlMjQyNzQ1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGJkYTIzYjViYzA4MjMwNDcyYjI0NzU2NDcxOTE1M2U5NmQ5MTE3OTFmYjlmZWE2M2M0YWViZTFlZmEzZGJlMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTc5ODcxNzg3NjRiM2I0NDY1YWUyNGUwYTUzMjAzYTY4ZTc4M2EyNWUzMDhjMzY4MWZlYjdmNWI1NDk1NGFjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzVmOTgwYTkyY2E3MTI2YjM3YzMxYzE2ODU4MDIxZmQxMWI0ZDU1MGFhYWJjMTU5OTAyMTk2Yzc4NDg4YzgyMyJ9"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-graph/src/test/java/tech/qiantong/qknow/graph/neo4j/Neo4jGraphStoreContractTest.java#L52-L52",
+          "version": "repo-lines-v1:sha256:9a7e681f36032e5c52d920fab8c5df673b77e5410b5a77598453c84661cd3d2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWE3ZTY4MWYzNjAzMmU1YzUyZDkyMGZhYjhjNWRmNjczYjc3ZTU0MTBiNWE3NzU5ODQ1M2M4NDY2MWNkM2QyYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWE3ZTY4MWYzNjAzMmU1YzUyZDkyMGZhYjhjNWRmNjczYjc3ZTU0MTBiNWE3NzU5ODQ1M2M4NDY2MWNkM2QyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTc5ODcxNzg3NjRiM2I0NDY1YWUyNGUwYTUzMjAzYTY4ZTc4M2EyNWUzMDhjMzY4MWZlYjdmNWI1NDk1NGFjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmE2OWVmNjNhNDliNTI2NjhkNjMwMGFlZTc5ZjgwNDA3MTBlZmM4OGNhNDZiYTRiMjhlNTQ1NWU0ODJhYmRlNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6fa55927ec2484885c04bb114d1f68f",
+      "statement": "Nebula 索引在 CREATE INDEX 后必须 REBUILD，重建异步经过 QUEUE/RUNNING/FINISHED，只有全部 FINISHED 才能把 graph.engine 切到 nebula。",
+      "evidence": [
+        {
+          "resource": "repo://sql/nebula/README.md#L35-L47",
+          "version": "repo-lines-v1:sha256:70e195c2e67252feb2559e5b264bcf8ec5efa76b1d28c0039ead179c61c37197:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiMGZiOTQ1Y2IzZWFhMDFiZjQyZWEwYzIyNjFkNWYyNDc3NGM2MDZmODNhMzFiMDFmZDFkY2VkYTBlNDM4MDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMzQyYzVjYjc4M2Y0MTNmNmIxMzJlMjEzMDA3NjFlMjJhMGM4NmE0OWJhOGQ0YTUxNzc4OTQ2ZDY1MzllM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0OWM5NTkxMTQxOGM4NDE0NjI4NDYxNzkzYTBiNWVjYzgzZDdlYmU2Y2IzZTA0MjMwMjJjNjZmMTI4M2Q5ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkOTU4N2IyZGNmNGZmYzAyMGQzYTRmN2EyNDU5ZTQyZmRlY2RmYTZhNThiYmY0NGNjYzMyYjk2ZmVmZmVkNTkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-21T15:52:08.469Z"
+  }
+}

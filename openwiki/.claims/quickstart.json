@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:31126236d7fa6e3d588f32f4a7a38223fe235cf7a288607a53cd884cb570e512",
+  "claims": [
+    {
+      "id": "claim_9d701be9e03346bbb2ab7f543bd1bfe8",
+      "statement": "README 将 qKnow 定义为面向企业知识智能化与行业 AI 应用的开源 AI 智能体构建平台，核心能力围绕知识图谱、知识库 RAG、Bot 构建与开箱即用的 AI 应用，并定位为企业知识中枢、智能问答平台与智能体开发平台的开源底座。",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L16-L18",
+          "version": "repo-lines-v1:sha256:744442f73e3377c123d9be8eef4610e753ff7c22537ea0121f6b2b9194a55a3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmU0MjZlYmQzZWM1MTIzNzQ1YjU1ZmM1Y2RhMzJkMjZkOTBjNWQwOWRkZGUxNzMxYWQzMWZlNGQyOGM4MWVjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTljZjFmZDgwNjJkOWY2ZjI0ZDUyYWNmMjE1OGNhMzliNmUzNmEyNzQ0NzZhMDU4Y2QwN2I2NDI5ZWI5ZmU2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTRkMzA3OGM3Y2M5MTY5ZDFjODYyNjUyMzg5NWQyMDcwZDE3ODM0YjgyYWUyODNjZWRlYjhiYzYwZDc2NDIxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmMzY2UwZGRhYWExZDIzNzliNmU5YWE4YjE1NTVjYTU1MmQwZGY5ODdjNmE2NzRmZDI2MzA3ZWE1ZjEwM2NmMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d386acabd53d4f16a21c66840c148750",
+      "statement": "README 的门户亮点表列出七项能力：知识图谱 + RAG 双引擎、面向企业的 Agent 构建、拖拽式可视化编排（Workflow/Chatflow/Agent）、企业知识资产沉淀、基于 Spring AI 的开放模型接入、插件化应用扩展，以及 JDK 17 + Spring Boot 3 的 Java 技术栈友好性。",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L42-L52",
+          "version": "repo-lines-v1:sha256:443ae523d24163847d77a5aa72b4783097a4c2b059775023f32f158156986b82:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5ZGRhYzFmZWZiMTk2ZTQwM2Q5NzFiZGUyMmJlZDA3NDQ4NjA3MDcyNTFiOTliNjUwNWM0MGMwZTQ0NDI1Y2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWMzZWVmM2E2ZWZhZDQxZGVmZmI1MDBiMDZkYTJlNmQ1YmNiNDYwNmUzMzEwZTdkZWYwYTZiMzg4NTE3MWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkYzgwZGRlOWZmYmQ5MGQ3Zjk4MzE1ODYyZTc4ZTBmZTJiOTNiMzNmOTVhMmQ0NTMyYmM1NDBkNGJiMjQ4NjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyMTIwNTg3OWVlZWQyZjc1ZTM1NjdmNjkwNDE0NWNjZjQ2MTIzYTYyMDg1ZjYxODIwODcxNzVkZDM1YzQzMTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_25d96cad7cb846e88388f8409bde0972",
+      "statement": "README 的核心功能清单覆盖模型接入、Bot 管理、可视化编排中心、资产中心、应用中心、应用配置、知识问答、知识中心、概念配置、关系配置、非结构化抽取、结构化抽取、图谱可视化、知识库管理、文件解析与召回测试。",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L75-L94",
+          "version": "repo-lines-v1:sha256:44ae156bc96e6df3fd000dde6fd8a100215f5ad54adc16a44813843decc4f6d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzYTg5YzM3NzIyNzgzZWViZWRjMzc4ZjgxMWJkMzVjZjNkMzg0MjY3NTQ4MmYxNDVlNzkwOGJjMWQ0NmVmYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1YWM0OTkzNTliODFkMGYxY2E4YTQ3ZWI2MmFhYWVjMTBhMTdjOGJhMDk1NDNhN2Y1YjJmZTdiMGZjZjc1ZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxMDZjYjczNTRkM2M3YzliNDI4YmRlNTMwMTk3OWI0YTNkOGIwNDAwMzY5MzNhM2EwZTZkM2UwMzYyNTYxNGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_88939036a98e48519042d0ca3cc296ca",
+      "statement": "qKnow 同时提供开源版与专业版两种形态，开源版定位低成本起步、专业版提供深度与保障，品牌定制授权与专业版咨询导向商业授权页面。",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L218-L222",
+          "version": "repo-lines-v1:sha256:e6aba7bc9a9abb916f9cfe7ccad1614d22e73ecbd695ce8952358c9cc263729b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDEzM2YxZWMzMTE4ZmQ2Y2Y3MjI3Mjc1Njg3Mzc0ODJiZjBhODlmZjBiOTQ4NjNjZTdhOTQ0YmI0N2ZlMDU3MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzE4ZjdlMzIzNzEwYmI4ZGNmMzM3Y2RiNDU4N2QwN2VlNDBjMTdiNDY1ZTdhZTFhNjVmNTZjMDkzMTVkMTkyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzczNWZkMGM3NGRmZGUxMGJiYTFhNTRhMGUwOTU4OGFhOWIwNmM0MzFlZmZmYjk2YTU2NjQwNDQ1Y2Y2NTY5ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTIxMmU3ZDQxYWZlYTk5M2FmNGIyMTg1NDZjODZmMzcyYWEwNDgwYWIxY2MwYWM2ZTg2NmJlNDY0MjUxN2NhYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c50932a495445aab83365b908022db3",
+      "statement": "README 把部署方式分为两类：Docker Compose 一键启动包含 DeepKE、Neo4j、MySQL、Nginx、Redis 等全部组件，面向初学者与演示环境；手工自主部署面向生产环境、大规模部署与个性化定制，并在首体验时推荐 Compose。",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L225-L232",
+          "version": "repo-lines-v1:sha256:f33fc3e957f65dffd99eb06503a70e11f7ca2b95c189a48616002c78c7e47c92:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTAzMDUwYTUxZTYwZjIzNDcxZWZhYTJhMGZhOTIxMjlhYzRiMzVhNmExNzA2Nzk2MmE4ZTk4YjI5NmNlMWI0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjY4ZjA2NWVkOGZkY2Q0MWFlODcxZWU4NDU1MmMxY2IyOGMyNWYyODQyNjAwYzk5ZmQ4NDUxYmY3OTI0MzczOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTViMjZlYTk5MzFlNzNjOTIwYzZjZjE2ZTRjYmQ1YWIwOTlmYmM3NzYyYTRjZmEzZmQyNTU1NWYyODczYWVmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmJhOThiZDJiY2Q4NDZiOGVhOTk1ODg1OGM3NmZlODBiNGMzMjYyNDFlMTM0MTg4MzYwNjUyNmRlMzEzZWJhNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_482ecf43d5bb4c4d81711153ae1e5e47",
+      "statement": "AGENTS.md 记录当前版本为 2.4.3，许可证为 Apache-2.0 并附带 qKnow 附加条款：禁止去除 logo、版权与归属信息，白标或 OEM 需商业授权。",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L9-L10",
+          "version": "repo-lines-v1:sha256:4ac3a9ed4f9b17d5de4401b56c905c637b5ee5e94e75d55000dcb308b98b7485:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ1NWE0ZmUwMTJkMzMyYzU3MTU4M2MwOWVjNzMxMTEzZWU3OTNhMWIxMTMzMTI1YTg1MWQ4NzJhZmZjYjljZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDE4OTQ0ZTk0YjU3NjE0YzA0NTYwY2NmZmE3NGU4YjM3OWIyOTc4MjY2M2Y1NzcxZjFiYTM1MDhiNDI3MTVkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWU0ODAzMTdiYWNiN2Q1NmQ4ODFmNDg1YzBjYWZlMjRiNDdjMmJhMzRlZWM0N2U1NGE2MjgyZjgyZWRjZTU3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjcyN2RiMjM2NWZhZmZjMDFiNmJjZGVhYzA3NmFjYzlkYzNhOTMyNzQ0NmJiODA1OGNjYWQ0YmM1ZWJlZDc5NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed4b0cb41916475b85bd3fb001cdf286",
+      "statement": "AGENTS.md 记录默认演示账号为 qKnow / qKnow123，README 的在线演示地址处也标注了同一组账号。",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L118-L120",
+          "version": "repo-lines-v1:sha256:947a2fe78cf69b55cea8c3b4ebe0c2fc461bafafd1a1a4f6e59c256aace3882b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDhlMTg5MTRhYTk2OGM4YzBmNjYzN2Y3MmJiMzJiNzg5NzkyM2VjYzhkYTk0Yzg3OWNmNTdkYjZmODhkYjIyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM5ZTM0ZjhlYmI4YWIwODE0ZDRiMDIyNzU0YTdiMGZmODI0NmU1ODkwMjQ3ZTA2MzkzMGNmNGYwMzY0MTZjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTc5MGUxODQ5MGZlYmQ0MjMyOTIxYzg1YjczM2IzYjQ4ODE0OTE3NGQ4Y2Q4ZWEzMmI2NjU0Y2FiMTFlNzE5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWIxYmM1YmM0YTIzN2Y1NzhlNmFmNGE0MTVkMDY0N2Y5OTEwYjAzYjM2NGUxZTI3YzFmMWRiYWE3NDNkMDNiYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ba4ab6135354e8295a4eb2fe551857f",
+      "statement": "根 pom 聚合十个 Maven 模块：qknow-framework、qknow-module-ai、qknow-module-app、qknow-module-dm、qknow-module-ext、qknow-module-kb、qknow-module-kg、qknow-module-kmc、qknow-module-system 与 qknow-server。",
+      "evidence": [
+        {
+          "resource": "repo://pom.xml#L219-L229",
+          "version": "repo-lines-v1:sha256:bcb0094fcecb35c96e3d53ec372b02290dbe3fcf023ad3a6a0e18fe6f822312e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhYTNmMWI0YTQwMzc1ODU1MDU2YzFlMWE4NmI5MDM0NDYzMzYyZDMwMGVmZTY3MTUxNGIwYjM0YjA0MTU4MDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyNTcwMTBlODEyNjdmYzA1OTY0YjdhNzI4NGZjYmIyMTBiMTk1YmU2Yzc2ZjM0YjA0MjE3Yjc1YjBlYmRjZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiODc1NDllMDU0YzViNjhhNjhjMjRmODdhM2U2OTgzOTNjNjc3ZjMwNzViMjM3MTE4ZDJlNDQwNTQzZjBhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmOGQxYTQzMjU4Mzc0NzcyZDM5NGZkMjhkNjliZTViOGMxYjYwNWJhNjAxYWE4YTBlNjg4MzU4MzM3MmE4NDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6947b930809c449fb9f2441c09a3e125",
+      "statement": "根 pom 的 properties 声明 qknow.version 为 2.4.3、java.version 为 17，构建采用 UTF-8 编码。",
+      "evidence": [
+        {
+          "resource": "repo://pom.xml#L33-L37",
+          "version": "repo-lines-v1:sha256:8c6132c76f0408a6d29c8ce6da6f5d44f513caa636868eed974c3601763e9296:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA0MDEyYWMzYWIwNjExNTIwNGI5NmM3MmUzNTFjMWU1NmQxNGIzYWQ4OTJhYTM1ZjkwZmJmOGUyNDQ0M2JjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWJjZDVmN2YyYWJhYThmODY4ZGIyOGM0ZGZjNDI4ZTRiNmZiMzk2YzdkZmQyYWQyZTlmNmU1MzNiOWI4YzEzNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTVjZDkzOTU5ZjA5MjBiMTllYjc2YjEzMjk4NWQ3MjdmOTg1OGFkNGZiZTY3ODgwM2NjMGNlZWQ0MjUzZjhlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjRmNDdmNDk1Nzk3NDAyMWYwNDJhMzM0Y2MyZDBiMzE3YzlhYjgwNDI3NjcyMDliOWFlYTZkOWJiYjgzYjMxZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_012a663b6773413a984023865528208a",
+      "statement": "业务模块统一拆为 -api 与 -biz 两个子模块，以 kmc 为例：聚合 pom 下同时包含 qknow-module-kmc-api 与 qknow-module-kmc-biz，-biz 模块的父工程指回聚合 pom。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/pom.xml#L30-L31",
+          "version": "repo-lines-v1:sha256:8a681e039ffa246cc492283113580c019c96a03479d2fcae22ec299eaaf1f758:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2UzM2FmNTNjZDA5ZjI0MTc4OWM5ZTliNWZmOTJlNmU3MmU0Y2U5OGQ2Yjg5MTdiYWU0N2YyODYzZTMzYTMyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDljMGQ1NWViMjQ5ZTg5Y2UyYTNlZGIxZGRiODQ1OGVlNjU1YTQ0MDE1Yzg0MjlhMWQ4YzE4NzMzMzIxMGYxZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDkyNTQ1ODBmMzYxMTNmNmQwZDVkMzhiNTI5ZWViOWFjMDNlZjYwYzY1ZGQ4MzU5Y2QxYTc0YjRkYmNiOWQ2MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDUzNTZjMTJiNDczNmI0OTRjNTAwYTA0YTZlYTM0ODdmNjE4NGYxNDQxOGRjM2IxN2U1ZjJkMDEyMjVlYTQwMCJ9"
+        },
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/pom.xml#L24-L30",
+          "version": "repo-lines-v1:sha256:a0c0da77ebf2ebd16fcfc5df0237252ca63a93a2dbecb2181fff0f4b966bbbc1:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjZhNzc5OTFlZTliNWI0NDFkNTg3MTY3ZmZkZGFlZjBjNzAyZjI1NDAyNzM5NWE0NGRkMzMwYWMyYWVlYjRkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODRiNzYzYTFlYWY5ZTcwOWI4NjJmYWViY2ExMTdiYjZmNWE5MWU5YjFjMGRjMWU4NzU5MTY2MGJmZWZmN2ZhNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWUxMTk0YjBkMmE1MWE5MzEzNjgzMTBhZmRkN2Q4NDhhMDgyNGE5ZTE5NmEzZGUzZTdkNzUwMzg4Nzg0ZWZlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzhlNDJhODk2N2JkMDFiYmZlMTA3YzBiMmQzY2E1YTI3MjhiZjY0YzNlNzg1Mjc3YjM4OTZlMWJiNzZmMzEzNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c022b3c1b58426fbcec9ee7aa449f5c",
+      "statement": "知识库只有在 indexingTechnique 为 high_quality 时才写向量库，因此非高质量索引的知识库不具备语义检索能力。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/service/sync/impl/KmcSyncServiceImpl.java#L518-L525",
+          "version": "repo-lines-v1:sha256:1e0b58b6de8e059fa73b8d820b7eff4e28bd5bc958d35331c99c9fa39d70bb34:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTcwZjBlNTYwZjc2MzNmYjk1NDZmNzg3ZmYyODNkMTliNWI3ZmRjNWM1OWRjMGVmYTQwNDY0ODFiZjA5N2VlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzAyYTk3NTYzMTMwZDEyODMwMGI3NDg3YjAxMmY4N2NlYmI3Y2FjOTllNDNjYzViY2M1YmFkZWUwNDY5ZmQ2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDc1M2RmYmNjZWUxOGM1Njc5YTM0YzI0NThjYmZiY2U2OWEzYmUyZThlYTFkYmYxZmE5MTA3ODZkZjllYzA5MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2920670d0e7047459ef311364695835c",
+      "statement": "Lucene 索引目录由 lucene.indexPath 配置，开发态默认为相对目录 indexDir，它是后端实例不能多开的直接原因（共享 write.lock）。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/resources/application-kmc-dev.yml#L22-L24",
+          "version": "repo-lines-v1:sha256:2b6f4725fec9c2d72c89221135641c38475b6762e43e6c1dfd1829c96a979d9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzJkNTRhMDc0YTU3ZWMxNzcxOTNhMGNmNmRmZmJmZGRjZTVjMDllYmZkNjIzYzFjNGE2ZTU5ZGZjMmRkNGZmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjYyNDc4ZThlNjVjYTNjNGQ0MmQ0NjIzZjdiNmM1YWVhMDQ3ODFmMjE5ZjM4Nzc2NDljNzAyM2Y3ODY5YjJlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTNkMTFmMzdkM2M4M2ZhNjAwYjljMWExZGMxNDQzYTI4NGUxNjhkZGI2MDkxYTkwMmI0YWFkOTljZjQyZWI4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b30348aacd224ceabaad75a640bd2b19",
+      "statement": "后端默认端口为 8099（同段注释中的 8090 为陈旧值），而容器镜像又把端口固定回 8090。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/src/main/resources/application.yml#L33-L35",
+          "version": "repo-lines-v1:sha256:c806f920ac0ba50fc2a336afc9383cf4b3fcbef0003bc6574268331013970779:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Y3YWMxZjc5MTljZGY4Y2U2YTg1ZTU1NGRjZWI5MzI1NzkwYTYzY2Y3MzA3ZTM2ODA3NmM5ZjMwOWZkOWM0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODRiY2I3Y2I5ZGEwOWNiY2VkMTIzZWMzMDNiOGJjMmVmNGZkYWM5YTFiODEwMDQ2NWU1NGRmYjU3MjhjMTgxNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjEzMDEwMDFkN2Q2ODllOTAyNDBhOTZiNzEzZmEzN2QxMzNjMWM0ODk1NjM5OTEyOThjZjllNTE5NmQ0OTQzNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGJkMTYxMGVlN2IyNjIwNzVkOTExZjQxZmJlNDFlOTA4Y2U3ZTM1NWM2MmQwYWQzMTZjMTBkMDZlMWQxYTNhNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_02c83fcefa4b43f5baf151493d51510a",
+      "statement": "前端开发服务器监听 80 端口，并把 /dev-api 与 /v3/api-docs 代理到 http://localhost:8099，其中 /dev-api 在转发时去掉前缀。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/vite.config.js#L58-L77",
+          "version": "repo-lines-v1:sha256:b357258c63e2e7e78fc95cab090e38833c8b1e73022c3b5af1d8fa518a0145e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkNzk1ZjgzNTg4ZmU4ODM4ODBkMGNmNGRiNWI4YjY2ZWU3MDdhYzBhYTZiNTBmMDQzZWVkNmJjMzIxYTVhMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2NmMyZGM0OWE2NDZlNzE3MjFiM2Y4YmMzNmY4ZWE2OGI4ZGU0MzlmNjgwNWQ1ZThhNDcyOWIyN2E5MzZkMTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhYjZhYzU1MDRlMWRmZGQwYmMxOWRmMGJiZWU3MzM0MGM4MzMyMjlkMTNiOWM5ZjQ2MTc3NTNhYjE5Zjg5ZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkYzRmZDExYjgyYjU5NGUwZGU3ZjlkMDU1NzgyZjIzNjQ2OTRkMzgwZWU0MmY0MjhhMmFiOWZkNjRmZjY3M2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_738bfd5a73734e9f9e37e4a1bbfc7c10",
+      "statement": "lib/ 下的两个 aspose jar 属于本地依赖，必须先用 install:install-file 装入本地 Maven 仓库，缺失会直接导致构建失败。",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L119-L119",
+          "version": "repo-lines-v1:sha256:ad095c7e533e3b3f18d091a0f46bd467b26682c90823abbdeed23860bed48540:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQwOTVjN2U1MzNlM2IzZjE4ZDA5MWEwZjQ2YmQ0NjdiMjY2ODJjOTA4MjNhYmJkZWVkMjM4NjBiZWQ0ODU0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQwOTVjN2U1MzNlM2IzZjE4ZDA5MWEwZjQ2YmQ0NjdiMjY2ODJjOTA4MjNhYmJkZWVkMjM4NjBiZWQ0ODU0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjIzOWJjN2ExNTQ2OWE1YWI2MmZhNGQzZGM1MzRhNDBjZmY3MDgxNDI0MTllYzFhZjA4NGMwNTcyYTJmNDUzNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzUxNzQ1NzVlZDA4ZjE1NTRiYjEzZDVhOTliZmZiNzlkZGMwZDZkODYxNTIzNWJiMDkwZTlkMjAxZjIxNmViMCJ9"
+        },
+        {
+          "resource": "repo://AGENTS.md#L34-L34",
+          "version": "repo-lines-v1:sha256:cb87eb70b97da093567879846d16e66f6e1a7fb6cc7b7d49760bf2bca1868e18:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I4N2ViNzBiOTdkYTA5MzU2Nzg3OTg0NmQxNmU2NmY2ZTFhN2ZiNmNjN2I3ZDQ5NzYwYmYyYmNhMTg2OGUxOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I4N2ViNzBiOTdkYTA5MzU2Nzg3OTg0NmQxNmU2NmY2ZTFhN2ZiNmNjN2I3ZDQ5NzYwYmYyYmNhMTg2OGUxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTI0NGJkNzMyZTZhZGVhNTgwYTBkMTBiYTQwZWFmNjRkYWZlY2IwMjQ0MzY1YWE2ZTFiYzFkNDlhZTYzYzU1YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWZhNzUzYzk3YzVlYmU5NTQ2NDcyYTUzNTc0YjhkMTBjMDVjZWM2NmFlNTlhNjY3Mzg1Mjk0MjExNGRkMmU4YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6b161e8784664b08b97784fa0107cd56",
+      "statement": "bin/DeepKE/start.sh 是知识抽取服务的调用包装：接收一段文本作为参数，通过 docker exec 在指定容器内执行 predict.py 并传入 text 变量，容器 id 需手动替换。",
+      "evidence": [
+        {
+          "resource": "repo://bin/DeepKE/start.sh#L17-L28",
+          "version": "repo-lines-v1:sha256:1a691825f1dfa6e95bfe52f98639afa7b1a6d8b9bcedbf813910244b823202df:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NzVmOTI4NTQ2YWVlNzg1NWNiMWRiOWFmYzhhYjNmMWE4YTM0ZDQzZGU1YmJkNjJmNzA3NmQ3YmE5ZjM5MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlNWI5ZGVlZDNhNTZlNzYwMjY3ZTIwMDA1NjhjODUwNjJlMGNiYmQ0ZjI1YmUxNTQ4ZDY4NTI2ZjRkZmFmZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhYzZjZmI0NDI1YjljM2E0OWM4YWI2MDRjYjlhYzQxOTNjYmYxMzNlMTA1ZDQyMWE1YzA1ZGQxNTc2MTRiMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd8963dee29443c3862d55c7f8bcb2f2",
+      "statement": "bin/DeepKE/predict.yaml 是抽取推理的样例配置：包含待抽取文本、NER 与 RE 模型地址，以及单层双向 LSTM 结构参数（input_size 768、hidden_size 100、dropout 0.3），模型地址需替换为实际路径。",
+      "evidence": [
+        {
+          "resource": "repo://bin/DeepKE/predict.yaml#L1-L13",
+          "version": "repo-lines-v1:sha256:ccec0224e2c31f53442b87fc2207f8428563c9add424f2f49f3441de59490078:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmMzYxMjY1MGMyNTg4MDk3N2QwNjc5MTA5MmM2ZjM2MzhlM2FmMmY0OTdmODJiMWU0MGYxZTQwNGUyZjNhMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjNzNmNmY0M2JkNmQ0ZTllNGJjMTA2NDFhNTI2YzdiZTc4NGMzNDdmNTc3NzdkNmI2NmY3YWE3NWY0MGUxYmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-21T15:52:08.469Z"
+  }
+}

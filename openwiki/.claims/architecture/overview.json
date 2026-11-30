@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d3c5e4fca60cd1307a96d11019dc682e1dbe238136c0ffb3df48fecae35b9555",
+  "claims": [
+    {
+      "id": "claim_6c08926358db4e539e886863b0cea16d",
+      "statement": "根 pom.xml 聚合了 qknow-framework、八个业务模块（ai/app/dm/ext/kb/kg/kmc/system）与 qknow-server 九个 Maven 模块。",
+      "evidence": [
+        {
+          "resource": "repo://pom.xml#L219-L231",
+          "version": "repo-lines-v1:sha256:c3406754ebc84c83c6cccd13445d80dc453eea445824ba342890d390432ad658:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhYTNmMWI0YTQwMzc1ODU1MDU2YzFlMWE4NmI5MDM0NDYzMzYyZDMwMGVmZTY3MTUxNGIwYjM0YjA0MTU4MDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlYWQ0ZTg3ZDk5MjYyY2UxZWMxMmE0NDM5NGY3ZmMxZjlkZWNkNTRmMTJhOWZkNTU2NjY4NTJlNzk0NWMwZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiODc1NDllMDU0YzViNjhhNjhjMjRmODdhM2U2OTgzOTNjNjc3ZjMwNzViMjM3MTE4ZDJlNDQwNTQzZjBhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzMDk5YjgwOGJkMWNlYWI5YjIwNTBiYTEwMjdjZjdhMzE3YmYxNjE3OTIyZDBkYWEzN2RhZmNkNGNkNzRmYTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_65aeee3aebe942b59b467268fd673a9b",
+      "statement": "qknow-server 依赖 system、kg、kmc、app、ext、dm、ai、kb 各业务模块的 biz 子模块，作为唯一聚合启动点。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/pom.xml#L36-L118",
+          "version": "repo-lines-v1:sha256:677d122768e768b178422ce9b92cdb628cb3474f0c9e6e1c51bd02f871d62e40:eyJzZWxlY3RlZExpbmVDb3VudCI6ODMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjZThkZjNjMDVmODUzZGE2ZjBmZWQ1NzVlZmM2OWM4ZjdhOTQxN2NiZWEzMjFjODY1N2RmNWE4YzdlZWRkNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiZmE4OTc2NGI1N2JhYzdkMDg4MDk1ZmFiNTdmNmY2MGFiMGQwM2QwZDY3NzVhY2UzMWYxNWRiNjE0ZmZjY2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2NzAxZTExMzZjOWQ1NTNmNjY5N2YyNTk4ZDNhMGRiNmQ2YzM1NGY0YTlmMTE5NTdhMzUyMjYzMjM3ODZlNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzMDk5YjgwOGJkMWNlYWI5YjIwNTBiYTEwMjdjZjdhMzE3YmYxNjE3OTIyZDBkYWEzN2RhZmNkNGNkNzRmYTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_430e1aaf81204f7f94a90533a05e7557",
+      "statement": "启动类 QKnowApplication 使用 @SpringBootApplication(exclude = DataSourceAutoConfiguration.class)、@ComponentScan(\"tech.qiantong\") 与 @EnableFileStorage 聚合全部模块。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/src/main/java/tech/qiantong/qknow/server/QKnowApplication.java#L33-L36",
+          "version": "repo-lines-v1:sha256:c372aeb3bc648c4968b1d73e47865c285c77ae605295f9c1b4e0c19e55cbe8eb:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTcwZDJkYjA1ZWFjYjQwNTZhYmEwNWJkZThmZmExZmE3OTNkODcwMjI2NDVlNDRiZDU0Mjc5ZjI1YzdlODY2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGI0ZjRlZWVjNDkyYmIyMzc2MmJiMTk1M2E4NmQ2N2MzNGQxOWU5OTJkM2Q0NmUzNzMyOWY0MWFlMTczNTNjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTc5ODcxNzg3NjRiM2I0NDY1YWUyNGUwYTUzMjAzYTY4ZTc4M2EyNWUzMDhjMzY4MWZlYjdmNWI1NDk1NGFjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTY2YTRkMGZmZjJlY2VhNWZlNmI4YTI2MzgzNzc2NDQxZmEwOWEwZTVjNzRjN2E0OGZlODYxYjRhMjI5MTY3NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_600793071eda47db9d3051a4d5fc5da9",
+      "statement": "application.yml 通过 spring.config.import 链式加载根 .env、application-${profile}.yml 以及 file/ai/system/ext/neo4j/graph/kmc/thirdparty 模块配置。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/src/main/resources/application.yml#L81-L99",
+          "version": "repo-lines-v1:sha256:4ad42373216652da10c3e8cc0f032820b0eebaf1719e836f536c52fcaa5dc1f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MTdmOWNkYzhkNTU2ZWI2ZDk1MjlhNjU2NTViOGJmOGY1MDI5ZTEzN2MyZmUzMDAyM2JlZmZiZDc0MzM2MmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0YjhiZTM5NjAxMzM2OTNkMzQ3ZGEzOTQ2YmNjNWQxN2I4ZGE1YWY1YzcwNjVjYTliMjBlYmVjZGI4MTk2OGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlZDc3MGNkZTdhMjE0NDlmNTllODA2YjIwYWVlMDJhMmJlZTI2ZjRiZWRhZTQ1Yzk4ZmY1NmMwMDM4Yzg4MzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhZTA4ZWYwMzMzODJiZWYyNzFkMjlmYWQ1ZGRlNjM4NjMyNzFiNzlmOTdhNTU5MmM1YjIwYmJjZjUyYTc3YWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_efd8e2703f6f47679cd124ecf02b8765",
+      "statement": "服务默认 HTTP 端口为 8099。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/src/main/resources/application.yml#L32-L35",
+          "version": "repo-lines-v1:sha256:3911c0a39b690314ef32c3cae01d5f45925ed2763b155d790f93371061ac1abf:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTM5MTk4YTBmM2VhNjM0MjFlMDYxYzYxZWY3N2NlODBiYTZjYjc4ZTJjZjU5OGE5MzVhZjNkZjMwMzM2OGUyOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODRiY2I3Y2I5ZGEwOWNiY2VkMTIzZWMzMDNiOGJjMmVmNGZkYWM5YTFiODEwMDQ2NWU1NGRmYjU3MjhjMTgxNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzg3OWY0Njc0ZGMyYzZlOTI1Yjg1MGJkMTc5MDY3YWY1MmQ3MGZkODMzYWJiODI1MDVjZTc0OTM2MjA5MDJkYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGJkMTYxMGVlN2IyNjIwNzVkOTExZjQxZmJlNDFlOTA4Y2U3ZTM1NWM2MmQwYWQzMTZjMTBkMDZlMWQxYTNhNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_435cb83b69be40f9bdbe730f35ec464f",
+      "statement": "前端开发服务器把 /dev-api 代理到 http://localhost:8099，/kkfileview 代理到 localhost:28012，/flyflow-api 指向 VITE_APP_FLOW_API。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/vite.config.js#L59-L86",
+          "version": "repo-lines-v1:sha256:6916a222e864da0da779b887ffdc8c6f987abb330a8233107c7a544699afba77:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYTA2NGMxYTk1YjAzZTc5ZmZiNjljMWRiNzExZDliYjdmYzRmOThiNjkwYWY3NjI2MjY5NWJkOGFiNzc0MGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmZTVhZjA5NTViZGE1Y2Q1YzNkYWViNDk3ZTUyOTE2ZmFiNjI3N2JhZWNjY2Q0MWZlZmJiMzE1MzhkMTFmMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4Y2Q1YWJkYjJmZGExMDA1ZTNmNTE0NWY4ZGY0MWFlOWYzODVhMWQxODE4MzdlZmYxOTEwYzJkZTBlMjdiZjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d420dce7cf604c2aa874b75aa7208c5d",
+      "statement": "业务数据源与 Redis 主机通过 ${MYSQL_URL}/${MYSQL_USERNAME}/${MYSQL_PASSWORD} 与 ${SPRING_DATA_REDIS_HOST} 占位符从环境变量注入，配置文件中不保存明文连接。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/src/main/resources/application-dev.yml#L104-L113",
+          "version": "repo-lines-v1:sha256:c8c9ef26b266e8cffda95236c48eda19395a9e5256c840a849ddad1ec98ee85e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmOGU4NWEwODFmODY1OGQ3OGQ0NDI2NGNmMjk3YzhhNWQ5Zjk0OTZjMjdhMGI3Y2NhMWJlMDBlNGVjYzYzNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiMWI1Yzc0ZmYzNzQ1NDA5ZDRmYmI0MTdlOTNhMDllM2EwN2FiZGVhYzYzZDRmN2UyOGNkNWIxYTQwYjk0YzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1YWU2YjUwOWVhZDNiZjQxOGY0MDcwNGI5MzZmNjFhZDc3OTdjZTczYjEzNGRkMzllMWE2YWM5MDY5ZGVlYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmZDA5ZTE2YmNkODhmMzViNDBjZGM3ZWZhOWYwYTQ2NDc1MDRjODczYzllNDNiYjE5MDA2OWZmOGEzNmVjODEifQ"
+        },
+        {
+          "resource": "repo://qknow-server/src/main/resources/application-dev.yml#L22-L28",
+          "version": "repo-lines-v1:sha256:994907b1182624decbf69765030a31b477632d43940d0b7d56d433c2bda76336:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWIzY2RmNGZkNGI2YzFlY2VhZjM0MzE1ZGRiOTJkNzExMWI1MGE1MGNiNzcxNGZiM2I0ZDY2NDE2MGIyMGM0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTg4ZDkxNGZiYzM3OTZiYjlmMjI1MWZhMWNkNzczZTY2YzcwZTkxZDYwMGMyOTJiMzg5MGM1YzljMWJmMDdjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGJlMjRjZDhiNGU4ZjU1ZjAyNmIxYzlkYTIyMjUxOWU1ODY3YzYwZTkzMWZkMDg1MTFhNzg2NmQ1OGQ0NzI1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjQxNmNjNjZjMDc1ZTFhODU0YmZiNjIxZWYzODkyN2JmNTQxMmMzYTY3ZDdiYWVkMWM4ZmQyMDc1YTA4OTQ3YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_114cecf184e74bd1974719a0a6e7d256",
+      "statement": "qknow-server 用 maven-shade-plugin 把 tech.qiantong:* 依赖打入同一 jar，再由 spring-boot-maven-plugin repackage 为可执行包。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/pom.xml#L120-L199",
+          "version": "repo-lines-v1:sha256:dd347a83cdd8e04a69db54646f5bd3f4f5337953df2d08043ad732d377ab99f6:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiNmI2MGFjNTcwMjliZGExM2M1ZDcxNTJmODI0NGI1ZThkNTdjYmI2Mjk0Y2UzODQwMmY3YzA4YzA3YjZjZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MWQyNjZlNzI0ZTNhYTc5ZDY4NWRhYmJmZmNhNWFmNzRiMzQ3OWM0ZGNjMTU4Y2M0N2Q4Y2JhNTk0OGJmYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0ZDJhYzE4YjAzZWFjMjk1ZDBhNmExZDkwZmE3Y2NhNDhlZjI3N2RlNDI2YjhmNTZlMGFjOTMwOWMxNDk1YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0MTk2NmQzYmVkZTRjNGY3MDkzYjdlMWRiNmI4ZDFiYTM4YjRhZmI2MGFiOWU0MzgyNGExOThjMjZhZjk0NjAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-21T15:52:08.469Z"
+  }
+}

@@ -1,0 +1,380 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a8272d1193532ca221e5047153932a9d9878bd59be9af652b520e4ee63e6f203",
+  "claims": [
+    {
+      "id": "claim_81a3408ccfc148bf987f95bc4964d362",
+      "statement": "qknow-ui 与后端完全分离：开发态 Vite 把 /dev-api 代理到 http://localhost:8099，生产构建使用 /prod-api/ 前缀交由网关转发。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/.env.development#L8-L8",
+          "version": "repo-lines-v1:sha256:3df482b4d3310e35a87e86bcfc67ea0564a1d62910dcb9493b3ad11ca94bd411:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2RmNDgyYjRkMzMxMGUzNWE4N2U4NmJjZmM2N2VhMDU2NGExZDYyOTEwZGNiOTQ5M2IzYWQxMWNhOTRiZDQxMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2RmNDgyYjRkMzMxMGUzNWE4N2U4NmJjZmM2N2VhMDU2NGExZDYyOTEwZGNiOTQ5M2IzYWQxMWNhOTRiZDQxMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGY0NDgwYjUwNGIyNGY2OWU5OTNjNDVlNWMxZDM2NzRlYzRkOTVhYzdiNjMwNTUxZDFmZTE4ZTY2MTViYTdjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWZiMDk2NjIyZDQwYjQ2Yzc0ODJiOGIxZDU1NDI4ZTllNTQwNjkyNTZmOGRmZWFjNjM3ZTIyOGJmOGE5MDEyOSJ9"
+        },
+        {
+          "resource": "repo://qknow-ui/.env.production#L8-L8",
+          "version": "repo-lines-v1:sha256:21e42f23f8ba5eb34c2e50036a6b9d73c219b257c1e9ac82a8fa569368c369dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjFlNDJmMjNmOGJhNWViMzRjMmU1MDAzNmE2YjlkNzNjMjE5YjI1N2MxZTlhYzgyYThmYTU2OTM2OGMzNjlkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjFlNDJmMjNmOGJhNWViMzRjMmU1MDAzNmE2YjlkNzNjMjE5YjI1N2MxZTlhYzgyYThmYTU2OTM2OGMzNjlkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjdmZGEyM2E5MzUyMWU2ZjA3MmE0MGZlYjkyNTA4YmRhMGRhZmM5NzhmNjVjNGVkNjU4OGE0NTEyOTQxYTdmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmQ2ZDhkMWM2NGM2OTgxMmIwMjY1ZDk3YjczOTZhZThhNDZjYWU4Zjk1Mjg5YzQ0NWVlZTA5ZWJmYTAyN2VhZSJ9"
+        },
+        {
+          "resource": "repo://qknow-ui/vite.config.js#L63-L69",
+          "version": "repo-lines-v1:sha256:4b0b9f8f6470bc2656c65e5d468e6d6ade85f3bb36e83aa993365ceb36f72bbb:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWM2NmQwOGRmZTQ3Y2E1NDRmMjg4MjBmMThjNzRkMTQzZGVjYTQ3ZDRkN2M2N2NkNGJjYmEzM2UxZTc3OTI2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFjYTdhYmI3ODczNzY1NjU4NDE3NGU2NzIwYjBiOTUwZTc2ZTRkOWQ2MmUyN2E4MmJhY2RjYjg0ZWI1NmRhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDM0NDY2NmNiNWFiYzU4ZDM2NTA4MjcxNGJjOTU1ZjdkMjEyMTA2YThlNjM5OWM3NWQyOGU0MTZhZmJjMjEwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGVhMGUxNmVjMWE2NjFhMDlkNGVmNTdhODU4YjZhMTRkMzcwNmVmMjdkOTM4YTM3MDMyMTk4ODUyZDY1ZDYzNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0fa598e87246460c8eaa936e601a5498",
+      "statement": "四条开发代理中只有 /kkfileview 保留路径前缀（目标 http://localhost:28012），因为 kkFileView 自身配置了 /kkfileview context-path；其余三条都做了路径重写。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/vite.config.js#L59-L87",
+          "version": "repo-lines-v1:sha256:d8b7762c70dbb82eaeb36dd1963d408dc0fa1760d81a455c16c39eca40cd12ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYTA2NGMxYTk1YjAzZTc5ZmZiNjljMWRiNzExZDliYjdmYzRmOThiNjkwYWY3NjI2MjY5NWJkOGFiNzc0MGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNjczYWJkNDU3YTk3ZWVhMTdhNjAwNjJlYjBmYWVhNmJkZjA5NDg2OGNjNmI4ZjhjMGViZGEyZjYxZWQ0MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmZTVhZjA5NTViZGE1Y2Q1YzNkYWViNDk3ZTUyOTE2ZmFiNjI3N2JhZWNjY2Q0MWZlZmJiMzE1MzhkMTFmMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkOWExOGQ4MTNkOGQxNjg0NTNiZDFlMjBkYzdiMzA4YTk1ZGY4YzI2MTM3OWIxYTM2OGY5NzVhZTQxNzk4ZWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1abb0ca941a040178a710e96797744d5",
+      "statement": "/flyflow-api 代理的目标来自 VITE_APP_FLOW_API（开发默认 http://localhost:26859）并去掉前缀，用于独立工作流引擎。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/.env.development#L11-L11",
+          "version": "repo-lines-v1:sha256:f3570b7834f2372aaf617bd165018cd9d4ce67da0a1fcbac9c0decb54454c5d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM1NzBiNzgzNGYyMzcyYWFmNjE3YmQxNjUwMThjZDlkNGNlNjdkYTBhMWZjYmFjOWMwZGVjYjU0NDU0YzVkOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM1NzBiNzgzNGYyMzcyYWFmNjE3YmQxNjUwMThjZDlkNGNlNjdkYTBhMWZjYmFjOWMwZGVjYjU0NDU0YzVkOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDc5ZmNlNTJhZWI4ZjRlYmRkYmI3MzkzZWRhMDg1NGQzNTkwYWM4NzA5Y2QyZTBkNjYyODQzNWViOGUwOTQwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTQ3MTI4OTE0OTQ3NjUyNzAzNmU4N2U5N2I3NzA1ODQ2YjljMzYyNDg1MWE5ZTM2MjcyYjQ0NzAwNzQzYjBlZSJ9"
+        },
+        {
+          "resource": "repo://qknow-ui/vite.config.js#L75-L79",
+          "version": "repo-lines-v1:sha256:103bfa75ad26c3b85c53e958a0cb8fe2dae0d5a1ebb0fc6eb7d917568a42ee97:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWVmZmM5MGUwNzU1MWZkZDJmOTQ0MWY0ZTE2MjU1NzZlZTU1Yjc2MDFmMWM4ZDNmNTRiNWY4YTUxMmU1YzgxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFjYTdhYmI3ODczNzY1NjU4NDE3NGU2NzIwYjBiOTUwZTc2ZTRkOWQ2MmUyN2E4MmJhY2RjYjg0ZWI1NmRhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODU1NmVhYjcxM2JkYzFkNTA2ZTJhYTY1ZWE4MDFmZjk2M2M2MTMxMjRiMjcxZjc1NTZmYjZiNzQ2ZGVhYWYzNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWQ1YmU5ZmNiN2MwNGY3ZjIyYTY3ZDNkMjdhMWMxNzRkODQzOTI2OTRhYzgzYTBhZGNhM2QyMWZkMTZlMGRlYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_de1e56b0a2444f17be5953ddda2218a0",
+      "statement": "Vite 构建只注册 index.html 一个入口；login/ 与 ssoLogin/ 虽有独立 index.html，但 rollupOptions.input 中的 nested 入口被注释，当前不参与构建。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/login/index.html",
+          "version": "repo-file-v1:sha256:557f438e6cf1d13afa41ac46497bce32d037335f97311950eb916d56744eefe0"
+        },
+        {
+          "resource": "repo://qknow-ui/ssoLogin/index.html",
+          "version": "repo-file-v1:sha256:557f438e6cf1d13afa41ac46497bce32d037335f97311950eb916d56744eefe0"
+        },
+        {
+          "resource": "repo://qknow-ui/vite.config.js#L32-L46",
+          "version": "repo-lines-v1:sha256:5bb432bfcf284d2b65b269d3edc6a2282be65375eafbe16f3fe613228acf0bdb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MzYzYTM1MmZmYmI2MmVlYzY3NTYyNmEyMDFhMTg2ZjZmM2U0MzA3NDI0YTBmNzk4Y2JjNzMyYzMzY2JkYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNjczYWJkNDU3YTk3ZWVhMTdhNjAwNjJlYjBmYWVhNmJkZjA5NDg2OGNjNmI4ZjhjMGViZGEyZjYxZWQ0MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyZmY1ZTRiZTFhNDg2Y2UwMDNhZjhlNjM0OTk0YmRmYjRkNTgxNDlhYzEwMTM5MDQ5ZDQ2YTZiNmI3ZjFiOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwYjg1NmQ0ODA1YTdlNzc2NzIwMjgyZjc2MzI1YTAzNTdkMTUyNDJlYWU0MTdjODcxZWM2MGE5NjQ3MDU1YjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_28b6addc0aa8468ea56a6459936464e9",
+      "statement": "Vite 插件链为 vue + unplugin-auto-import + unplugin-vue-setup-extend-plus + vite-plugin-svg-icons，仅 build 阶段追加 vite-plugin-compression。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/vite/plugins/index.js#L27-L41",
+          "version": "repo-lines-v1:sha256:1ea247439ca18090cd49799e8a5d126e8cb8988e5fcf1093e05b23cecb469adf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0MTQxNDcxMWEzZjUxNjZkMDJlMzAxMWUxYTM2YzRlMTJhYzYwYzBhMTJhNDcwZjYyYzA4ZWI1NzVkMjc4MmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhMTBlZDU5ZGY2YjgxNmQxNWJhMmZlMTk5ZmRhMGU1ZTI4YzYxOTRkMzA2YjhiMzY5NDQxNDA5MDBhZjExODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4YjAxZWFkZTM0YWYwODQ1NTc1M2E2ZTU2ZGU0YzdhN2I2NTUxYzA2OTUwODdkNmY4ZWVjOGM4OWU1OGI5YTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9e8828659d724ecbb2a6604e2dd25054",
+      "statement": "src/main.js 是唯一应用入口，在 app.mount 之前注册全局方法、全局组件、指令、Pinia/Router，并通过 import './permission' 挂载路由守卫。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/main.js#L53-L53",
+          "version": "repo-lines-v1:sha256:bff85c1103076eabe1c83a42869fe227ae857bfbb2523490c8bb999a87ee94e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmZmODVjMTEwMzA3NmVhYmUxYzgzYTQyODY5ZmUyMjdhZTg1N2JmYmIyNTIzNDkwYzhiYjk5OWE4N2VlOTRlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmZmODVjMTEwMzA3NmVhYmUxYzgzYTQyODY5ZmUyMjdhZTg1N2JmYmIyNTIzNDkwYzhiYjk5OWE4N2VlOTRlMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjZlMTY2MjBmYzcxNGEwZTFkMjE5ZTQxNjdjYTE5ZDBlZjNmODNlZjRiYWE3ODgxNzgwY2Y2ZTc2Zjg3NTRkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWVhNWQ4YjkxNTExMTM2OWViYTlmYmUyMTBiZWVmYmIzMjc2YzA5MmM0ZmI5OTUxODgzNWIxOGI5MWY4YTBiMiJ9"
+        },
+        {
+          "resource": "repo://qknow-ui/src/main.js#L91-L134",
+          "version": "repo-lines-v1:sha256:9fafb111a4cab14e8a7fd6acb828acaebf00e35e0a291267c8b6c630d89f3bf9:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxYTIzYmYzNjViMzdjN2I0NTU5ZTA0Njg1YWJjNWE5ZjFhYjJjNDRjZDVjYjI0ZTE1YWFjZjM0YmZjNDMzZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhMmQzNTIwZmI2MzQ0YjhjMWFmNTFmOWU5NTQ4NWFiNzA2NTdjOGEyMDJkNTQ1ZjhhN2M2YTQwZmEwZjRjMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4YTU5NTk1MGJkYTY5YzI3NTg3NDU5YmQ0YTY3YTRjNDY2YmUwZDcxYzllODBmYmY4ZGQxODU4NDMyNGJkNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fde20aca3c7c49ceb4db733813003825",
+      "statement": "Element Plus 使用 zh-cn locale，全局组件尺寸从 Cookie size 读取，缺省为 default。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/main.js#L127-L132",
+          "version": "repo-lines-v1:sha256:174beedce2f56754a27b411dc12aeaba60416e76b84d585bf96d604716be4cca:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRjN2E2ZTFhMmUwYTcwZDY0NWVjNTJhYjhiMDU3Y2JhZDJmYzI0ZjM0MTQzYzEyNWU2ZTdiYzRhM2QzOGMyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDdiYTY0MzhlNTI3YWE4NWFmZGVmNGE3NjY0MzU2YzY3NjkzN2FjYTM0ZmQ5MGJmNTFjOTMzMmI1OTI2MGIxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzQ4MjVmZmQ0OWE1MjUxMTJlZWViMjc3ZDU0YzM0OTVlZjdhMGQzZjY3NzdlYWM0OWMxNmI5YzkwZWQ3MmI1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ba1f0f881034efd8ff1c24077dbdba3",
+      "statement": "根组件在 localStorage 存在 username 且当前路由不是 /login 或 /sso/login 时，用 el-watermark 包裹 router-view 显示用户名水印。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/App.vue#L21-L31",
+          "version": "repo-lines-v1:sha256:feb08b58d361acb25485c2d2bb34db73afb9f7033a1dbb7bdf3cb2fcaa18e169:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5ODIzMjI5MGYxYzE0ZThiNzhlZTVhNjFhOGMzZjQ4ZjA4MmFmOTQwNThhNWEzNzQyNmEyNmMxZWQwMzY0YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmNjkxNzEzYjJhNWM3NGRmODlmNGVhODIwYzJmNTlhMGRiN2Q0NDU2M2NlYjM5MDRlNTFlNzM2N2I0ODkxMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwYTg3MmRmOTU5ZWIxMmQ2YzA0YWYyMTc1ZDcwMjA1ZDAzYmI5ZGExZDM0ODM1MmY2MTY3NjlhYjgzNTI2MWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzODhjMmI3ZGQ2NDI4YWFjNjc3YmZkZDdlODEyYmRlYWFhYmYyYjZiNDg5ZmYxYzBiNDM5ZjhlYTE5NGRlNTAifQ"
+        },
+        {
+          "resource": "repo://qknow-ui/src/App.vue#L53-L56",
+          "version": "repo-lines-v1:sha256:d441386b78f66d5b3a96e7c17e96eeff96310f464de389ded8dbc55f468e9963:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWJiNjYxNjg5YWMzODdhOWNhYjRlMzNiMWViMThmODNmMzNkYzIxY2U5MWIxNTdhYjAyOGQ4NTFlZGIwYzk3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjY2OTlhY2ExYjNlYTdhNzhmZTVjOGVjMjUzYWJiYjMxNzU4MzJiNDNlOTUyY2NmY2YxMmU0ODU3MTZlZTRlNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2Y4YTdkMjk3YTE1NTUxZThlODYzMzc5MmZiOGQzOTk4ODM3MmIzZTlhNGI0ODIyYTEyNmJhOTI5OTE1YTE4NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWE1NmU5MTg0ZGI4MzA2Mzg3MmQ2NGRjMmQ1Y2E2OGFkZmMzNDA5ZGRkOGRkYzE0YWVmZmVjZWNmN2U3YjdmNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9101bc889c14fe798ca007cf622ea0d",
+      "statement": "路由分三类：constantRoutes 由 system/app/kmc/kb/kg/kac 六个 public 模块合并；dynamicRoutes 由 system/kmc/kg 三个 dynamic 模块组成；其余由登录后的 getRouters 后端菜单提供。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/router/index.js#L64-L75",
+          "version": "repo-lines-v1:sha256:72bca887ea6a7bd72d4217a13435d1268e66bca068441ee652a354e50e482858:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3YjhlYTdkNmMyNjA4YzU1ZWY4MDg2NzE4ZDhmZjMzNWJhODg1MDQyMjQzN2EzNzA2OWFkZTVlYmVjMDJhMzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1NzQyN2I0YWIxZjM0NWY0ZDI1ZGMzZmQ4MWQ0YWY1M2VkMGQ1YjRhNDhkZjRiNzRmMjRjZDg5YzgyMGMwYWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkYTE0NTg0NjEzOWJkYThlNDZiMDMyMmJiMThlYmFkZjlkZWY0ODg5Y2UwMTA5OTQ5ODk0MTkzODhkMTBiMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjN2ZhZTgyYWRmNzU2YWEwZWZiNjdhYzUyNzVlMGMwZGMzNDAwODVkNmZjMzM4NDkzNGJjMDVjODNhZWVlZmYifQ"
+        },
+        {
+          "resource": "repo://qknow-ui/src/store/system/permission.js#L51-L73",
+          "version": "repo-lines-v1:sha256:b458d38300f9a6459853e738452f4cca8c1fb931ae32aa5f7a7a9efe31eb168c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhZjUxOTMxNGU5MDU5NWRkZjhmNzNmYTkwMzQ4NDA5NTlhMWM2ZmNlMTIxODdlM2E3Zjk0N2IyM2E3ZDQyNTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjMThlNTEzOTk5Nzg5OGQzOGZkNDc2ZWI3MzE3MDk4YWEyZjhiOTBiOTkwMzdhMDYyMzAyODU3OGY4M2FjMjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5OWQ5N2U0ZDM1N2NiYzc1YjBhYjNlMWFiNjI2YzcwNTk1NjQ2NWJjM2VhMDUxNWZjZGFmZTQ0MTQyZTExYmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b23128d843043548142707eca9e0920",
+      "statement": "loadView 用 import.meta.glob('./../../views/**/*.vue') 建立「相对路径字符串 → 动态 import」索引，因此后端菜单只需保存 views 下的相对路径。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/store/system/permission.js#L167-L176",
+          "version": "repo-lines-v1:sha256:f14c7a04634e8c85535aee8e75b832864208ccf1daf9a8f58eb0106074719cce:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmZWYwZmFhYTU4MWNkMDlkNjBiMTAxMWVjMjdjZGQwZTM0MGRkYWExN2JmMGY1YzA3MWRiZTA1MzBkMjI2ZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwN2QzZTQ1YzYwYWRhOGViN2ZmNTMxYjM5ZGRiNDQ3ZDVhY2FlODI4YTU4ZjE0YzcyNThjYWRiNjZlNGQ4NzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5ODk1OWY3YTNkNzBlNGM2MmNmNTEzZDM1ODBmMGRjZDg4YzQyMmViMGU1ZDBmNTQ0YjdiOWNlNmE3OGQzNjkifQ"
+        },
+        {
+          "resource": "repo://qknow-ui/src/store/system/permission.js#L26-L27",
+          "version": "repo-lines-v1:sha256:78d0cb83943f8cddc54cd65c496a8da7eb98230443d62450d79de62566197b16:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzJkZmUwMTY1MGQ0YWE1MTdhMzk0MGQ0MzIyM2FjN2ZjZDg3MTgzYjc1MmM3NjQ0ZTY5ZjQ5YTA3YzVlYjc0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGFiMzI0YWU1MGMwYzMxZTFiZjgyYmEyMDQzMzEzN2IzMTAxYTdjMDY5NWE4YzNiNjdhYmI3NTdhNjEzMWJjYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTA3NjcyZTc0NzgyZjY3Y2FiNDU1YmQzY2MzYWNkMjQ0YjA2ZTVkMmU0MjNiMjU0MTZjZmUxZTE0NWZiMDEzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2ZjOWM3ZGZmOTY4YzUzMjBiNzNhMDg0NGExNjc4OTkyMjg3N2EwMWQ4ZTdlYWYxODhjMmZmMDViM2I0OTdlZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_beb77a4a817a47d1b7485f7aed10cd8c",
+      "statement": "路由守卫白名单为 /login、/register、/sso/login、/sso 与 /app/graphExploration/2，最后一个使图谱探索页可免登录访问。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/permission.js#L41-L42",
+          "version": "repo-lines-v1:sha256:656dfea688675fad8b844d25df8fc1600d2fb2ef44ae9f7cd0b7a970daf74c99:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZlM2I1ZGM4NTYzYWM1NzNkOTI0ZmQ3N2VhOTEyMTgzZGQ0ZWZhOWY4Y2JhNTQ4MTM1YjI5N2VkZTdmMThkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzA5NzM1ZWY5ZjZhNDk5YzgyNzM5YWM3Y2UyMGYwZWI3MjkyZTMwY2Y1ZmUwZTQwYzRjMzc0YzBiZWM3Y2NkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGVlNjEzNmY4NDgxN2RlODAxMzg1NDVhOGUzODM2NWY2Y2Q5MDg5MTU4Y2Y4YmU2OGU3YmRjYTBhMGQyYmI4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjM0OTAwMDllMjQ2ODJhZWVmMjA2MmZhNjUyZTBmNzNiMjE3ZGE0MTg3NTc0OWFkN2M1Zjk5NWQ4NjliZGQwYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f278972526d047cdbb69b8d6ac54aeb0",
+      "statement": "无 token 时按 VITE_APP_AUTH_TYPE 分流：client 模式重定向 /login?redirect=<fullPath>；sso 模式整页跳转 serverUrl + /oauth2/authorize 并携带 client_id、redirect_uri 与 state。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/permission.js#L87-L113",
+          "version": "repo-lines-v1:sha256:a23b2a3368db76c2ad12f99c2b22a60960f3de02c8e66c26d70c7284d8f1256a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2YjQwOWMxYTE2YWY3ZDU0NWQzMzdmYzJkMmQ3ZmFmZThlZWY0MWIzMzIwNWVlNTVkOGVlODY5NGI4ZjY5ODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5YzlhMWZlZDQ2MzU2ZmI3ODRiNzNjZDY0NjA2ZjM5MmQwOWM2ZWMwNjUyOGU5NTcxNjAwOTA1MTljMDgzY2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5OWQ5N2U0ZDM1N2NiYzc1YjBhYjNlMWFiNjI2YzcwNTk1NjQ2NWJjM2VhMDUxNWZjZGFmZTQ0MTQyZTExYmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8416387865384ab1abea747b94aecaa6",
+      "statement": "有 token 但角色为空时，守卫先 getInfo() 再 generateRoutes()，对返回路由逐条 addRoute，最后以 next({ ...to, replace: true }) 重新进入目标地址；失败则 logOut 并回首页。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/permission.js#L55-L86",
+          "version": "repo-lines-v1:sha256:1b6632d50cf63418a268547fea9fe568814fb4d5f2df53d582183d25f0c82d54:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkN2U4MTMyOTQzYjE1ZGViN2JhMWZiYzA3NGNlMjgyZmZjMDIyMzE1N2FkY2YyYTNhMTFmOWRlZjRhZmFjNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2YWNiZGE5NTdkMDU1M2IzMWMwOGQ5YzEyMWFkMTQxODM0YjllNjg0MmZhYzQ3NzQwOGFkNGY3MmI2OTViYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4NzNjMTVkMWU2MmE4YmVkYWNjMzU4ODI3NWVmZTVjNmFlY2RhNzExZGFiZTk4YWU2MmQ3NGViN2UwZTQyOTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa6208364e0c4c42935d920b238800fa",
+      "statement": "router/index.js 的 beforeEach 在每次切换前调用 clearCancelTokens() 取消所有在途 axios 请求；resetRouter 不做 removeRoute，而是整页跳转 /login/ 重载。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/router/index.js#L89-L106",
+          "version": "repo-lines-v1:sha256:c062ffa6ad6fb6e24e0bdb01b85f4c1eaeada1ed2bbad0f71babfbed3b9c35e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1OTA0N2QzNjQ0MzUyY2U3YjkyNTc2NWVjYmRhMTkwYzNkZTY1NTY4ZGNkODA4OTQ3MDUyMjEwZjFiYTkzMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OWQ5N2U0ZDM1N2NiYzc1YjBhYjNlMWFiNjI2YzcwNTk1NjQ2NWJjM2VhMDUxNWZjZGFmZTQ0MTQyZTExYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhOWQ2ODAxZDMzMDUwZWNlYzJhNDNkOWU1NDY4MTkzZmQyZDI1ZGRhMTcyN2UzYTg3NTkzMDEwNzRkMzlkNWMifQ"
+        },
+        {
+          "resource": "repo://qknow-ui/src/utils/request.js#L219-L223",
+          "version": "repo-lines-v1:sha256:04a935713f6a804a2bdc670311fc360e9a2a75e7b809aa3727142bec44d46590:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGFiYjhjMmQ0NTRiMDNhMzIzOTA2ZGY5MzA4ZDcyMTUxMWM2YTkzYzMxY2Q3Yzk5ZTllMzg4NjM1ZjE0ZWU4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjlmMGM4OTZiM2UzNTI1NjBkM2EwNjZiNGY1MWQ3YTRhYzA2ZWQ3OGM2MGJmZTczZmRlNmM4NDJlYjg4ZWY0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2aba6eb16f96499ab49492528bebf510",
+      "statement": "ext 模块没有独立顶级菜单：router/kg/public/index.js 导入 extPublicRouter 并展开到 /kg 的 children，因此 ext 的隐藏详情页都位于 /kg 前缀下。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/router/ext/public/index.js#L33-L45",
+          "version": "repo-lines-v1:sha256:a52f0155f0c3e9f3ae628bf8d9e461a5dd90d33a21a125062fbb375e7a86e230:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhYWU4YTBjYTc2Zjk4ZjdiN2RjNzk4NDk1MWQ2M2U1N2RiM2M2NDU1NzljYTUxYmFkNmE1MzlkNjE0ZWRiYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyMzg1YjZmODkyOWJlZDRjNTc0ZDA4YmMwZWZhMTM4YzY5ODBjZmU2NWNjYjE3M2Q1OTA1OGEwZThmZTRjYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzZDdmNTg2OTVkMjQ0MjAxMTk4ZmQ4Mjk3OTZhNGMzMjkxZjBjYjFmMDk1Y2U4OTE3NzRjNmJkNDZhMWZiZmIifQ"
+        },
+        {
+          "resource": "repo://qknow-ui/src/router/kg/public/index.js#L21-L28",
+          "version": "repo-lines-v1:sha256:9d1d792a9b941b9b0dddc170dc268e2032b7b097c31cc6b869094b3a4ce26b90:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzVjNTQyOGZhNmNkMzNhNzg0NjJlZDQ4YjkwOGY1ODJjM2E1MTQ2YzQyNTRmYmJjZjhiNWRkYThlYjE4ZTM5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmY2NjEyYjQ4NzdmNTg5MTk3MzM2OTlmNDc3ODA4OTA5MTE5ZDExYmZiOTM2OTkyYjdmY2UyNTg0YWNmMjI2ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNThjMWVlNmJhN2FjMTRiNDgxYzkzNDRkZWY2YTM5NzJjMWE0MWRiZWFmZDNkOThiMzM0M2U3OWRhYzhkNmU0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzM0NjFmZjY0ZDc4NTc3NmY1NDM3ZDA0Y2QxOGEwOTYyYTg3N2MyOTllM2RhNjM3OWJjMWI2ODk0MTkzMjA3NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a936abccbc0449c8abdc69fbc85ebe18",
+      "statement": "/kg/graph 是前端动态路由，要求权限 kg:graph:graph:list，渲染 views/app/graphExploration/index.vue。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/router/kg/dynamic/index.js#L25-L32",
+          "version": "repo-lines-v1:sha256:ef827a6a53b56f2c9c18f25942d423f74c3ddd1cbae3db8b7216e4f691ce74c9:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ2OGYwMDJhYmE4MTM3NjY1NTI1MWIzYmYyZDVhODRmOTU0NjcwYzAzZGMxZTFlMWJiZmI1NDdmMjQ1NjI0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTI4Zjc0NThhMTFmMTk3OTJjYmQzZDcxMTZjMzU2ZGU0MjZhZjAwMTM3ZDQ0NzcyNDc4NjVkNzVlYjY2NzY2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWE1YjBmNWRmNjhhODMxYjUzZTFjZjkyYjMzYzI2OTIzZTM4ZjEwOWY0NWQwYjhmYzBkNjRmNjdhZGUyZjk3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjY0MmQyZWY5NzRkZGQ3OGQ1MjM2MWRiYTVmMjJkZWI0ZTMyN2ZlZTI2M2MxMWRiZTYxZmQxODc1NTkxNzdhYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_39796a2c1f224dde9e0414887cedc679",
+      "statement": "ext 的 ext/extractResults 与 ext/structuredResult 两个隐藏路由当前都渲染 views/app/graphExploration/index.vue（vis-network 版），而不是 views/ext/extractResults 下的 G6 实现。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/router/ext/public/index.js#L35-L54",
+          "version": "repo-lines-v1:sha256:0ebb5d0691292a394e5d8b67eddf54618e33a8527f579d415b6bd44a3b1594c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0MmZmYzQ3YjNiMTljOGRkZGRkZmVlY2Q4MDAzNjY0YzkzMTc2NTRkZmZiZTliOWQ3NWE5ZTBjZjc5NjEzNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlNzE2NWIzNGE5ZWUzMmEzZWMzYjlhNWU5NmZlM2JhMjQyMmRiNDNmYjEzZTdhNmJlYzMwZDVlNWVjYjgzNzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmOTE4OWE5ZmQyMWJkNTBkZWJhZTc2MmFjMjRkYjhmMGI0OWI2YTcxZTQ0Y2FiN2M1N2Y3MjMxMmM4NDQzMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxODg0OTc2MmY1MTI3MTk4NTc1NGIwMTgyMjRiODYxMTY4NGNiZGI2YWMyNWJmN2RmZGJiZTYzMDA5YmNjN2MifQ"
+        },
+        {
+          "resource": "repo://qknow-ui/src/views/app/graphExploration/index.vue#L480-L480",
+          "version": "repo-lines-v1:sha256:e9c0c27d901845fbd0e70878401c1b83e8de66baca647292b899bdcd27963983:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTljMGMyN2Q5MDE4NDVmYmQwZTcwODc4NDAxYzFiODNlOGRlNjZiYWNhNjQ3MjkyYjg5OWJkY2QyNzk2Mzk4MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTljMGMyN2Q5MDE4NDVmYmQwZTcwODc4NDAxYzFiODNlOGRlNjZiYWNhNjQ3MjkyYjg5OWJkY2QyNzk2Mzk4MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzY0MGViYzk2NGU5MDU1NzBkZDQ0OTU5ZmJmYzc0YjhkMmVmZWE2NWFhMWZkZWVmMDk2MTg5ZTY1MzcxYjRiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjM2YmMyMDk5OTMwZWE5MDA0N2JiNDQ3MWY0OWZhZTZiYzQ1MmNjODBlYmU4Y2RmZDU3ZGFlZWVmMzdmZDg2ZiJ9"
+        },
+        {
+          "resource": "repo://qknow-ui/src/views/ext/extractResults/index.vue#L315-L315",
+          "version": "repo-lines-v1:sha256:df7e52ef5cef21453e07c9d67f192bedd52247181aec23187af72323fd092c67:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGY3ZTUyZWY1Y2VmMjE0NTNlMDdjOWQ2N2YxOTJiZWRkNTIyNDcxODFhZWMyMzE4N2FmNzIzMjNmZDA5MmM2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGY3ZTUyZWY1Y2VmMjE0NTNlMDdjOWQ2N2YxOTJiZWRkNTIyNDcxODFhZWMyMzE4N2FmNzIzMjNmZDA5MmM2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDk3MWUyYjdmYzAxMjc1YTUwM2MwMzdjYTU4NWI4OGMzNTU2ZjkyNzM5MjdiZTVhMWYwY2RmNjY5Mjg1NWI4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTQ1YzI2YWUyOWNhODJlMGQxZGU3M2E3ZjEzYWZjMjJjNTUxNjE3YjAyN2I1NTE2MmFmNzQxYzg1OWVlOWZiMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d2bd6127b50e41119715fb98a5c45098",
+      "statement": "axios 实例 baseURL 取自 VITE_APP_BASE_API、超时 30 秒，并在请求拦截器中注入 Authorization: Bearer <token>。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/utils/request.js#L32-L52",
+          "version": "repo-lines-v1:sha256:1e7cb059be5a12e42de30531ada70635af32d41ddb02d81b2e578cba84af6ca6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1NmQ0NzllZjg3OTBjZDNhN2ZlYTEyNjYwNzgyZTQxNzIxZmZkNzYwNjE2Yjc0YzY3MzM1ZDQzYjE0ZmFhZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkYzgzM2VmNmM3OGY5ZTIzOTk5ZDMwMzg2MTI1YzhjNjQzNDAwMTJhMjJjYjc4MzgxOTc5YzJmMjk0ZjE2NWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3ZGM3MWEwNmI4NTBkODkwNzQ5ZGYwMjFkMTk0MDJmNDI2NmI5MTFlMzI1ZjUwMDQ0NDYxOWJjMTc2YWY3OTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9b6f4b6afc9e40cda74f2473cc82d084",
+      "statement": "当 VITE_APP_OPEN_PROXY_PUT_DELETE_REQUEST=true 时，PUT/DELETE 请求被改写为 POST，并用 X-HTTP-Method-Override 保留原方法语义。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/utils/request.js#L53-L62",
+          "version": "repo-lines-v1:sha256:af41de314f28b2b494a2146436096ee0b6b4b4396afa46798667ec51b962cbf5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjMmUyMDRjYmI1N2ZmNmMyNjljNTVlYzNhMjIzM2JjMzYzNGU2ZWRkNmVhM2Q2OTUzMGUxZTc5MGEzN2JlNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2ZWIzODdlMDg5NTJlNzQ5ZDliZjA1MzY4YmNjZTI4NTY0M2Q5YTE0ZTJjNjQ3MzdjYzBmOTgyNWE4OTczZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZDg0MjYyNWU4YTA4ODQyYTQzZjA3MDJiY2VkZWEwNzYyNGU4ODUxZWU5YmNmOTM0MzQxNDMwMzJiNzFhNzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d33e5a60db1e4937b5559edd07844901",
+      "statement": "请求拦截器对 POST/PUT 做 1 秒窗口、同 URL 同 body 的重复提交判定，请求体超过 5M 时跳过该判定。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/utils/request.js#L70-L104",
+          "version": "repo-lines-v1:sha256:546815be63e9caad9d330dc2e050154cca8e69f43ab8e6fb73050968bdb08343:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlZTJjYjdhZTY0NDVhOTE5MjNmZTgyMGJmZDFmNzY2MmUyYmYzNDBmYjI2MWY5NGNjZGM0YjgwZDMxMjFjNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkNzYxYWY5ZTZkZmFkZDU2OTEyMjZlNzQ2NDEyZDk2OTkzNjFmNjdkZDRkYzkyN2JlYTY1MzdiYzBiMDdkZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkYzVhODg2Njk5NTYyNTlkMzFhMmJkZmYwN2Y3NzU3MTI5NTI2YzAyMWNlY2UyYTA5YzA4YzkyNzQ1ODRkZDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aaf1852f1e2240ed90e5b0d6bf087736",
+      "statement": "响应拦截器以 res.data.code 为准分发：401 弹出单例重登确认框，500 与 601 分别以 error/warning 提示，blob/arraybuffer 直接返回。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/utils/request.js#L118-L161",
+          "version": "repo-lines-v1:sha256:4cf6fdf703873c443e59c4b424e1877a991e81201ad79385b244b1ffa002c490:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1OTZmNWEzYzBlZWM0YjkwY2YwOGU0MGU3MTdhNGU0YzgwYTJhMjFjZDRiN2NhMGRjOTY0ZGIzNGZjODNhN2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwODU4YzM3NjQ4MzUxMTAwY2Y4ZDRjY2VhODVhZTdjMTYxM2QwYzg1YjNmOTY0MTdmMDIyYzUwZDI4NzhmMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5NjEyMTIzOWViZjkwOWY2MmZkNGU5YjNiMjFiMjc0ZDcwZDRhZDQ5OTc4NjJkZTMwN2M2YzNmZWE4MzhlMGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_de182792bba7470badb742c3c620a5b4",
+      "statement": "流式接口不走 axios，而用 @microsoft/fetch-event-source；共有四条通道：对话/写作/报告、Bot 流程试跑、智能体调试、工作流运行日志。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/api/app/chat/message/index.js#L19-L20",
+          "version": "repo-lines-v1:sha256:042e9010706d7def39911f322b4a029061415ac17d659af3cb85ed2e7e27f085:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjNlMzFlNjIxNDU5NTVlNDAwMTMzYmE4NGJiNWU0YTc2NzQzNDQ4YzE0ZGQwMWNkYjg3YWYzYzZlMjFjZjQ5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ3NjBmMmZhNzJjYzg4NzcyMmZiNjI0Y2UyYjRlZDdhYTVjNGRhYzM2ZWQyNzVhMzlkNGIwYzFmNzVjNGIzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmUxNGQ2NDFhNzQxODM5MjRiYWFhYTg5MjJmYzIzOTBmMjk5NWE0M2JmNmVmNWFkMDFmODA2NDhiNGU3OTcwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjllMDViYWUwZDcyYTcyYmEzNjYwYWNiYTM1NmMzNjJmMjQ4YWY4NGUwYzlmYzQyNjllYjljMDdhZTMwODRiNSJ9"
+        },
+        {
+          "resource": "repo://qknow-ui/src/api/app/chat/workflow/log.js#L20-L20",
+          "version": "repo-lines-v1:sha256:dd760f2fa72cc887722fb624ce2b4ed7aa5c4dac36ed275a39d4b0c1f75c4b3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ3NjBmMmZhNzJjYzg4NzcyMmZiNjI0Y2UyYjRlZDdhYTVjNGRhYzM2ZWQyNzVhMzlkNGIwYzFmNzVjNGIzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ3NjBmMmZhNzJjYzg4NzcyMmZiNjI0Y2UyYjRlZDdhYTVjNGRhYzM2ZWQyNzVhMzlkNGIwYzFmNzVjNGIzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2UzNWNhZjUwMmUzY2EwOTIyN2VlNTAzYTY0YjkwOTdiYWU1ZWFhYzk0NjdhOGM2ZmVmZjc1ODA5N2EyOGMyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTM1YTcwODY0Nzk4MzhiZWUzM2NkYmE1Nzk4OTFjMjY0N2ZmYzE5ZWZjMWE5OTcxZTY3ZGQyOTc1MmVlYWVhMCJ9"
+        },
+        {
+          "resource": "repo://qknow-ui/src/api/kb/agent/debug.js#L18-L18",
+          "version": "repo-lines-v1:sha256:dd760f2fa72cc887722fb624ce2b4ed7aa5c4dac36ed275a39d4b0c1f75c4b3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ3NjBmMmZhNzJjYzg4NzcyMmZiNjI0Y2UyYjRlZDdhYTVjNGRhYzM2ZWQyNzVhMzlkNGIwYzFmNzVjNGIzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ3NjBmMmZhNzJjYzg4NzcyMmZiNjI0Y2UyYjRlZDdhYTVjNGRhYzM2ZWQyNzVhMzlkNGIwYzFmNzVjNGIzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2U2MjgzMWUwMTMxNzUxNzkwNDcwYjdmMWU4ZWYwNmYzMmIwMWViMjJmNTM2ZmZlZWQ3MTdiZWRkOGQ2NWFiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmZlYzMxZDMyOWJhMWYwMzcyYmM4NjM1NzFmNWY4OTMzYWQ5YTQxYjYyN2M0MzhlMmRmYmRlZTkyODM3MzQxZCJ9"
+        },
+        {
+          "resource": "repo://qknow-ui/src/api/kb/bot/flow.js#L18-L19",
+          "version": "repo-lines-v1:sha256:042e9010706d7def39911f322b4a029061415ac17d659af3cb85ed2e7e27f085:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjNlMzFlNjIxNDU5NTVlNDAwMTMzYmE4NGJiNWU0YTc2NzQzNDQ4YzE0ZGQwMWNkYjg3YWYzYzZlMjFjZjQ5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ3NjBmMmZhNzJjYzg4NzcyMmZiNjI0Y2UyYjRlZDdhYTVjNGRhYzM2ZWQyNzVhMzlkNGIwYzFmNzVjNGIzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2U2MjgzMWUwMTMxNzUxNzkwNDcwYjdmMWU4ZWYwNmYzMmIwMWViMjJmNTM2ZmZlZWQ3MTdiZWRkOGQ2NWFiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGEyMjY3NTMyZjQ4YjcwYjE3NmQ2NWU4NTVmZDZjOGNhNDQ0YjQ2MzdjNmY5YjU5YTI0YjczM2IwOWJjYThhZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_001be063f1414281829fed6f66a69461",
+      "statement": "Bot/工作流编排画布使用 @vue-flow/core（VueFlow/useVueFlow/Handle/BezierEdge）与 background/controls 插件，而不是 X6。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/views/kb/bot/build/index.vue#L981-L989",
+          "version": "repo-lines-v1:sha256:222c499d8b2f8ce0845531131c744719b10bf26378119a43614d950566cecb20:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2U5ZjRkOTRlYzY1MThjOGZkZTViNTJlYWY1NDRlMzg2YmVlYjY2ZDMwMDYzNTg1OWMxM2YyOGZkOTdkNjE3NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZiYmVjYzdjOTIzZjU0ZjM0NGIyZmM5MDhlNjlhMjZhZGViNGY1NGRkZTlhMWYyZDRhZjM3MTlmYzY4MThjMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDc2Nzg1NGE1ZDlmMTEzOGZiMTRlZTFkOWY2Y2Q2NDg3MzlmMzUzNTVlMjRiNzg1MTUwMTU4Y2MwMmM3N2FlOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGUwNzJlMDk4YTE0ZDJlOGI0OTA3ZDI0YWFlYmRjZDEwMmE5ZWRhNmJjZTI3OWE4MjlhOGQ2MmJmZDMxYjlkNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9e6a85fb3db74724a12932fb3b9a39cc",
+      "statement": "X6 仅封装在 src/utils/opBase.js 与 src/utils/graph.js（Shape/DataUri 与 History/Export/Selection 插件），当前 src 视图层没有引用这两个模块。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/utils/graph.js#L19-L19",
+          "version": "repo-lines-v1:sha256:dfd49a46e5ad4a25a5aa00a5be76606f83d9394e4ecfc0eff2ed18dbd75a485d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZkNDlhNDZlNWFkNGEyNWE1YWEwMGE1YmU3NjYwNmY4M2Q5Mzk0ZTRlY2ZjMGVmZjJlZDE4ZGJkNzVhNDg1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZkNDlhNDZlNWFkNGEyNWE1YWEwMGE1YmU3NjYwNmY4M2Q5Mzk0ZTRlY2ZjMGVmZjJlZDE4ZGJkNzVhNDg1ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmUxNGQ2NDFhNzQxODM5MjRiYWFhYTg5MjJmYzIzOTBmMjk5NWE0M2JmNmVmNWFkMDFmODA2NDhiNGU3OTcwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODIzM2E0ZTQ4OWU5NDQzM2MyNzc3NGQ4ZWI5ZmQzNTJkNmVkYjAyY2JmMmFlNmE4NWM5MmE1NDZmMDQ3ZjFmOSJ9"
+        },
+        {
+          "resource": "repo://qknow-ui/src/utils/opBase.js#L22-L25",
+          "version": "repo-lines-v1:sha256:65171fc5cc2dbae5fcefbb0b7cb36fe65fb1e08259ca47f7f4884cd8cf5b7de2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWVjNDU1ZjZkYzI4MjYxNDIyOWMzOGQ5YzMwNTM5NmRlZGUyNjlkZTY0NmFmZmI4MWUxMGIwNzk3MmU1YjgzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDU5NmVhMTVkN2E0YTEzZmNkZDYxYzYzZDVjZTUyNWY4OTY2YTc2NzIxZTM5NzI2MjIzZDUxMjg5ZTUxZmQ0NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWU2ZTI3MTEzZjU2M2U2MjM0NmU2NDkzZjRmMmQxN2FhNmQyZWUxZTMyMTcwNjg1ZTAzNTYwYjE4NjM5ZTUwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTJjMzUwMThkYjczMjQ4ZDI2YWQ5NWE1ZDA2NTNlNzhhMGRmYTg0YjExYWUxZTIwYjZkN2M4YmEwNDI3NzgyZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ad8ee5efd0c49a19b79df3d344e8532",
+      "statement": "ECharts 用于首页概览、缓存监控与运营看板三类统计图。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/views/kd/botOperation/index.vue#L221-L221",
+          "version": "repo-lines-v1:sha256:b76bdb2789495dd81460a9ef59123cdcaa59db9b1979039a11a2d972a11982dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjc2YmRiMjc4OTQ5NWRkODE0NjBhOWVmNTkxMjNjZGNhYTU5ZGI5YjE5NzkwMzlhMTFhMmQ5NzJhMTE5ODJkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjc2YmRiMjc4OTQ5NWRkODE0NjBhOWVmNTkxMjNjZGNhYTU5ZGI5YjE5NzkwMzlhMTFhMmQ5NzJhMTE5ODJkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzQxMjYyYTU4NTI5YzU2NWVjMDkwNWVjOGJjNjkyOGNmMjg4N2FlNWFjMWUyZmFmZTAxMjYwN2U2ZmUyNzk1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmQ5YzcwOGMzMWRkMGQ0ODI4YmMxNmIxOTM1ZGVkODQyOGI3ZDBlZWNhZDkzNThjZDYzNDQ3ZjNjMGU1MDMwNiJ9"
+        },
+        {
+          "resource": "repo://qknow-ui/src/views/system/index.vue#L335-L335",
+          "version": "repo-lines-v1:sha256:997c770ce327f9f4af025958d4ea1e87d99c660ab54924ff860347096aa87e9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk3Yzc3MGNlMzI3ZjlmNGFmMDI1OTU4ZDRlYTFlODdkOTljNjYwYWI1NDkyNGZmODYwMzQ3MDk2YWE4N2U5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk3Yzc3MGNlMzI3ZjlmNGFmMDI1OTU4ZDRlYTFlODdkOTljNjYwYWI1NDkyNGZmODYwMzQ3MDk2YWE4N2U5ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTk1YzNhNzU3MzNmOWI3YTFlMTQ0MWM4MDgyYzYyNmQ5MDBjMjdkYWQwY2RmYTNiY2EzOWMyZTQwODY4ZWNjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWI5NDE2MDg0NDVkYzBkZGQwNTc4NjgwNmE2ZDMzOWYwODMyOGM3YWU1YjE2OTViZThiYmE0ZjIzYmRkMDVhNSJ9"
+        },
+        {
+          "resource": "repo://qknow-ui/src/views/system/monitor/cache/index.vue#L178-L178",
+          "version": "repo-lines-v1:sha256:b76bdb2789495dd81460a9ef59123cdcaa59db9b1979039a11a2d972a11982dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjc2YmRiMjc4OTQ5NWRkODE0NjBhOWVmNTkxMjNjZGNhYTU5ZGI5YjE5NzkwMzlhMTFhMmQ5NzJhMTE5ODJkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjc2YmRiMjc4OTQ5NWRkODE0NjBhOWVmNTkxMjNjZGNhYTU5ZGI5YjE5NzkwMzlhMTFhMmQ5NzJhMTE5ODJkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmI0ODA1NWVhODJlOWEyMWQ2ZmNiYjY3YzBiMmM5MDM0NGYxNzA2MjUxNTFkZTg1MDg3MTY2N2MzYTRiOWM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNThlYzQwZTRlNGZkNjE5N2JiMDc4MTJlMWQ4MmFiNDZhN2QxNWJmODI2MjA0MDM4MzY0NzczYjE0OGFkZTEwYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5533728861f84dd7b11c21f20b20a9b9",
+      "statement": "kkFileView 前端优先使用 VITE_APP_FILE_VIEW，留空时回退到 window.location.origin + '/kkfileview'，以保证同源访问避免混合内容拦截。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/utils/kkFileView.js#L19-L27",
+          "version": "repo-lines-v1:sha256:0a204cbb457b2bde85dff33ac36ac769666b582eb4789f64f525443f50983ffd:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjhiZGJmZDc2MTkxZTFiNjkyOTdmNzE0YWQxNmM5MWIyNDk4ODU0ZjBjYTU4MTEyMjQ2MWM3NmMxYjY2OGIyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmUxNGQ2NDFhNzQxODM5MjRiYWFhYTg5MjJmYzIzOTBmMjk5NWE0M2JmNmVmNWFkMDFmODA2NDhiNGU3OTcwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODgzN2M0NDYxYmNiMDg4ZTA3YjZiOTMwYjNmOGY2OTNlYTgwNjljNDk1MTViOGViMzgzZWFkMzlmNzQyNjgzZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_56384f773b174d64a74ad88ef68aed91",
+      "statement": "生产环境接口前缀为 /prod-api/；打成与后端同源的单体包需要把 VITE_APP_BASE_API 改为 '//'，该写法在配置中以注释保留。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/.env.production#L8-L11",
+          "version": "repo-lines-v1:sha256:ac30b5f457cafda49fe31cd43624509120f2c661afa098a1c802ab07eca0c2ed:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjFlNDJmMjNmOGJhNWViMzRjMmU1MDAzNmE2YjlkNzNjMjE5YjI1N2MxZTlhYzgyYThmYTU2OTM2OGMzNjlkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWNhYTg4ZTcyNWE3MTZlYmE0NmYwMjZiYzM2YjI2ZTFmYzM3NDRlZmU1MDI3NGFlZTZkMDNkOGQ3NDA3YjNjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjdmZGEyM2E5MzUyMWU2ZjA3MmE0MGZlYjkyNTA4YmRhMGRhZmM5NzhmNjVjNGVkNjU4OGE0NTEyOTQxYTdmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTlmMmUzMGJkY2YwM2U4NTA3NDQwODI4NmNiNjdhZWQwZjQ3NmE3MzM0ZGI3YzlkNjE5ODU3OGMwYjExNzA3MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd972d67b6ef494fa63167ef137c5a92",
+      "statement": "开发服务器监听 80 端口并开启 host 与自动打开浏览器；manualChunks 按 node_modules 顶层包名拆分第三方依赖。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/vite.config.js#L38-L44",
+          "version": "repo-lines-v1:sha256:cc4e0daa10033fe9447db61c19f6974a46abcebb3050386eaec0b437049c67e3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQyMzFlZWFhYTdkMzYwNTFiZDY2NmFiNTg2NzJiZTkyN2IyOGUyZGE0YmRkOGNjNTY0Y2FhYTJkMmI1MDJiOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM2NDc5Y2MyMzA0NDBmZDQxZTgyMjQyMTg2Nzk2OTg1NTlkMjg5M2JkNjdiNDM4MGFmYWI4MTFiMzhhNTVhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTBkODE5OTc0NzY4YTliMTUxYzNlYTc2ZDFhYTY1ODY1NmYwMDc5MGIyZDA4NDZhNjU1NDMzYmE3Yzc0NjI1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmY4ODlmNDE1NDI5MTM1ODU3MjQ3NGU3ZDg3MGU2NTBmYWNkY2JmYWJjY2NlZTNhZWRhMjlhMjI5NDczNGM4ZiJ9"
+        },
+        {
+          "resource": "repo://qknow-ui/vite.config.js#L59-L62",
+          "version": "repo-lines-v1:sha256:1a6a12f0e9441c0c4acb9aadab9824601b7424af7b22a0d851a72625f5485a1a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRhMDY0YzFhOTViMDNlNzlmZmI2OWMxZGI3MTFkOWJiN2ZjNGY5OGI2OTBhZjc2MjYyNjk1YmQ4YWI3NzQwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDJhMTBjMDFiMmE3NjU3Y2I5YmYwNzQ3ZjAzMWM2YzAzYmU0MDkzYTI0OTZkZjQ5NWJkMWI2ODYzOGZmZjViNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWZlNWFmMDk1NWJkYTVjZDVjM2RhZWI0OTdlNTI5MTZmYWI2Mjc3YmFlY2NjZDQxZmVmYmIzMTUzOGQxMWYyOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTBlMTI4M2FhYmM1Zjk1MzQ3ZDI3NTUxZmZiZjMxNmYwYWFhYzY3ZDJhNzJkY2Q2OGYzMGIzOTZkMzUyMWFkNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3bb63ddbeff24ff79121b6eff4993aa8",
+      "statement": "api/retriever 没有同名视图分区，其资源引用接口由通用组件 components/MarkdownView 直接调用。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-ui/src/components/MarkdownView/index.vue#L75-L75",
+          "version": "repo-lines-v1:sha256:b05183a3a3b8ca2b888e6724e58e0dd4c9c71679ed2434961b3fbecca8687b67:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjA1MTgzYTNhM2I4Y2EyYjg4OGU2NzI0ZTU4ZTBkZDRjOWM3MTY3OWVkMjQzNDk2MWIzZmJlY2NhODY4N2I2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjA1MTgzYTNhM2I4Y2EyYjg4OGU2NzI0ZTU4ZTBkZDRjOWM3MTY3OWVkMjQzNDk2MWIzZmJlY2NhODY4N2I2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzE0NzIzNjQyYjY3MzQwY2M0YzdjNDEwNzg0YTgxMTMyMGI4Y2FkNzBmOWE0MTdjZDZiNTQ1MzI0M2YzMzVkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWQxNDlkZWNjZGU5Yjk4YTY3MzEwM2MyZjk3MTlkMWMyMTYyMDEyNzIzNzEzNDg0ZTA0NjIyYmUxY2NlOTUyNyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-21T15:52:08.469Z"
+  }
+}

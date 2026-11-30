@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a5d54f2707dd9b9672b1a8c168040f06b4f795e850a002fa4ab7e72817062c5d",
+  "claims": [
+    {
+      "id": "claim_3176e1002f69407a8bc42d8f04383f8a",
+      "statement": "Bot 分为三种类型：WORK_FLOW(0)、CHAT_FLOW(1)、AGENT(2)，类型决定后续走流程编排还是 Agent 配置。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/dal/enums/BotTypeEnums.java#L27-L29",
+          "version": "repo-lines-v1:sha256:b3fc76aa8476839cd875bd5b89d427a73e7b8e3d26686da077bc5d465d503603:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTg1ZDBlYTk0MTg1YThmZmNlNDQ2YzA3NDJiZjgxYWMyMGJhMjQwZjY4YzAwY2FhZjY0Yjk1Zjc5ZTMzNWIzYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmYyMzc1ZjY3MjI2N2E0NDY5NzU3ZWY3ZGVhMGFkMTQ3NGNjNzEwNjEyOTkwMDhjNjRmOGQzMGU3OWJiZGZkNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODZhYmU3N2E4M2RjZjc5MzNiMDE2ODU0YjdhMWQ3NWYxNDY0NGNjYzk1NWU1ZTNkMDA3MzY1MTE4MjM5ZjUxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjQzMWRhYzU2NmQwOWFjOWRhZmMxNGI0OTE2YjZjMDgwMzk4YjM0MGFjYjNmMzYyM2U0NzQ3Mzk0MmI2N2IyOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e80a3fa7719a484a9e51062c50e83e5f",
+      "statement": "Bot 删除时内置 Bot（builtinFlag=1）被拒绝，WORK_FLOW/CHAT_FLOW 类型会级联删除其流程节点与边；复制 Bot 时会把源 Bot 的节点与边整体复制并绑定到新 botId。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/service/bot/impl/KbBotServiceImpl.java#L131-L141",
+          "version": "repo-lines-v1:sha256:f28151abc8782c3ca9038f121321bb1d3f02ba578638577c8fa4ad83ff890111:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3OWE5ODliMzdhM2VjNWMwMmUxNGVhMTRiOTkwZjdhZjU3MzkyZWZkZjkzNzZkYmQwZTU3ODU1MDRmOWFhOTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1MmM3MjEwM2MwOGEyMmE1Mzc1NTU1YTkxYjZhYzI5Nzk0NmE3NTk5OGIzN2Y3Njg2ZjhjNzYyNTZjMDAzMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhZDE5ZWI1M2Q0ZTY4ZmFjODRiMjVkMGNlNDEzMzNjYWUyNDAzMjEyZGJmMWM5YWI2NGE4NmQwYmY4ZjhkOTUifQ"
+        },
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/service/bot/impl/KbBotServiceImpl.java#L152-L175",
+          "version": "repo-lines-v1:sha256:3111a5dc0d3e9a8342ffa690d274052941b9395dc0d2922e14a42aace5a31f73:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4OTUyN2FmN2Q3MTlhOWNiNmNkYTQ5MmUzZGEzMjhhYzc5ZmVlM2MwYWVjM2EzMTBmYzc5OTAzNTdkYjMwMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NzE3OGE4ZmZiYmM1NGIwOGE1MzUzZTI0OTUyMjU4MGUwZDdkOWY1NzdiOTlkNjQ2YjMyNTFlMGUyNGNkYmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzMjVmZWQ0OGFkZjc2MGVlOWNjMDMxNjRhNzg0YTdlYmNlNTM4MGVhOThiYzlkMDYzZmEzNWQ0Njc3Yzg0NzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmYmQwMDkzMTRiYzI3MDg0MTY3MzRhMDJhZTVmZjM5YTFlNDhhMDUwYmU5MWY0M2IyZmFhOTIwMDJjNjJiZmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c9aa04f388d4c5699018b0654f123c6",
+      "statement": "流程编排数据模型为 kb_flow_node（uuid、type、name、config、input、output、style）与 kb_flow_edge（sourceNodeUuid、targetNodeUuid、sourceHandle、style），前端画布节点通过 uuid 关联。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/dal/dataobject/flow/KbFlowEdgeDO.java#L61-L86",
+          "version": "repo-lines-v1:sha256:8e1bcdb94fbb6db8559e0d94e304b4f99a6571c13305a249828816a7a5912e34:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzYjY5NzIxN2I0ODlhZmJjYTEwYzJmYTJhNzRlYTczOTE0ZGZiOGE1NGM1OTRhMjU0OGMwOTBmZmYzZmEzNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxYzkwNzM4NjQ4MDFmNmRlNzQyZjY3Y2M0NGYxM2QwZGIwY2U0MzE4YzkxMmYzZWY4MjMwMWVkMzk1OTgwYWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhN2JhNDc3YjQ1NzNmMjFkN2JjYjk5OTEyNTFkMTc0ZjJhNjRkZmJmYzgyNjhmZTVjNWRhNmU3NDY4MDkyNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiNTJiMzE0ZDIyMmViNGFkYTZlODM2NmE4NzFkNjAzYmVmMmM0OGFiZjI3YTdjNDFkZWQzOWIzNjM1YjI5YTUifQ"
+        },
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/dal/dataobject/flow/KbFlowNodeDO.java#L61-L101",
+          "version": "repo-lines-v1:sha256:48d9d915af82849fafa7dfd422f5262772af9c558c36428c0942ab4b9018ba1f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzYjY5NzIxN2I0ODlhZmJjYTEwYzJmYTJhNzRlYTczOTE0ZGZiOGE1NGM1OTRhMjU0OGMwOTBmZmYzZmEzNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxYzkwNzM4NjQ4MDFmNmRlNzQyZjY3Y2M0NGYxM2QwZGIwY2U0MzE4YzkxMmYzZWY4MjMwMWVkMzk1OTgwYWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhN2JhNDc3YjQ1NzNmMjFkN2JjYjk5OTEyNTFkMTc0ZjJhNjRkZmJmYzgyNjhmZTVjNWRhNmU3NDY4MDkyNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiNTJiMzE0ZDIyMmViNGFkYTZlODM2NmE4NzFkNjAzYmVmMmM0OGFiZjI3YTdjNDFkZWQzOWIzNjM1YjI5YTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c8e52f3416f48f78607f343ea74137d",
+      "statement": "流程保存由 submitFlow 在一个事务内对节点与边各做一次 submitBatch 全量提交，读取接口为 GET /kb/flow?botId；执行时按 botId 重新加载节点与边，没有独立的发布或版本表。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/controller/admin/flow/KbFlowController.java#L56-L64",
+          "version": "repo-lines-v1:sha256:ba6c43fbaa85cfcd26c128fa119233cc0dd4cfacbcce18dc23b37fc0d6a4b80c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTU3MWE4MmI2MTFiZDhjZjczMjllMjkyYWQ3MDlmOTZhY2U2MzdmNWM3M2ZiMDY0NTBhZDAzZWEwZjgyZThiOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2QxZWY4ZDBiNjM2ZDZhNzdlYjBmMjUzY2Q1ODUzOWIzMTNmZGJjMTM0NTc2YzhmMDA1NGVmYmQyZDBmMmM0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGRjYmFkMTJmMGUyYzRjN2MwOGMxNTkzNDEyMGZlZjk1ODcxYzI0YTFhMTE5OTlhMmQxNWZiOTc4NzhmYWJiZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjdlMDg5NzFlNDU4YjU0NzhkMzNhZmU0OGZkOTE4YjdiMWM5N2ZkMGMwY2E3ZjIwNTMwZTgxNGExODg3MDgxMCJ9"
+        },
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/service/flow/impl/KbFlowServiceImpl.java#L113-L119",
+          "version": "repo-lines-v1:sha256:4af3a8779b51c1b34b4c30758af4b1b8e4e6291780ebeeea5d739b174f5a7fd5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjMmIzMTFhYmU4NzU3MmU4YTdjYzBkOTk2YTY1ODQ0MDc2ZTUyMzJkMjFiN2E4NTQ3NWY5YjQwNTViNzQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWVjNDEzM2Q2OWE4ZTRkMGFkMDBmZWU3NTczM2E1ZjhhNzAzOWYyZTY4ZTM3ODM2YTU3NGJlYzc2MmNjZTQ4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDAzNjU0YzA2NTEzYmI4OTExYjcyYzIzMmVkNjM2NzEyYzc2NWMyNWViYWEzMGNiZDFhOWZiM2RkNmE1NWM1NCJ9"
+        },
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/service/flow/impl/KbFlowServiceImpl.java#L206-L213",
+          "version": "repo-lines-v1:sha256:f96b5c2c8a80f14e3bed836f9f77486f835155116e8bb67ade4c829575cc6e73:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk5MDkyMGJlYjVmZDkzOTViYzE5ZGU2YjZjYjA5ZGZhNGU4NTkzNzEzMDZmNWE2NTM2OTBmOGY3ZTFkODgzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODdlMTZiMTRiNDQ5NjcxNThiMTNhNjhjMGM4MTZlYzJkZWMxMWNhZTBiZDBiMmEwN2Q3ZmYxNmJjYjFiNWEyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGMwNDQwMzExYzExZDIwY2ZiZTM1YTYwMTRkNTZjZTE2YjM4MmZlOWFlYmJmOWM2MmM0MWJmOTZmMDBhMTRiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTY3M2M2OGU2NmM5YTlmODU0NWFhZjVkMjEyZDU3YmE4NjNkYTMxMDY2MjkwZmVkMDZhYjk3YjAwZGY3M2U3YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c532a5f0804840d6b328c3f3ea908926",
+      "statement": "节点类型枚举声明 START、LLM、REPLY、CONDITION 四种，但 NodeFactory 的 switch 只实例化 START、LLM、REPLY，其余类型落入 default 分支抛出「不支持的节点类型」。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/dal/enums/FlowNodeTypeEnums.java#L27-L30",
+          "version": "repo-lines-v1:sha256:5005a6d9d4609364af054d89a7fc0b1ccf59beabfcbc17bd8e1556f698cdda47:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMzY1MzEwODU5MzE0ZmNhZmQwY2RiMWI4NzFlYzdlY2Q5NjY1MTBkNjk2YmIzZjg2ZTY3MjIxNzU4NWRkOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdiZTMwYmE0Yjc0NDc1MzM0M2Q3OTkxYjkyZDNiMjA3MGFhODIxOTJkYjUwODc5M2I5ZjdkZjI5ZWU1YWMwMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjY3ODBkNGYxMWZlNzUwYzJlMTgzNTIyMWM0NDAwN2NkODRiNmI4MzI4NjdiNWEzMWQ0YzFkODRjOTQ5NzZiYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTFhZTU0MTM5OTAxODliMjZhNTdlZGQ1NDMxOTcwYmM4MjM2M2Q2ZjUyMWMyNDYyNGJhYzVkZmNkM2ZiMzgzNiJ9"
+        },
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/service/flow/factory/NodeFactory.java#L63-L87",
+          "version": "repo-lines-v1:sha256:f4686529042acf29543d3009febf850a58503f8bca9f42c45357c8c76213034e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4NzJiYmI1ZDkxMzM5ZTY0ODYyOGM3MDUzYWM2N2QzZTI1NmI3MjM4NGRhNzZjZjJlMjM4ZDcyZTA4ODBiNTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ODNkODhiZWVmN2U0YmQyMTg2ZmU0YzlhMjAyOGE4MjQwOWY1OWExZmIzZDI5YjY1NDg4NDFmOTVlY2Q3YTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4Mjg4ZGNiMDgwMmU0ZDFjMDJjZjE0NTlhNzYwZDA5M2RlMGRiNmE1NzBlOWRiNzUzMzgyZDRkNmEwNzMxZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhYWM2NzMwNWQ5MmNkY2YzZTY0MzUxNjU1Y2RjYWM1YTA0NzBlYjMyMjAyNTdkMGZlZjVlNTQxNzliZDJhZGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c74c37654b249b5a607de50cbb2c47d",
+      "statement": "工作流执行器从开始节点出发，用 Queue 做 BFS 遍历、executedNodes 集合去重防止环形边死循环，每步将节点结果写入运行记录，节点失败时 saveRunError 并终止整个流程。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/service/flow/impl/KbFlowServiceImpl.java#L264-L320",
+          "version": "repo-lines-v1:sha256:5f3f562e1a8e746ee00589743abb061d8c0c70c9427b05273005383516a7721c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZmQyMjhhNTg0YzI3OTlmMzE0ZDJlODk4ZTQ4OTZiZGUxYjkwMDI4NTFkMDE0MTE4MjkxMzdhYWNjZTJhNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzMTRiMTc3YTBmYTkzZWJkZTU3ZGYxODM4MDhkM2I2YjliOTQzNTBiNDU4MDIyODdiNzBhYTZmODYxMGYzYzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmY2NkMmE0NTc1NTQ3MGQxYjQwY2Y2ZDVkOGRjYjliY2UyZmY1ZjZmODZhOTQ0OGEyYmM0MTkwY2JlYmQ2ZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxMWFkNDNmZjU4YzRmOWMwOGY5Nzc3ZDk5YTc5YTgwMzQ3ZGE0ZGIzYjQzMjYzODNjNmJiMTBjZGJhZjY5MDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a79a7b0f5e414c0994acf929d7cdb964",
+      "statement": "BaseNodeBO 用模板方法定义节点生命周期：prepareInput 按 input 定义从 context.variables 取值，executeLogic 由子类实现，成功后 processOutput 合并输出，最后由 findNextNodes 优先取结果里的 nextNodeIds 或回退到边表。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/service/flow/bo/BaseNodeBO.java#L117-L146",
+          "version": "repo-lines-v1:sha256:52a7b68e85ad57a699eeb5724983826b02a716b5a023bfd039586e63900df794:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiOWZlNjIyMWU3ZmM0MjE4MWJkMjFiOTBiNjQ0ZmQ5NmUxY2VjZjUyYzEzMDQxODQ0NDMzMjIzZDcyMTEwZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjZmY0Y2JkYmUzNzdjM2I1NTg2ZjY3YzAwZGU0MzAyMWQxODgzZGQyNTgyNDM1MjlhMDgxMWMyMGMzYjY2NjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlMjM0Yzg1Y2YzYTE1N2M4ZDRhYTRlYzEyNTU2Nzg4ZWMyODA1NjQ2ZDE2YTc4MDg2YmU5Nzg2Yzk1ZjI4OTIifQ"
+        },
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/service/flow/bo/BaseNodeBO.java#L88-L110",
+          "version": "repo-lines-v1:sha256:b98ba09fffbe04b59418dff788a6097e4c67d624b4e71d77d38964dd06130b00:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5ZDQ3OWZkZDJiOWY2YjI0OWNhOTNhM2VmMDcxM2NlYmYyNWFiMjMyMDY2MzZkYWNiODI0NWIyNGM3Mjk0NDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3NmJjYjAyZDQyMzM2ZjFiYTcwNjBjYWI1NDJkN2Y5ZGEwOTU3ZjJkMzQ3ZjkwODAyZGFjZTM0Njc2YmRiNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1YTZhNDk3OTBmYWQ0ZGJlOTdmNjgzOThhZGUyY2ZlZmFkNGYwMmE0NjQxMWRiNzlhOGY1ZjI3Mjk1MDIxZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlMmI5ZTIxZmRjODZmYzJjMmVlNDQ3MjE4NWQ2NzY0NjdiZGQxY2JmMmUyNGI0ZGM2NDRhYjFhYmIzMzI1NDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a311dd6b27e4379837ff2e63f51dde4",
+      "statement": "工作流上下文变量按 <节点uuid>.<变量名> 寻址，StartNodeBO 额外写入 node_1.<key> 以兼容按序号引用的流程；模板中的 {{变量}} 占位符由 BaseNodeBO.format 用正则替换。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/service/flow/bo/BaseNodeBO.java#L160-L162",
+          "version": "repo-lines-v1:sha256:e897ec1661ffe803aa3d58f698268848b5be04854868678cd539a7ea3376c0a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmVlODQ3NzYyM2ZkMjNlNjIwMDMzY2RhZWM2NGQ3M2E2Y2U3YmRkNmE1NThhNTE1MzBhMzljMWE0YTRjZWUwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjcxNGEzZWEzN2ZhZTM2Y2Q4MjFlMjlmYmIyOTkyMjUxYTY4NWEwNjY4MjYwOTI5ZmU4ZGY1NDMyYjgwNjg5MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmNlNzQ0NTBjNzkwY2IwOTg5ZGFlZjhjOTYyY2EyMzgyMGNiMGExMzU4MjQ3MGFjNzExY2NjNWRmOTJlZTk0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWYzNzdjNjE3MmVlNDdkZGE0ZTg1OWI0M2FmOTAzODYyNDk5ZTcyMWY0ZWEwMjE1ZjdiMGI0MWVlNzllMDIwOSJ9"
+        },
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/service/flow/bo/StartNodeBO.java#L56-L57",
+          "version": "repo-lines-v1:sha256:66fefdc8fc5d44b38f84f2db5eba792397cb4a674b49ae49246810fa8d0ad084:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmMzYWNiYmIxNzNhMmQ4Yzk3Mzk5MTY3OWVhNDJlNTZiZGE5MGU0ZGMwZTQ5MjFiOWZlMGM4YjZhN2M2MDRjYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk3OGNkYjM4Zjc4NzIyY2MzNTQwZDYzMWU3ZGU4OWE0NGQzN2ZhYmU4ODQwYmJjMzVjODY1ZWViNmVhMTk1YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjMyMmMwN2IzMThlMDAwMDI5YjdhYzU1ZmFkN2MyOGJiNTQ5MDczYTIyODg5MmVkMDczNzQwYzYwNTVlNTc3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWViMDg5MzYzZDUwYmVkY2UwMDIwMzhjZjFjMjczNDEzY2FkZmY3OGQxNjk0MzEyYTAyN2ExMzAyM2Q1Y2RlZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac7c642969fd4db8b963a467e84a54da",
+      "statement": "LLM 节点从 config 读取 provider 与 model，通过 IAiModelApiService.getChatModel 获取 ChatModel；流式模式把 chatModel.stream 的 Flux 存入 context.fluxMap，阻塞模式调用 chatModel.call，输出键为 <uuid>.text。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/service/flow/bo/LLMNodeBO.java#L58-L85",
+          "version": "repo-lines-v1:sha256:2e7e82f523585f10ed429c51f5ee18ef083c05a92e75f81d5882d783135774eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiYzcxMmI0YjFlYjk0YzBjMTlhM2VkZDA5NDgyNzBhOTgwNjM0NDQ0YmFkYTYzMzJjZTVkYTIxNWVlNDBkMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxZjkzN2ZmNTU0MGM1NmE2OTBjMDAxYTAwNTYxNjJkY2Q5NjNkNzE2ZjM0M2MwN2JjOTU2MzYyYzI1YzYxZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjMDQ0MDMxMWMxMWQyMGNmYmUzNWE2MDE0ZDU2Y2UxNmIzODJmZTlhZWJiZjljNjJjNDFiZjk2ZjAwYTE0YjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3MzU3MjZmNDJiNmFiOTMyZWM5ZWQ3YWI2Nzg2ZDM0NDg0ZGU1ZDcyYTA1NThlYTdlNmUyNmUxM2M1YjdjZDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_98b84ad56d4d4143b6f3f8ec2c814b02",
+      "statement": "Reply 节点在阻塞模式下组装最终 output 写入 kb_runtime，在流式模式下把各 LLM 节点的 Flux 通过 Flux.concat 拼成 resultFlux，并在片段之间插入分隔。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/service/flow/bo/ReplyNodeBO.java#L58-L70",
+          "version": "repo-lines-v1:sha256:d5bd1ec63ea316cd4b2647497537c77116ac4ca8d998de90a7100e0547d02680:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4OGY2NWRjNzIxZWM2YjVmMTJhZjU0ZGZhMjhlOGM5Mzg3MGMyMDBjNTk4MzYxMGZhNmU3YmI0ZDA3YzhhODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlMjI3MzEwNDYxZWUzNDMzOWU0ZDU4Y2RlN2M5ZGJhNWVjNzE5YzY3ZmQxOTRiN2RjMWE1ZTc1NGRhMzRhZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzODc0NzMzMWNjNThhMGRlZGU5NDc2NjliN2RmYThjNmFhOGVjYzJkNTkwNDc3NDcyN2Q3ZTZiMGNkMWQ4MDYifQ"
+        },
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/service/flow/bo/ReplyNodeBO.java#L81-L107",
+          "version": "repo-lines-v1:sha256:bbb5ded4655af102b11e11193dbf6b5c14e6bb7a1a5831ad9f79b5aa75748aba:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2MDNiNTYxNjYwMjI5MTE5NWY0MzE4OGFjMDRiMTBhODNmNTJmOTkwMzc3NjM2NGViMTFlNDdkMGMzNTZmZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkYjg3NDM3YTlkZWJmYzNjZDBlZTVjNTE3ZDViZTkwODM2ZmJmOTgzNmZjMDRkZWQ1NGZjZWU2ZjhmMDVhMWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4NjNkMDA4ZGRkMGI2OGQwOTVkNmFjM2FmOGU1MjdhZWMyZWFiOTg5MzNiNzVmMjBkY2UzZTIxYzQ4MDNiNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NjFiZjRiZTFiMWZjOTM5NDEyZDdiNjhhY2VkZmUyNjNjMWNiYzIyMjMxMjEyZGYzOTA5YzcyMjljZDE2ZWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_84c49c5d0208448baf33ec01acb6a6df",
+      "statement": "Agent 配置按 botId 关联，保存 modelConfig、prePrompt、parameters、knowledgeIds、graphIds、toolMethodIds、skillIds 等绑定关系。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/dal/dataobject/agent/KbAgentConfigDO.java#L51-L72",
+          "version": "repo-lines-v1:sha256:d73a8e959d141eb9728370c7f1b67ca97b337ca04e9d8bafc0b9f8cd8fab0404:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzYjY5NzIxN2I0ODlhZmJjYTEwYzJmYTJhNzRlYTczOTE0ZGZiOGE1NGM1OTRhMjU0OGMwOTBmZmYzZmEzNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNTYwYzkxNjU2YTVjOTUzY2U2Yzk1YmFjN2MzZDNiZWZiZjhhNWIzMjJlMzdjYTJjZDExODcwZTZlOGM2YjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0YTEyZjgzNDM3NDRlZjk5NGRiMDkxMmFhNDg3NGRiNDA4MDhjYzBmYzVjODg2MmQ4Yzc1YzQ3MzhhNGM2ZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1Y2U1MTUwZTE0ZjVmY2MxYjM3NjljZmY4YmUwYjg4MGUzZjMxODc5MWU1ZTMxMTA2NWViNTI0Y2Y2NTgzZTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1af0133c40224d0b8c798f83f0deb3e7",
+      "statement": "Agent 运行时用 Spring AI Alibaba 的 ReactAgent 组装：解析 modelConfig 取 ChatModel，固定加入 ModelCallLimitHook(runLimit=10)，把知识库包装为 SearchKnowledgeTool、Skills 包装为 SkillsAgentHook、MCP 与自定义工具包装为 ToolCallbackProvider，最后 agent.stream 输出 Flux<NodeOutput>。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/service/agent/impl/KbAgentConfigServiceImpl.java#L234-L330",
+          "version": "repo-lines-v1:sha256:64d46af4ee187c2258c3047f150d3b2c9d06f30da929093a9e8513c85750a501:eyJzZWxlY3RlZExpbmVDb3VudCI6OTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNTk2NWJlMWNlOTQ3ZGUyNmQxN2JmZDM2ZGZhYWVlMWQ4MjA5ZmE2NGExZmQwM2VkNjk0ZjBhZjIyNTI2Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjNmQwOGVjYjNiNjY1YWE0YzVlNTBkZTRiYTdlNGQ5NTk1ZjI0MTk2MjNlMzRlZjk1ZDg4OTBlNjEwZTc4YTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5ZTM4ZTMxNDZiOTM0ZWU1N2VjZWNmMDhhODhkMzhjZTMyMDY1OGU2NTNjNWRmYmI3ZmY4ZDlhMjQ4ZDUyM2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ebc2e86eaf6349f79197df6b446e9b09",
+      "statement": "自定义工具 kb_tool 的 content 字段作为动态代码被执行，getToolCallbackProvider 用 FunctionToolCallback 结合 paramSchema 生成工具回调；kb_tool_method 提供工具下的方法级条目。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/dal/dataobject/tool/KbToolMethodDO.java#L55-L64",
+          "version": "repo-lines-v1:sha256:4a45779bf5468848d9bcaac9e7c1edc8cb568cac5fe0ef1d977c3bdafc4f443d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhNDIyMTYxN2MzY2I0MGQ2MTVhZTBjODAwMTM0MzljNmExMDQzNGUxNDBkNDc3ZTNkYjNmZmNmM2E1NzI0MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMDc5OTVjNDkyMzJjOTA2MzFkMmUyOWQyYWVmYzEyZThlYTZlZDJjOWI4ZDJiM2UwOGU3YzdkZDg4YmQxZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzZmMyNzdiZDhjMjVkNzI1Mjc4YTJjNGJkYWVjYTAwYTI3OTI2ZmFmMDQzOWNmYjJmOTM4N2FiMzYyZDNmNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1Y2U1MTUwZTE0ZjVmY2MxYjM3NjljZmY4YmUwYjg4MGUzZjMxODc5MWU1ZTMxMTA2NWViNTI0Y2Y2NTgzZTkifQ"
+        },
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/service/tool/impl/KbToolServiceImpl.java#L95-L125",
+          "version": "repo-lines-v1:sha256:0e30a1afa26900e22f080be05b5b7d84b12afd8ab27956f5fb04fd2774383180:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyNzQxYTEwMmNhZjE5YWJmYTllNWRjNzM4MzkzNDFmZjFjZDMxY2U3NDJlMTMxYjRiMjAwNmFkYTllMjE2YTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MDgzNmNkZDQwNTg5YjhkODJhZTQzZTA4OGNhMzg2MWQ5OWJlZmI5YzEyMGU1NDRhZWY2NzNhMjJlYzZhYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3M2VmMmQ1YWQyYmMwODZjYmIxNTg2MGM3MTM4YmI0MjRlZWJlZTY5ZThkYTFjYTE5YzdmOWI2MTFiZDkxYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhZTMzNzYwZGM3YTJjMTViZjEzNzQ5NzZiZDNlYWZlMGJiYjQ0Y2Y1OGZiOWJjNjc3ZjQ2OTEyOWJmNDNhMDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3fa1bec0bcb74db2a104cee08e136bb0",
+      "statement": "MCP 配置支持 HTTP 与 stdio 两类传输：同步工具用 McpClient.sync，Agent 运行时用 McpClient.async 构建回调提供者，传输层分别使用 HttpClientStreamableHttpTransport 与 StdioClientTransport。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/service/mcp/impl/KbMcpConfigServiceImpl.java#L185-L230",
+          "version": "repo-lines-v1:sha256:66a53b0663bde46ec0512132d340cf16b4c64e13af2122ade31781105a60f8b2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4YjliOWVkNzViNjQyNjU2NTk4ODk0NjkyNzU4NTA4NjMwODgyNWU3MzIzNmUzNDlmNDhlOWViMjcxNTlkNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0Yjg4ODJkMmJmODZmNzY1Y2MwNzZiNWYxMDdjYTkzNDk4Y2RhZmVmZDlhZjI3NDdmNjEwNDI2MzRhODU2ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2ZDZjZGY5ZDdhNjBlOWEzOTU2NGVlZjA2NzRjZGY2NmJkN2JkZTk2NGI1NDZmYzhjYWMzZWI1YmE1OTg5YTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_88652d4eb4994fdbb1653efea9592ed5",
+      "statement": "Skills 以磁盘目录形式落地：创建时在 storagePath/skills/<name>/ 下生成 SKILL.md，重命名会移动目录并重写文件，删除会清理目录，Agent 侧按目录名加载技能。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/service/skills/impl/KbSkillsServiceImpl.java#L76-L100",
+          "version": "repo-lines-v1:sha256:6a478ed074a94f32b805aadff428de423675e576ac9d7387036bffcd2bcdb413:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiYzlhODIzMGEzODllOWMzNmNkMDU5M2JhNDhmMGIzNzkwNWViYmMxMTU4ZjU4ZDM1NGVmNTdjNDQwNjViYmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4YTRiMWZiMmM0NTI4ODU4MGM1Yzk1Yjc3OTdmZDkzOGQ5MzBjODQzNTAxYjMwZDNhZDcxNzIyYTcxODRkMmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2ZWM4ZTAzYjQ3YjhjNjI2MjU0ODRhYjdmYjBlOTc3MTA2MDc3MzU3MjYxZmUyMGJhYzYwM2NjY2QyYzJkOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a04065142e84f548f27645c766b9315",
+      "statement": "codeNative 按 botId 保存 className 与 code，用于以代码方式白盒化定义 Bot 逻辑，模块内只提供存取能力。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/dal/dataobject/codeNative/KbCodeNativeDO.java#L52-L72",
+          "version": "repo-lines-v1:sha256:17573633c7257f237d9a2f64a2bfe29d03ec2f3f477485440fb4790bab47e1f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhYWI0ZTIxMDY4ZTgxYzZmZTg0YTBlOTg2N2JhYTI3OWI3MzllOWNmYzlkYTVlNzI3YTRlZGQ1YjAwNzE0Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxYzkwNzM4NjQ4MDFmNmRlNzQyZjY3Y2M0NGYxM2QwZGIwY2U0MzE4YzkxMmYzZWY4MjMwMWVkMzk1OTgwYWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5ZWJlNDkxMjEzMzFjMjY0NzI0NzUyYjMxY2RlNWYyMTdiOTNkMWFkZmUzZTE0NjE5MTBjZDc4NjgyZTFkMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiNTJiMzE0ZDIyMmViNGFkYTZlODM2NmE4NzFkNjAzYmVmMmM0OGFiZjI3YTdjNDFkZWQzOWIzNjM1YjI5YTUifQ"
+        },
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/service/codeNative/impl/KbCodeNativeServiceImpl.java#L55-L75",
+          "version": "repo-lines-v1:sha256:12d2fbb403c95c8913efd71941f942a8b955bee134fc0675160f94a25aa785bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NDUxMzYyYmVhOGNjMWE1MmM1Mzg1Mjg0M2JjZTUxZmE2MGFhMmViM2NjNzlkNTJjOTE5NjdhY2U5NTBlMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlZGExOGQzZmEyYWFjYjU3NjFlODZjYTRmM2IwNDA5YTMyOGYxZDJlMmMwMDg0YWQ1ODg2ZTFmNDI4ZTk1NmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4Mjg2NzM5MjBiNjM0NjljNjQ4ZjNmYTM0ZTdlYjg1YjY1ZjQ3ZTllNGFiOTY5ZDQxYjg5MWYxOGMwOTA4MmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f4c3677621b461591c912a39b3a1e5f",
+      "statement": "Bot 访问密钥由 KbBotApikeyServiceImpl 生成为 bot- 前缀加去掉横线的 UUID（bot-{uuid32}）并存入 kb_bot_apikey，控制器仅提供列表、生成与删除接口。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/controller/admin/bot/KbBotApikeyController.java#L56-L80",
+          "version": "repo-lines-v1:sha256:d11b429ee833c7426ac563bd0f4a86ed4a63d7708025605b447843ac8189d7db:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxOTNjZTQwOTIwN2RjZDQ1OTliZjY3MmE3NmIxNmE3ZmFjOTVmYjU5NjgxYzY0OGIyYjBkNWExYzcxZDY3MzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxYTdlOTAyMTVjZjk3NTBkZDYwYzE3MzE3NDkwNzAxNTAzZGQ5NTQ2MTZlZmFiM2FlNzc2OGMwMTUwNDU0ZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4MTkyZTA4MDA2YTMzMjAyNGVmN2VlMDE1NTBkNWQwNzFkMGY5OTc5MjRkZDUzZjFkNDM5ZDE3ODBhZWI1ZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwMDIzY2Y0OTY4YTk0NmNkMTZhNmRkNWMwZjA3NzNkYTE1MDc3MDUxODAxMDU4MDNmYTYxMTQ1ODhmZjk3MmYifQ"
+        },
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/service/bot/impl/KbBotApikeyServiceImpl.java#L52-L77",
+          "version": "repo-lines-v1:sha256:0de70035b4d120ee9ba39716e118e4ded702c75b4f300c556d71b339435f1210:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NzQzMGQ4ZTQ0OTFjZDAyODFiOGNiMjUzMzlkMGU3ZWIyMzRmNGQyMDE1YmVjNzg4NWMwY2U3MDE1MjEwMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1NmI2ZWM5M2MzY2UwMWY1ODJmNDA2MjhmZjkwYjYzOTRmMGVlZmQ0OGMzY2MyYTZiZTZjYTBmODBmMmQzNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxNDYzMWFkMjdmOGM0MjIzNTAzOGRjMjliMjdlZTFiOWU1ZGM5MmRlZGE5ODJjOWU4NjE2NTg1ODk3OGI0NDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxY2ViNzRiYzA1Nzg0ZmI3ZDI4ZjU1NzU2NWQyNGU3N2Q4ZDBkMDBiZWZhNDZlNWQ0YTk5YzA1ZTEwMzhhYTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_31246691bc294211b4967de8188f7a94",
+      "statement": "IBotApiService 在 kb-api 中定义 executeFlow/executeFlowStream/executeChatFlow，BotApiServiceImpl 按 botId 与 workspaceId 调用流程服务；抽取模块用它执行内置的三元组抽取工作流。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/extUnstructTask/impl/ExtUnstructTaskServiceImpl.java#L398-L401",
+          "version": "repo-lines-v1:sha256:41988a0238d0047d1738c5cc5f9081d7785c0f07abed5528f179dd7331850a9d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FlNDkyYjlhODZkNWQ3NDlkNWE0NDhjZDFmMjVmNDFmM2IxNGRjM2ZiZjU3MDQxNWYyNDc1OWM0ZjIwNjdiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTc5NDcxZGRkMDI0ODc1OWYzNGFmNDhlMTNkOTJlOWNiNjYwODc1YjNiNmQyNDk3NzRlMmIyNGExZWFmMzQwZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjMxMzQ5NjJhMWRiYWJmODU4NDk2ZWYwMWYwOGI4NWUxZTUwNTFiNzg3Y2I0OTBmNTk3YzRkYTBlZGVjMDQ3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2UwZjc4NTk2YTMwZmRhMDYwZmNlYzkwMmEwNDU2ZWE5ZmQwZmNhNzViNDQxZTYyMjA0NmI5NTdjOGZlMzcxNSJ9"
+        },
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/api/BotApiServiceImpl.java#L51-L95",
+          "version": "repo-lines-v1:sha256:dabec45666f1d8cdbefc594fe0d720d6460da28c796ecf9437bb10534eb8809f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzMmRjODhkNDRhM2E4NjY4YjdmZjQ3NzY2MjE4M2I1N2E3ZGUwZTFiNzdkYjU3Zjk1ZDRjN2U4MWJmYmQ5ZjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiY2ViYmU1YjdlMjJkMWVlYjJiMTZjMGIzNzI3ZGYyNzY4NjgwM2M2NWVlOGFiYjgzYWQ0NWQ3MzA3NDkzNGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTRkMDJhODEyMTk0NGQxNzZkMjY1ZTliYjljYzU5ZjZhYjg5MGJjYWRmOGFlZmRlYmRiYmI0ZjJlYTg0NDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b4a8e3c1d8ab4c56bf8573c31bc1c2a9",
+      "statement": "正式执行会写 kb_runtime（botId、input、output、status、runtime）与 kb_runtime_node（runtimeId、nodeUuid、step、input、output、status）两张运行记录表，KbRuntimeController 只提供查询与删除。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/controller/admin/runtime/KbRuntimeController.java#L54-L75",
+          "version": "repo-lines-v1:sha256:bd35ccada9c558684f0b8cd484502b3df0b6422a45f30184c97769f71c92160c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3MDZhYWVmYjc2NGUxNjY5MTM2Zjk3OTFlNWM1M2ZjM2UzZTFlYWQ4YjgzZTI0ZThlY2E2ZDBmYjNhN2Q1M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkZTM1OTQ0ZDA3M2EwNGM1MzUxZTM5YzViZGFmYTZkOWIwZGNmNzAwYjNlNTcwMGU2MGViMTE0MTM5ZTRiOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1MTVhZWFmMGIyMGUyOTUwOTU1NzU3MjE2ODBjODc3ZTYwODlkZjk4ZTE0NDk5YThmYzllZTU4MGI4YzY4YzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxY2ViNzRiYzA1Nzg0ZmI3ZDI4ZjU1NzU2NWQyNGU3N2Q4ZDBkMDBiZWZhNDZlNWQ0YTk5YzA1ZTEwMzhhYTkifQ"
+        },
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/dal/dataobject/runtime/KbRuntimeDO.java#L56-L86",
+          "version": "repo-lines-v1:sha256:f46b9481117c3e842c54afb755720eb3a510727e1b0a69c394da86b76693807c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhYWI0ZTIxMDY4ZTgxYzZmZTg0YTBlOTg2N2JhYTI3OWI3MzllOWNmYzlkYTVlNzI3YTRlZGQ1YjAwNzE0Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxYzkwNzM4NjQ4MDFmNmRlNzQyZjY3Y2M0NGYxM2QwZGIwY2U0MzE4YzkxMmYzZWY4MjMwMWVkMzk1OTgwYWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5ZWJlNDkxMjEzMzFjMjY0NzI0NzUyYjMxY2RlNWYyMTdiOTNkMWFkZmUzZTE0NjE5MTBjZDc4NjgyZTFkMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiNTJiMzE0ZDIyMmViNGFkYTZlODM2NmE4NzFkNjAzYmVmMmM0OGFiZjI3YTdjNDFkZWQzOWIzNjM1YjI5YTUifQ"
+        },
+        {
+          "resource": "repo://qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/dal/dataobject/runtime/KbRuntimeNodeDO.java#L56-L86",
+          "version": "repo-lines-v1:sha256:468529705420d95db87546521d486fc195d964ab06e85a3d14b358419262def2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhYWI0ZTIxMDY4ZTgxYzZmZTg0YTBlOTg2N2JhYTI3OWI3MzllOWNmYzlkYTVlNzI3YTRlZGQ1YjAwNzE0Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NzUxNzlhYzU1ZDBjY2Y4NjhmZWYxNmFlNGM4NjZmYjRhODc3MjdlNDZlMTU5M2Q5MDdiNzIyZDRhODdhYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5ZWJlNDkxMjEzMzFjMjY0NzI0NzUyYjMxY2RlNWYyMTdiOTNkMWFkZmUzZTE0NjE5MTBjZDc4NjgyZTFkMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlYTdmMDFkYzM5YzU2NTI1YzIzZTIyZGIzYjNjYzBmNmE3NWM2Y2U2OTM4OTQxODI0ZmQ0Y2M5OGNmMDg0NjMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-21T15:52:08.469Z"
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f41e98a0f35818766ecbdd31ea3589a95eceb50a4c9b92a2cb5025c1b032592f",
+  "claims": [
+    {
+      "id": "claim_ebea448501564cfc9c42b80a32bea769",
+      "statement": "抽取产物统一写入图存储并按标签区分来源：非结构化写入 DynamicEntity:ExtUnStruck，结构化写入 ExtStruck，图属性 entity_type 取值 1=结构化、2=非结构化（由 ExtractType 定义）。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-neo4j/src/main/java/tech/qiantong/qknow/neo4j/enums/Neo4jLabelEnum.java#L23-L27",
+          "version": "repo-lines-v1:sha256:6da204713696d809d945f7be9e61d8386e01ffea9aec8fefee37970bd742dfea:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzczZjRiMzRiZTcyZTY5YjVkYjBiYjdkZDg2Nzc3MWRlZjkyNTU1YTBjZjA4MTRiY2JiNzliMDI0ZDBjZWMzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYThkOWZkZjVmOTkxZWEzZWM2MDU0NTJlYTMwNzY4YzgxNmRjYzQ0ZjJlM2E4MmZiZGRhNjhmOGJmN2UyOWI1YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTFmOGI3Njk5OGJhZmVhYmRiZTc5NThjMGM4NDI0OTIyNDM1ZDgxNzBjMGI0NmQzZGRmZDg5OWIxOTU0MmIzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTkwYzNhNTdjYzU2NThmZWZjYWQ2NjA2ODgyMmJhMzgzZDBhZTc1M2YzM2QxMTg1Njc5NjI2YjI1ZGZmYTdhMSJ9"
+        },
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/extEnum/ExtractType.java#L27-L30",
+          "version": "repo-lines-v1:sha256:068560638a16a62a7d008f5777ee34f339beb616863c29f6244eacf4faeb2eb4:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg2MTE0MmVjN2U4ZGJiZGUzYTZhZDQ1NmFhZjk2MTMwYTkyODlhMTBkMWIwYTUzZmU3N2RmZmIyOGI1Y2Q2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ0OTJjMjA5MTVmNDZjMGVmMGI1ZmE2NzEyMzUwNDgwOWFiZjcyMjc1ZmUzZTg2MWNkM2YyNWZiNTI0ODMyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI2NzFhYTEyYTcwNTEyNTEyZDdhNTlhYzVhNzM1N2Y1YTA1NmFlNGZlN2M1NDZkNTZhNDllODlmMDkwZDc0MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODJkOWYzZDEyYjMzZmYyYmNkZTdkZjQ4ODk0OWMzNjgwYmExZmYzNmJkZjVmMGFjMDU4NDc4MzUyMThiMGNkOSJ9"
+        },
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/neo4j/service/impl/ExtNeo4jServiceImpl.java#L154-L158",
+          "version": "repo-lines-v1:sha256:c123d3ed1c00b1174cfe5f60d10e0ef83f3f45c28c9266ed05c868228b1ef3b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ3MzRlZDQzNTIxMGJkMzU1NWYxNzUzYWRlYmQyMzgyNDI4YjcxYzZiNDkzN2E2NTc2ZGUyNjVhZWE3NDE5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjM4MTNkNjlmZDI5ODcxODA5ZjQ0YjkyMjZmNWRjZTRmOTJjY2M0NzQwMTM1MzZlNjAxYWU4OGEzOTAyOTg5ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjNmYzkzNjIyNjMyZGZiNjYyM2MzZWE2NTk3ZTM1OGIwNjc1NTAyNDVmNGQzYzAxYzZlZDJlOGI0MzgxNjhjNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c3c768f21ed4078999ff7d1682f8dfa",
+      "statement": "非结构化 executeExtraction 会拒绝已发布、执行中与队列中的任务，无关联文档也直接返回错误，通过校验后把状态置为 QUEUE 并把任务 id leftPush 进 Redis 列表 ext_unstruck。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/extUnstructTask/impl/ExtUnstructTaskServiceImpl.java#L153-L188",
+          "version": "repo-lines-v1:sha256:98ae38e6754dc879da1d508bf1d72003f7ea60cd3015ddcb4865da928bb6919e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1MTMyM2QzZjQ4YTA1Y2U0NzYxNmM2ZDlhYTk1OGQyNGM4OWM5NDcxMmY4NzExYmRmNWU3NDIxMDBjM2ViNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0OTk5YzRkMjVmYWY2ZWQ0ZDZiMGI2MmRkY2Y4ZGFmZGQxOTdkNDcxM2FiNGNmNTI2MTY3YWFkOGEzY2U3YjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b7d1baa53564473a6649e2be0d01e06",
+      "statement": "两条队列的消费者由 Quartz system_job 的 invoke_target 反射调用：结构化 extStructTaskServiceImpl.consumeQueue() 每分钟一次，非结构化 extUnstructTaskServiceImpl.consumeQueue() 每 5 分钟一次，这是 consumeQueue 在代码中唯一可查的触发方式。",
+      "evidence": [
+        {
+          "resource": "repo://sql/mysql/initialization/qknow-v2.4.3.sql#L3039-L3041",
+          "version": "repo-lines-v1:sha256:e45112e3f3f260a550a955e778b3dab1e2c63d64dbb305bc49774a58f5b8e956:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTM1ZGQzNDhhMDVjYTBmNDZjYTgzZGQyNzY5YjM5MTBmMTYzNjQ1NGYzYzIyZmQwZTNiNGQ1YmYxNjNhNTQwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRiYmM0YjNhOWJmYWUyNTEyMDdkYzVkODdjMGZjYzQ0OTJmMDQ1YzQxMzc3NWM4Mzc1OWY0YzQzNTJiYWYwZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjdhZTE5NjhmODJhMjA3MTcwYzU3Y2QyN2U2OTgyMzZlN2UxMDUyNmFhZmRjNWEzODcwNzVmMjM2MTU2NGRmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDdkMTQzNzQxZmY0MDNkY2YwNmU1YTU2ZDlhNmI0YzM2YmU2NDAzYzI0NWFhMjRiODdkZTk3NzUxNjFmNzMyNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_52d17fe2910c4d53b8871e1fc07b2279",
+      "statement": "非结构化抽取的并发由系统参数 ext.thread.concurrency 控制（初始化数据默认 3，代码夹紧到 1–50），当前运行数存于 Redis 键 ext_run_model_count，任务交给固定大小线程池（有界队列 1000 + CallerRunsPolicy）执行。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/extUnstructTask/impl/ExtUnstructTaskServiceImpl.java#L1191-L1215",
+          "version": "repo-lines-v1:sha256:66e5c30d7a14643f673602a14e1d466345a2f3397aef7a9ac912d4aabb8ae4ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxZjFiMDJkYjhmM2JiZjI5YmM1ZjQzZjcwYjdmNmMwMGZiNTllYmU0Nzg2ZDk0NWZhY2UwOTA5ZTIxYjk0NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkMDc4ODM1Y2IxYjI5NWZmZmVlMTdmN2NhZGZkYTRiOWI2ZjllOGUyZDVhNTI4MDkzYzlkMjhjMDBmZjhhOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1Y2JkOTAzZDIzNzIyNTUyMjQ4ZjQxYTE0ZDhmZTZkZDRmMTAyYjMyMmFiMTA5NzdlNTdkYjliMTU0Njk1YzEifQ"
+        },
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/extUnstructTask/impl/ExtUnstructTaskServiceImpl.java#L195-L216",
+          "version": "repo-lines-v1:sha256:24587247dd1c063526759d564a4d99aeb7602847f8eef429c0995879d13f0261:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlYjExY2I4NWE5N2JhZTNlYjRmNjRhMWZmZjhhNjVjMGY0ZTI3YTI5ZTg1NWIwNGNkZWI4ZmQyNTQwYzlkMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzZDNiMWU2MGIyZDUwOWFiMjM5MjY0NDkzOGQ1ZjEyZmQzMTAwM2M4ODA3ZGZkZDNhZTY3NzliZTYzOWE0NmIifQ"
+        },
+        {
+          "resource": "repo://sql/mysql/initialization/qknow-v2.4.3.sql#L2774-L2774",
+          "version": "repo-lines-v1:sha256:c8309c7027d217fafa13ffe6dcee58d783660005464b55c4612a46c93989b1ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzgzMDljNzAyN2QyMTdmYWZhMTNmZmU2ZGNlZTU4ZDc4MzY2MDAwNTQ2NGI1NWM0NjEyYTQ2YzkzOTg5YjFhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzgzMDljNzAyN2QyMTdmYWZhMTNmZmU2ZGNlZTU4ZDc4MzY2MDAwNTQ2NGI1NWM0NjEyYTQ2YzkzOTg5YjFhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODJhZWJhY2RkOGY2NzViNWI1ZjJkNWU0MWM2YWU4Njg3ZTNlMTQxMTliZjlkNTZiNDkwYWZlMWUzZjU3ZjliZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmE3MmIwNTgwZjgyNjQ1ZTA1NTUxYzNiODEwZTlmNmEyNjZhMzUyMDI2MzA2Nzg4NTY4MjliMTYyMTZiOWMxMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c899bac5c0294fa386d275314e62516f",
+      "statement": "非结构化任务按 unstruct.type 分支：等于 model 时走大模型路径 execTaskByModel，否则走 DeepKE 路径 execTaskByDeepKe。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/extEnum/UnstructTypeEnums.java#L23-L25",
+          "version": "repo-lines-v1:sha256:b36f08b39055b19af1c847267a19fa99e9aa8ce9ef0519d9a63ec6b7957c8c4d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQzMmFiOWZiMTkxMTNiN2ExZmNjZDc3ZTE5ZWQxZDEzYThlNTUzZjQzODUzYzg3MjBiM2Q0NTkzODljOGM1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY4MGY2YTNhM2ZjN2I1NzY5Zjg0Y2FjZjVhMTUyMDBmYWU3OWJhODQ4NDZkZmNlN2EzMTkwMGQ2M2MwMjExOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODMxZDQ2NmFjMzAwMjZhM2QwZDk1NzkxZWFlN2UzM2Y0NzdjZmZkOWRmY2Y2ZGI3MzIxNjAwOWRhMDY0MjI1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmU2NmFiOTgxN2ZmZDE4ZmRlYWZjNTljZTA0N2QxNTcxNTJjYmRmNTc2YjRhY2M1OTBhYTA3ZmY5ZTcxYjU1MCJ9"
+        },
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/extUnstructTask/impl/ExtUnstructTaskServiceImpl.java#L1152-L1183",
+          "version": "repo-lines-v1:sha256:47cfed0b397031f31dfdf264dfc9decf5bd130410a035b65efec71c18d2f5966:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNGQwMDVhOWFmMjgwNTM1YTQ5OWMwZGMwMWRkOTUxZTZjZTUzZjEwNzg0NDU0Mjg4ZDk1MjQxYjUxNWRjOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5NTMxMWI1OGI2OGNmOGEzZGYwMTU3MDE5ZTZlNjhkMzNiNWYxZTJmY2M3YTBiM2VkMzJmODVhMmI3YTA2ZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhZWUwMWVjMjcwNjE4NzllN2RhZTUyYTc2OTE3NmMwZTJmOWI5N2E5NjFlZWQzODMxMDU0OGIyZTZlNGY0YzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf52ddab6ff441b6a89a79d930752ad5",
+      "statement": "dev 与 prod 配置中 unstruct.type 均为 model，即默认真实生效的是大模型抽取；配置文件上方的注释仍写着“type 参数请选择 deepke”，与取值相反。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/resources/application-ext-dev.yml#L17-L19",
+          "version": "repo-lines-v1:sha256:5daad54d3890a94a9a5ba75169074d2081ad2cb3a593ed97f8dfb91be15ae405:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTliNTBiZDRiMDc2NzE1NzBlNWJkZTkxOGYyNjIyM2JiM2YzMWI0YjQ5ZDRkNjM3Nzc0ODdhNjVkOWZiNmZjMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQ2YTU4N2IyOWQ5YTkwODc1YjhlMDlmYzQwOWQ4YjljNGIyNjE3YWZiN2M0NTU4NmJkNjc2YjE1Y2NlZjQ3OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFjNmNmYjQ0MjViOWMzYTQ5YzhhYjYwNGNiOWFjNDE5M2NiZjEzM2UxMDVkNDIxYTVjMDVkZDE1NzYxNGIxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/resources/application-ext-prod.yml#L17-L19",
+          "version": "repo-lines-v1:sha256:5daad54d3890a94a9a5ba75169074d2081ad2cb3a593ed97f8dfb91be15ae405:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTliNTBiZDRiMDc2NzE1NzBlNWJkZTkxOGYyNjIyM2JiM2YzMWI0YjQ5ZDRkNjM3Nzc0ODdhNjVkOWZiNmZjMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQ2YTU4N2IyOWQ5YTkwODc1YjhlMDlmYzQwOWQ4YjljNGIyNjE3YWZiN2M0NTU4NmJkNjc2YjE1Y2NlZjQ3OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFjNmNmYjQ0MjViOWMzYTQ5YzhhYjYwNGNiOWFjNDE5M2NiZjEzM2UxMDVkNDIxYTVjMDVkZDE1NzYxNGIxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8ba23032e8f484297c2f52cc75d2c0b",
+      "statement": "DeepKE 路径是进程调用而非 HTTP：后端用 ProcessBuilder 执行 bin/DeepKE/start.sh（Windows 为 start.cmd）并传入文本，脚本内以硬编码容器 ID 执行 docker exec ... predict.py，后端从 stdout 中只保留含“抽取到的三元组”或“抽取到的实体”的行，再在标记之间截取 JSON。",
+      "evidence": [
+        {
+          "resource": "repo://bin/DeepKE/predict.py#L123-L123",
+          "version": "repo-lines-v1:sha256:a205e6e69707f347bf1ff18a8095c7b0b04198c05b65b009462ecaa0b1a57641:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTIwNWU2ZTY5NzA3ZjM0N2JmMWZmMThhODA5NWM3YjBiMDQxOThjMDViNjViMDA5NDYyZWNhYTBiMWE1NzY0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTIwNWU2ZTY5NzA3ZjM0N2JmMWZmMThhODA5NWM3YjBiMDQxOThjMDViNjViMDA5NDYyZWNhYTBiMWE1NzY0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDQ1ZjRhMzk2ZTYyNjYyZmUyOTk2ZWZjYjczMzNkNTM4MTAxNDgxOTY4MGMxMTRiODFjMWEwMTFkNzAxMjg3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGY2ZDUzMjkxYjMzYmJhZjZlNTkxM2ZiZjM4N2E4NjcwOTFiMGFhY2MwYmFiOGViM2EyNDFiMTk3NDM4MWNkYiJ9"
+        },
+        {
+          "resource": "repo://bin/DeepKE/predict.py#L70-L70",
+          "version": "repo-lines-v1:sha256:64e8ef80e4812cd3d54f3943bb90c6e95923b9e23c3a51cbbe784665d1bf3ee1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRlOGVmODBlNDgxMmNkM2Q1NGYzOTQzYmI5MGM2ZTk1OTIzYjllMjNjM2E1MWNiYmU3ODQ2NjVkMWJmM2VlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRlOGVmODBlNDgxMmNkM2Q1NGYzOTQzYmI5MGM2ZTk1OTIzYjllMjNjM2E1MWNiYmU3ODQ2NjVkMWJmM2VlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzk4YzJhY2VjNTNmMTY3NzIxMTEzYzgyOTBhMGU3NDdjOWNjZDgzYWY0NDlkY2Y5NzIxMTJkMzI2MGM2MTM2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjY0N2Y4NjdjZjBiMmQ1NmY4NjY2NDg4ZmRhYzA1MDdjOGM0YmExNGM0NjBmMGVkYjFjNWZlZDhkZDYyZDkwNyJ9"
+        },
+        {
+          "resource": "repo://bin/DeepKE/start.sh#L18-L28",
+          "version": "repo-lines-v1:sha256:c6d3f102e442e4ac86e90103ea4880b297ec52f43e44a700f60b6fd85f5aa667:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwODJkZjZkNDQ4MTUwN2RhMTY3YzMxMGRlODNjN2VhZTJhYWY1ZjQwMjZiNjNlZjhiZDEwNTUxMmVlYWVhMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlNWI5ZGVlZDNhNTZlNzYwMjY3ZTIwMDA1NjhjODUwNjJlMGNiYmQ0ZjI1YmUxNTQ4ZDY4NTI2ZjRkZmFmZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1ZmQxODk2ZGViMTFmOWU5NTcwOGNhMjc2ODdhYzA4ODJjMjk1NDQ2YzRmYThhZjYzNzBkMjVlODA5NWMxMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/deepke/impl/DeepkeExtractionServiceImpl.java#L50-L92",
+          "version": "repo-lines-v1:sha256:4ce8b6ddc05db7ed99ec0b60aa29888fea98bb602d776280c82695ca3a44d113:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjYjFlYTM0YWY2MGNiMjg1YzlkMjViN2EzMGQwMmExNjFkMDE5MjU5ZGE2YjU1ODE5YjYwOWY4ZTQ0Yjc0YTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjZWMyYjU3MDM1MTAwYzVkYjU1MDYwNDUzYjMzZjdmODQzMDFjODFjNjFmOTA0NGVhODYwN2JhZTAxZGU1NGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ddc952613a2a4dd9a3a631ef999e22f1",
+      "statement": "大模型路径用 callWord 从任务关联的本体关系生成实体名与关系名提示词，每个文档分段构造 context 等变量后调用 IBotApiService.executeFlow(TRIPLE_EXTRACTION) 抽取，分段以 CompletableFuture 并行执行，全部完成后由 processingAndSave 统一落库。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/extUnstructTask/impl/ExtUnstructTaskServiceImpl.java#L349-L462",
+          "version": "repo-lines-v1:sha256:fa1739af382a23d2f796176e1a07627d18fb47d89b5660402c842f9c5760c775:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0MjhlYThhNmZjMTkzNGQ2NjY5NDMxMTE4ZDU2OGYxMTYxNzdmNzAxYzM3Mjk3NDE0ZTZiOTE4NTQ3NDA2ODI1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxOTIwMDM2NTNlMDA5MWYwMGRhNDllMDJhZGQ3ZDFjYzhmNjZiYzJjYzY0ZjhiODY3OGJiNzkyNTZmZGVjYjczIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjM2FkZmEzYjNhYjY1MGUzY2ZkYzAxOTZjZGU0MjNiMmM5NTdlMjFiNzFmZDY0MzhjMWNjMjFhNTZkYzM2NmZhIn0"
+        },
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/extUnstructTask/impl/ExtUnstructTaskServiceImpl.java#L613-L644",
+          "version": "repo-lines-v1:sha256:0a340605b101d7a60eedf465328f3c850127e5b70bcd5e439d0282b0a3b27549:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwNjY5ZDliNzJlYmRjZWY3NmI1MWRmODE1OTc3MTk5ZmFiYWJmZjNiNGFjMmViNGVlMjE3NDMzMmIyODJhMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhNjk5MDU1YWFkYWU5MTM0NzIyYjYyZTAyOTQ1MTU4NDE5MmIwOGFkZmVmNGM5OThiMjI3MzU4MjVhMzQ2MWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1OTMxODFjYzVkNjE2ZjUyZTJhZDZiOGM1ZjRmZjIzY2ZhMmQxMDRjYWZkN2YwYmY3ODRjOGIyOGRiMzIxZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_689be6b04e4b445d8d825c1c8a07f4fd",
+      "statement": "非结构化结果一部分写入 ext_unstruct_task_text（保存前把 paragraphIndex 从 1 重排），另一部分以 MERGE 写入图节点，合并键为 name+task_id+doc_id+paragraph_index+entity_type，节点带 release_status=未发布、schema_id、text_ids 等属性，关系只写 task_id 与 entity_type；重跑前会先删除该任务旧结果。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/extUnstructTask/impl/ExtUnstructTaskServiceImpl.java#L227-L251",
+          "version": "repo-lines-v1:sha256:060626afca3691c86747d7e27e0fcb91e5bb38568bfd7e05b7ab128ce98e3052:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZDk1NzdiNDU2M2IyNTMzMjQxOWMxNTljOTkwNWNmYmU4ZWVlMDNiNTUwZDljMWE1OWYzYzI0OTMxMWJjMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmODViZTRhM2UyNzNiZjUyZDQwOWFhODlmNDhmNjQ3MjU5ZTNiYWY0ZDI4ZmZmYTczODEzM2VlMGU5YjFiMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViNmYyZDRlNDM3OWQ0MjQ4OGI0YjI2OGYxZThmNGMwNTZmMWE0NzhhZThmODdhMGNiMGU4MmNkNmU3ZTFhY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4M2RmNTYzYzEzODQ4NDJkMmQ2MjBiYzc1YjI2YmZiMDhmMDRiNzkzMDBiZTVhYTU2YjhiNTg0YWUwMzkyOTIifQ"
+        },
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/extUnstructTask/impl/ExtUnstructTaskServiceImpl.java#L474-L603",
+          "version": "repo-lines-v1:sha256:37179a48ecb767f4da46e21b8f4730ef9b2bd6f9e578d8ed1f40467d0e9f4184:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhM2Q3NDk3YTM1Mjc5YTEwNGE4OWE2YjY3YzgyMDI0MzNkYzQxYzcxMGQ3OWM1NDZhNDVmZGQ3YzNhZDMxM2M1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1MGFlYjg1MDk2YTQwOTk3MzBkOTFjMjMzOWI5MWZiNDk3ODJhNWRhNDc5MjFlNjI0MGZlOGE5YjhhM2NjOTZhIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjM2FkZmEzYjNhYjY1MGUzY2ZkYzAxOTZjZGU0MjNiMmM5NTdlMjFiNzFmZDY0MzhjMWNjMjFhNTZkYzM2NmZhIn0"
+        },
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/neo4j/service/impl/ExtNeo4jServiceImpl.java#L168-L204",
+          "version": "repo-lines-v1:sha256:4eb1e09acf9dfc33c05c7ee93aca76ed8eb7c88f50df14c63ad8112cad92322a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyY2FhMTI3YzNhZjYyZDQwNGJmMmYyYThmNmIzN2QyMzNiYmVmYTVhZDRhYTMzODM1MDQ3MjkzNGM3NTdmMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlYTZjMzc0MWQyYzVkYzVlNTc3MjRlMDVmZWYzMmMxZWFhOTNiYWMxODUwNGZlMmNkN2M0N2RkZmQxOGEwMTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0NzVlMTlhZGMxMThlZDFmZmUyMTA3N2EzMmVlZTg5NmU3MjM3ZjYzOGNiOTQ5MDg3MDljYmY0YWE3YTY1ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkMWZiMTQyZmQ3YTk4MTRmZGQ0Mjc0ZDU0MzZhY2U1YTNmYzc4Njg4YzFhNGMyOGYyYTQ3NDllODdkYjRhNjkifQ"
+        },
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/neo4j/service/impl/ExtNeo4jServiceImpl.java#L239-L244",
+          "version": "repo-lines-v1:sha256:468a11bcad154f883314416420b32ce7b1a8017fa94963d0d6bc7b2d1513bbf4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmYyZDcxNjkxNDk5ODVlYzgxZjgzNTdlYzllNmRiZThhYmUzN2MzMDg1OGU4M2NiOWY4MTliMWE4NzhmYzRjYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2UxYTBmMzYxNGJiMjI1MmE0NzJmODU2ZGY4N2ZlZmZmYjEyMWJiOGMxZGYxNGFiOGYyYzk2Njk1YzYxYTI4OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjQ3NWUxOWFkYzExOGVkMWZmZTIxMDc3YTMyZWVlODk2ZTcyMzdmNjM4Y2I5NDkwODcwOWNiZjRhYTdhNjVlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWY4MjlkNzE3ODVlMWIzMmI4ZjllZGQzYTdiY2UyMDI4MWU4OTI3ZmI5ZjJjNGY3ZjBjOGRjNzZiYWU5ODJlMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_337c5148873247ffb2670375a7dbe7bd",
+      "statement": "结构化任务同样先入 Redis 列表 ext_struck，其 consumeQueue 每次只 leftPop 一个任务并串行执行，异常时把任务状态置为 ERROR。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/extStructTask/impl/ExtStructTaskServiceImpl.java#L170-L215",
+          "version": "repo-lines-v1:sha256:91973ef0b9e888c279778f50e8cae49b8bf9b296569f62001f783b4bdb9934b4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5YjI2ODM0MjZiMjc5YzgxYTA5ODQ1MDZhODFjYTY5ODU1Mzk2YWFkZGU0NWIwYjIyNmI0MzJjMTFjODViMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhNTYwZTFhNTI5ZjRkMDZjMmU2NjMwZDk1YjRhOTNmOTRmZDM0ZjkxZDBiZTkxNDEwMjYzOWNhMWRhNDA3ZWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7d2f3b6075041a8bf5decf7b020d568",
+      "statement": "execStructTaskInternal 全量模式先 deleteExtStruck 清空旧图数据，增量模式先 findByAttributes(task_id) 建存量基线；随后经 IDmDatasourceApiService 与 DataSourceFactory 创建 DbQuery 并校验连通，处理完实体后 graphStore.saveAll 与 graphStore.mergeRelationship 写入图存储，最后把任务置为已执行。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/extStructTask/impl/ExtStructTaskServiceImpl.java#L230-L329",
+          "version": "repo-lines-v1:sha256:e49e93269a7594c35c4509eed4e606205cbef5637728b7f063db921dbe92aae2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzMGYzOTgyMTc4OGIzZmE0OThjMGNlZTIyNzM1ZWU3MmQyYWQyNjI4NjA3MzE5YWM2ZDJkM2I3YzgyZTY2NWE4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1ZmE5ZmExMjdiZTZlOGZlNGUzMmYyMjJiMTM4NmMxYjM1N2RkYTU0MTY4OWU3ZDNmYjM2ZDYyYWIxZTlmZjgxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxMzY1MjQ2MDA3N2MyYmQyYjFiNTBlODU3OWUwNDAyOGI3YzhmNGZiNWNmNDQ0OTI5ZWYzZTU1MWM4MTUzMTRkIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_d72127cacd6f479e82c1bbe19ade7f40",
+      "statement": "单表结构化抽取拼 SELECT * FROM 表名，增量时追加 entityTimeField > lastDateTime 条件，按 PAGE_SIZE=50 循环分页；实体去重键为 tableName_name，关系两端的 MERGE 键为 table_name+primary_key_data+task_id。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/extStructTask/impl/ExtStructTaskServiceImpl.java#L740-L782",
+          "version": "repo-lines-v1:sha256:b6636c26a108bc09e72658c83c61d693db9ed90c41bd1cda8db24278e23e8cb0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5MzkxNjQ1YWJjOTE3NjcyOGY2NmNiY2VhZTJhMWMyYWRlNzIxNDQzMWNkZGY1OTEzNmM2ZjFkNmQ4ZjM2ZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhNjMzNzk3MTVhNWY5YjkyNmFiMzcxZGYzOTE3YzVmNjY3ZGI2MzA0YWQwODA4MDI0YTBhNmJlYjFhYTQ4MjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwMmU0NzMxODBhOTU3NDUzYjhjZWRmMmFhMDc0ZTQzOWZlNzAxN2Q5OWI0NjM5OTE5MTljZTM0MGMxZDMxNzUifQ"
+        },
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/extStructTask/impl/ExtStructTaskServiceImpl.java#L800-L871",
+          "version": "repo-lines-v1:sha256:177e51ee824fbbc63124210b13d9cc81a3f1b2fa599fec5a6bb6956ac0f42105:eyJzZWxlY3RlZExpbmVDb3VudCI6NzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlN2IxNWFhMGEyZWU2YmViNDhiZjRlYWQ4ZTU3YWRkNjZkODQ5MTliMzU3ZWViYWRjZDI5YzE5NmMxZmZmMmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjNWRlNDg3YzE2ZmJiMDQwMmRlMjM5ODRlMzM0OTJiNzUzY2QxOGVkZjNkNjE2NGVlN2IzNWY3MWU4MTgyYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyMDkzZDdmZjRhNjNkMmIwMTU1NWQ1M2E2YmY3NGQ3YmUxMDk3ODk5NGY1ODg2ZDJmZWQwMWE4YzI5MWJkZTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_edc5b6b606bf4023a664a0107ee4aaee",
+      "statement": "结构化任务可注册定时更新：scheduleTask 依据 updateType 生成 invoke_target extStructTaskServiceImpl.getExtStructTaskFullUpdate(id) 或 getExtStructTaskIncrementUpdate(id)，并发策略为禁止并发、misfire 忽略；应用启动时 @PostConstruct init 会为已执行、更新开启且 cron 合法的任务补注册。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/extStructTask/impl/ExtStructTaskServiceImpl.java#L1464-L1512",
+          "version": "repo-lines-v1:sha256:2ecf5999671ea82d0fc560c89b5e5cd4e0e5cfdcf6d8d72d7de8a1db71c07186:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwNjRmMGZjYmQ3NDk4ODBkMWZiMDg5OTcxY2MzYzMwMzliYzc2ZTI3OTM2Nzk5YjgzMTE0MDdkODE1ZjE2ODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkNzEwMzc3YjYzMWFmNTMwNzVlZGJiNmM0Zjc5YjQyMjg2YThjZDIyYzNkOGIzZjQyMWRiZGMzMjAyZDRkMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmYWQ3ZmE2N2IyNjlmZTI5ZWQxOGIzYzFmMzMwMzI5OGFiOTIzYmUzN2VhNGQyYzljZWZjMDY3NTM5ZWVkZjgifQ"
+        },
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/extStructTask/impl/ExtStructTaskServiceImpl.java#L1553-L1560",
+          "version": "repo-lines-v1:sha256:7f47938880696449156b57469669bd229f2ad0cc9ee660127752ed94c8e64e74:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQxZjNhOTFlOWViOTNjOTA2MWYyZjRjNzkxNTUxNjlmNTc4MjVhZTAzY2FkY2NjYTI5NGM2NmIwYzhlNWUyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWVlYjM5YWE5ZDU5MmFhMjQyZTdlMDJiOWYwMDBjZDBkNDVmYmE4ZWEzZDFhYTdjMzMyNWVjNjQ0ODUzZTI5YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjc2ZTQ1MjhiZDlhZmQ0OTA0M2U2NmQ2OThhMmMxMmJiYTRlMjQ4MDhhOGQzMmMzODNjODc4YzhkZGRjNjI0MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d7b0ae1fab31481983db9b3fc47d5e6e",
+      "statement": "发布/取消发布会既更新 MySQL 任务状态，又调 updateByTaskIdAndExtractType 按标签与 task_id 批量改写图上节点的 release_status；getExtractionAllData 只返回 release_status=已发布 的节点与关系，前端图谱探索用的就是该接口。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/extUnstructTask/impl/ExtUnstructTaskServiceImpl.java#L1057-L1075",
+          "version": "repo-lines-v1:sha256:6adc904642adb3e17d153c8a14191027a2990ff7cc3e6b1997ad2951b496cc30:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5YWI5YjFjZWU4ZGJlZjQwMGM1N2ZlNTdjMDk3NDMxM2M4YzliYTJhYWM2NzkxNTNmNzZjNzY0ZWQyNzVkNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2OGFkYmQ4NWYzMjllYzQxMzA1NjE1NDhkY2FiY2Y2NWYyODc0ODA1ZGI0MGM3OTllNWMzYjYzODdkYjA3MzgifQ"
+        },
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/neo4j/service/impl/ExtNeo4jServiceImpl.java#L402-L421",
+          "version": "repo-lines-v1:sha256:fcb2d3996ba73683057f0360b638a112661a7696982c9853690ea2095afd0e7e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNmEwYTliZTg3MGE0MzMwZWNjZmFkZWVjNzE3Y2I0MDk2YzJkZDhiNWI2MDE3NWQzNGNmNzE4NzQ5ODZmMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjZWMyYjU3MDM1MTAwYzVkYjU1MDYwNDUzYjMzZjdmODQzMDFjODFjNjFmOTA0NGVhODYwN2JhZTAxZGU1NGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4NmQ2ZDQyNTczNWM1M2JlMDRlNWQ0NmNhMDA4NTBkMDk2ZGZlMDUwZGI0OTU3OTRhNDI2ZmQ4YzZlM2U5YWQifQ"
+        },
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/neo4j/service/impl/ExtNeo4jServiceImpl.java#L508-L520",
+          "version": "repo-lines-v1:sha256:9ebc9757485921f9bd7e674fc1c0cf0f54bfe00f1dc0c0547643612cebf9db41:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzNDAxN2VhNWNlMTk3OWRiOGZhY2NmYWRhNWFjMmM1OTVjZDkyYjJhNThmNzA5ZWFlOGZmMjViMWNhOTJjMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0MzZiMGIzMzFiNDhkOTdjYjQxODI1MGMwOGU1MjVjYzU4ZDNhMGQ4NTVmMmI2Yjc3NTNmZTliNjU4NjljMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5NTU0MWVhOTYzMWU3NjNjMjVkNzI2YmIzYmQ1YmI1ZmZlZjJjNTU4ODVjOTlhMDBkNDVhYzUyYzBjYzkyMjAifQ"
+        },
+        {
+          "resource": "repo://qknow-ui/src/api/ext/extUnstructTask/unstructTask.js#L45-L49",
+          "version": "repo-lines-v1:sha256:345b1ace88dba1344aec34f9e9dbb41b9f576b532771de7527c39e8ce3a8c4d8:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODJmN2NlMTY0NTFlZDgyZTFlMjg1Yjk3NzZlNzJiOTZiMDE4MGUxMjVlNjgzZTI2NTljMzAzNTExNDdjNGMyMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM3YmM2Mjc5MWIyZmMwNjMyNDk2Yzg2MDIyMjRhZGYyYTM5MGEwOTVjOTgzY2FjMDE1YjhiNGZlYjlhZDEwZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGZhYjcxMGRkZjc4NTllNTc1NzY0YTkxM2EwMDJjNzQ1ODVmZmE3MDAxNTEwY2I4ODExZGE4M2QyY2Y3NGIzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTc2YTcwYTM4M2FkZmE3NjRlYTlhNWM4YTI2MjVlMDRjNTFiMjA0MDRjN2M3M2E1MDc4YTIzNWUxNmU3Yzg4ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7fa73c279ce49c098b526d5904c58e6",
+      "statement": "ExtNeo4jService 的两个实现以 @ConditionalOnProperty 互斥装配：Neo4j 实现 havingValue=neo4j 且 matchIfMissing=true，Nebula 实现 havingValue=nebula 且改为面向 GraphStore，并按 entity_type 显式映射到已登记的 Tag。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/neo4j/service/impl/ExtNebulaServiceImpl.java#L348-L356",
+          "version": "repo-lines-v1:sha256:c55d59c6d77dfeadba78acea4739bf4489f926747aa0084d0fc26125bd9d07d4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDU5MTJiMThiNTAwZjU0NDdiYzA3MzdmOWIyNTllZTM5M2Q2ZWFmYTgxOTExYmFlYjk5OTA4MDc2ZTBiOTg2YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjljMWU2NmViYzNlNjQzYzQxZDc0NWViMDUwNjZmNmEzZjRlMDNhZjZlNDM0ODRhMjMxMjg2OTkyYzU3NTQ5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDQ4N2QyNDJjODlhMzE3OTNhODU3NGNmYWQ1NzE0NTA5YjEzNzllYWI0NjU0ZDBhNzQwZGU1MDU5ZTA5MDI2ZiJ9"
+        },
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/neo4j/service/impl/ExtNebulaServiceImpl.java#L78-L81",
+          "version": "repo-lines-v1:sha256:82dd452562ac3f6dcd14e90099ed9cb8da2c105b99895de2919f80a5f4bc8939:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmIzMzZjNDJiMmY1MjA3Yjc3NWU1MGE4ZGFjZTJkNmQxNWIyNmY2MWU4Y2RhMmNhNGQ0M2ZjZTRhZTQ4NDRmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzUwNjkyZDI4ZDEwODVjYTZmOTMxNzcyY2RjZDM5ZGQ5ODI2NmQ5NTQ0MDRjNzk5YzEwNTI4ZDRjY2JmOTJkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjIxYzQzYTAyZDVlMjU4ODIyZTVmY2UwZmJjNTU1MWQ1MjVjNjg5ZjI2NDMyNDljYzNlZTMxMjhlMzc4NjliNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDA0YTYyNzY2MzJlOWRmYTNmN2YwZGZiMzliMTY3NjY4NjE0ZTYzMjJlMTcyNTUxNjlhN2Y3ZDEwMjlmOTQxZCJ9"
+        },
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/neo4j/service/impl/ExtNeo4jServiceImpl.java#L60-L63",
+          "version": "repo-lines-v1:sha256:c9c47419af112daf40c06cd30f56a39ea10548e2ef462a458d193b5536b7c7bf:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmIzMzZjNDJiMmY1MjA3Yjc3NWU1MGE4ZGFjZTJkNmQxNWIyNmY2MWU4Y2RhMmNhNGQ0M2ZjZTRhZTQ4NDRmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNThmNWM4YzliNmZhNzYwMjc5ZDljM2ZjM2RlNmRhNDlmMDE0YzQ2N2M2OGQ2YWFjZDRmYjMwZTQzNWM3MTVhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDVjNGY1ZjcyOTc5NGY3NGM2ZDI3MjZjMWJjNTUxYWVkZDJkY2YyZmI2NTM0YTkyYjYyYTgzZjU4ZTQwZTc3YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTgxYzYwYjVhYTBlZjU4YTRjNGRjYjEyY2E0ZjQ1N2MxZTU3MGQyOWMzNTM1Mjg0YzEwYmNiZWYwNTI1NWZmMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee456c2393a440c28cc727a9348d59e3",
+      "statement": "Nebula 实现用 graphStore.updateAttributes 按 task_id 与 entity_type 批量改 release_status，用 deleteNodeByAttributes 按 task_id 删除任务结果，因此切引擎时抽取业务代码无需改动。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/neo4j/service/impl/ExtNebulaServiceImpl.java#L285-L338",
+          "version": "repo-lines-v1:sha256:51983496c1292cfa81a7bc964987d1293caf4a16746d9588e109c2717ccdfb1c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNmEwYTliZTg3MGE0MzMwZWNjZmFkZWVjNzE3Y2I0MDk2YzJkZDhiNWI2MDE3NWQzNGNmNzE4NzQ5ODZmMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmM2I3OTA1OTY5YWE4OGRmOTI2MWY0ZjQ5OGQzM2U3NzcxZGM5NzdiYTAxZDE3MDg5YmE1NWMzMmExYTgyY2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ffc3ab7207c48d2aff7ec5eb65a4fb5",
+      "statement": "非结构化抽取的本体属性尚未接线：cover2GraphProperties 解析出模型返回的“属性”字段后直接返回空 Map，节点不会得到属性值。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/extUnstructTask/impl/ExtUnstructTaskServiceImpl.java#L1279-L1300",
+          "version": "repo-lines-v1:sha256:852e4c99ea9c5c35c20c9e316aff91548126158ca1e721610b00886b42db8ad5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0YWU0ZDVkYzQ0ZTU4MGI4OTc3OWM1NDdhYzRkYzJiZjI2YWEzMzE1MTNkMzg1MDQ4ZjQzNTBiNGMxMzMyMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhM2NmNTE5MjM1NGY3MTYxNWFjNTEwMzRiM2U5N2MyMGVkYTk5NjQzZmNhZjViYmU2ZDQxYWQ1OWJkMTIxNjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_186d4a0f71a2409f8f6b91f27227c8ac",
+      "statement": "Neo4j 实现中存在遗留标签不一致：deleteNodeAttribute 与 updateRelationship 的 Cypher 仍匹配 (n:ExtExtraction)，而实际写入的标签是 DynamicEntity:ExtStruck 或 DynamicEntity:ExtUnStruck，这两条语句命中不到节点；updateNodeAttribute 已改用 STRUCTURED 标签。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/neo4j/service/impl/ExtNeo4jServiceImpl.java#L288-L305",
+          "version": "repo-lines-v1:sha256:1103b3b40f3341abb4aa32df64730b9757e6be68d317e3fee72fdcc15c178c7a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1NTQwMWI5M2M4Y2RhMjdjNzU3NzA0ZGViNGU3MGQwYjhjZTk1YzI1MmIzMGViZTEyNDgwMTExZDNhMDYwZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjZWMyYjU3MDM1MTAwYzVkYjU1MDYwNDUzYjMzZjdmODQzMDFjODFjNjFmOTA0NGVhODYwN2JhZTAxZGU1NGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0NjNlMTI5YmYxZTRiMWY4NmU3NjlhNzY3ZjlkNDY0MTBiNDRlNGViNWY5MDAyMTViNWYxMzI3ZTcyMGU4ZjUifQ"
+        },
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/neo4j/service/impl/ExtNeo4jServiceImpl.java#L326-L360",
+          "version": "repo-lines-v1:sha256:1cf0409262efd47bc9b246ea593d723af180454127d938c92d3a90dd2e6eb870:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4YjQ4ZTZhYjZjMDIyY2VhNDljNWM1NTFiNTIzOTMwN2I3ZmRhMjdjOGE3M2JkY2YzNzk5ZWU5MWZjMTkzZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmNDYzYjg1ZTA5NTVjZTYxNzg0MTA5OWY0YzVmYTkxMTRlOWU2Yzc2ZmQwMTg3MjgxYTQyMjU2ZmJkN2EzNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjZWMyYjU3MDM1MTAwYzVkYjU1MDYwNDUzYjMzZjdmODQzMDFjODFjNjFmOTA0NGVhODYwN2JhZTAxZGU1NGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjOWU3OTE1OTVmNDNhMjU0YWE4N2NiZGNlZGQ0ODJjZTkzNDMzNDhlYmRhMWI3Y2RjZWQzZTU3ZWVlM2VmYTkifQ"
+        },
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/neo4j/service/impl/ExtNeo4jServiceImpl.java#L380-L398",
+          "version": "repo-lines-v1:sha256:cbc13cc5b1f0a522d93a7134623510abafe55cdf4eabbd2f54f91c5581706699:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNThkZjY0MDE2NjJjZjEzYjA4NTFjM2RiNWU5MTY0ZTYwM2YzOTU0OTAyM2RiMGRlYjZkYjE2ZTcwOWRlNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxOGE5ZDYxNDBhMTZhNmVhMjY0MjllYjk1YjgyZjk5OWRjOWZkODViMDBhOTAxNjExZDQ5ODA4NjQ0NzAyYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjZWMyYjU3MDM1MTAwYzVkYjU1MDYwNDUzYjMzZjdmODQzMDFjODFjNjFmOTA0NGVhODYwN2JhZTAxZGU1NGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjZWMyYjU3MDM1MTAwYzVkYjU1MDYwNDUzYjMzZjdmODQzMDFjODFjNjFmOTA0NGVhODYwN2JhZTAxZGU1NGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e0c4b5fdc224a2cbcef24fc9707a23a",
+      "statement": "抽取任务日志以 startInvoke 开任务、recordStep 追加步骤、endInvoke 收尾成功或失败；任务级记录存 ext_task_log（含状态、开始/结束时间、错误信息），步骤级存 ext_task_log_detail。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/dal/dataobject/extTaskLog/ExtTaskLogDO.java#L45-L72",
+          "version": "repo-lines-v1:sha256:42e317dcfa6479835bbcdcd13d6f2229e75449985d2131a6829e01717a8c3fb3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZmVhOGQxMDgxMzhlMmM1NGVlNzVkZjUzOGI3MTYyNGQ0MzY0MjkwNDc0ZmI0YjE5NGUyZjFhNDhhMjUwM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxYzkwNzM4NjQ4MDFmNmRlNzQyZjY3Y2M0NGYxM2QwZGIwY2U0MzE4YzkxMmYzZWY4MjMwMWVkMzk1OTgwYWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3Yzg0M2Q0OWMxMmMyNTdjYWZlZjk0YjAzNDAxZTRkOWFhZDA2ZWU2ZWIwMTI2NDMxOGRiODU2Njc3NDIyZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzYTE1YzhmMmE5ZDg3MWI2NDkyNmRiZGZlOTAzYjA1NTQ4ZTBhZjIyMzNkMzNmNTJiYmM4NTgzNzdiOGIyYTgifQ"
+        },
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/extUnstructTask/impl/ExtUnstructTaskServiceImpl.java#L1152-L1161",
+          "version": "repo-lines-v1:sha256:e3d2cf01695b44014cfbd0779047092ae4b1550a7c4ec821b40c07e9e8fa51c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNGQwMDVhOWFmMjgwNTM1YTQ5OWMwZGMwMWRkOTUxZTZjZTUzZjEwNzg0NDU0Mjg4ZDk1MjQxYjUxNWRjOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5MmJlYjNhOTFlNzkxODA3NzExOTQ4ZWM4NmQzNzkyM2EzYjMxMDI2Y2YwMzdhY2MwYmI2ZTkwY2QwYWYwMWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5NTMxMWI1OGI2OGNmOGEzZGYwMTU3MDE5ZTZlNjhkMzNiNWYxZTJmY2M3YTBiM2VkMzJmODVhMmI3YTA2ZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5YzdkZTZlNDkzYmU0MjBjYTJmMjdkOGE3MGJiMjE1Yzc3Mjc1YTJjNmQ1MTRlMzAyMTY2ZjU4OWZlZWEwNDAifQ"
+        },
+        {
+          "resource": "repo://qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/extUnstructTask/impl/ExtUnstructTaskServiceImpl.java#L445-L456",
+          "version": "repo-lines-v1:sha256:f354406742c599632cfb9699ee90b7a9046745603904f36e4f261823e11c3a0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyYjcxN2ZmODM5MzhjMjRjNDRhMzYxMDg4MWQzZjg0NDg1MzAyY2U3NTJkYTJjNDgwMGZhMDU4ZjQ2Zjc4ZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljNWU2NDgzOTc5ZWI3MzM3MDQyNDlkMzMwZDE5M2RiZTZmYmUxYmRkZWY1ZTA1YTdjMDMwMDMzMzhkM2U0ZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhOWY4NmQyOGU3ODRmOWZkMzFmYjcyZDE1ZjYwY2JjZWFhZmRkNjY5Y2JkNWI2ZGE3ODg4YTAyMzMyMWViYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExMTBmNjRjZDQ3ZTJmMmEyMzk4M2U2MmM1MTQzYzFiNmFiOWUyYmZmODlkOGJkMjlmYTAzNmNhM2IzNWMzNjMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-21T15:52:08.469Z"
+  }
+}

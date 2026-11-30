@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:04e33b59b9662abd70bbc7abec34037d19ecc606c300b230fd69f6b4a3a6fbce",
+  "claims": [
+    {
+      "id": "claim_3e0687ff393c4b9ab0460d59e0578723",
+      "statement": "qknow-framework 聚合 13 个子模块（neo4j、graph、config、common、websocket、mybatis、redis、quartz、security、generator、thirdparty、file、ai），其中 qknow-graph 依赖 qknow-neo4j，在其之上提供图存储抽象与双引擎实现。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/pom.xml#L29-L43",
+          "version": "repo-lines-v1:sha256:c655f071f285c72d349b27b65f8763104edecea3cac489f444b95820907e9125:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhYTNmMWI0YTQwMzc1ODU1MDU2YzFlMWE4NmI5MDM0NDYzMzYyZDMwMGVmZTY3MTUxNGIwYjM0YjA0MTU4MDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMWEzY2FjMWEzMmIwMGU3ZDIzZjQzOTJlYWY0ZWIwOWVjYzdhY2VjZWVhZWVhNTgzYTU5OGRmNTVmNWEyYjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxOTBiOTk2YmNlOWMzMWI3ZTM5YTVkYjg0NzdhZDU0NWUwNTcxOWQ1NTZmNTFmNzAzMmRhYmM5NGQ1ODFjNDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyZDVkZjg3Y2E3Y2VkOGJiNjgxOGU3ZTA5YmM4MTM1YWJmZDAxNTUwMGE4ZDFlZGZiYjU0YmY2NWM2ZWQ2NmIifQ"
+        },
+        {
+          "resource": "repo://qknow-framework/qknow-graph/pom.xml#L39-L47",
+          "version": "repo-lines-v1:sha256:e16fc0d1d8d59cca504746851967b8b89dc9dbf4e01a17ef4350a374f8af8e2b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjA3ZDQ3Yjk5MDQxNjBjYzI3Mjg3M2QzNjQ2NmFiNGMwNTBjM2RmMWJjOWFjMjkwMTFkYWYxMmY1NmFkMTY5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWM0MWM1NDU3MmQzMTU0ZGQ2NWUxMzYxNDA0YzU3OGYzYmM1ZTY5MThlYzAxODYxNGJmM2EzMTljZjlkYjVmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTNmNzIzZjk4YzBiNzRmZjgyMDc3OTRhNzBjMGY5N2EyNWMxN2QyYjllMGI3YjU3NzgyNDNlMzlhYTMyMzJjZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmNjYjRiOTkyNjE1ZWYzM2EyZjIzMDVmZjE0YmNlNzYxMjA0YWY3ZWFjOThkNjBkMjg4YjExNTQ0YTQ1ZjZlZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_77766316a64449e7b46c1ebe5186da6b",
+      "statement": "业务模块的 api 子模块保持轻量：qknow-module-kg-api 的依赖只有 qknow-common，用于承载跨模块 DTO 与接口契约而不引入 Web、MyBatis、Security 运行时依赖。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kg/qknow-module-kg-api/pom.xml#L36-L42",
+          "version": "repo-lines-v1:sha256:723cf82e826de4837a96f3bcf1ff65915de20b53593ab6b95e8a50edf77dd0fb:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNlOGRmM2MwNWY4NTNkYTZmMGZlZDU3NWVmYzY5YzhmN2E5NDE3Y2JlYTMyMWM4NjU3ZGY1YThjN2VlZGQ3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJmYTg5NzY0YjU3YmFjN2QwODgwOTVmYWI1N2Y2ZjYwYWIwZDAzZDBkNjc3NWFjZTMxZjE1ZGI2MTRmZmNjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWExZjQzMjM5MmZjYzI2ODBkZTBlNTcwOTU1NzdkZjFiNzRiZWZlYzMxZDAwNzYxMWQwNGQ3MjdjODg5ODZlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODE3MWI5NjFkZjAyNjY4OTAxMzhiNDdmMGIzNzE5NTY2YzgxYjk3ZGZkMTE4YzE3MjBkMzNmOTE5YTI2NjI3MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe839f6f9eae4344bec9eb9189e27072",
+      "statement": "业务模块的 biz 子模块依赖 framework 组件（qknow-config、qknow-websocket、qknow-security、qknow-mybatis、qknow-redis 等）、本模块 api，以及其它业务模块的 api（如 app-api、ext-api、dm-api），跨模块协作面向 api 而非对方 biz。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kg/qknow-module-kg-biz/pom.xml#L119-L137",
+          "version": "repo-lines-v1:sha256:c68439d17883fdcee45959fc3a6162ffbcef790aa28495baa37d2b2dd7f4ccd3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzMGZhMzY2Y2I4OTllODlkYjkyNTM5YWRlNzFhZGFmODg3ZjJmMGY0Yjc4NjAyZWE5ZmVhYTJkNmE3NWE5YTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxNWU3NmRjNzEwODgzYmVlMDYwYjFhZDZiNTllYWQ5NDhmNDJiZmRiN2VhNWI4ZGI1ZDMwZDM1ZWEwZDBkYjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0OGNmY2ViNDVkM2Y3YjI0NTEyN2M2YTE3OWQ1N2JkMTJiZTlhODBkMTViMzY2ZTcwNTFmZmJjZDNjZDY2ZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0ZDJhYzE4YjAzZWFjMjk1ZDBhNmExZDkwZmE3Y2NhNDhlZjI3N2RlNDI2YjhmNTZlMGFjOTMwOWMxNDk1YjUifQ"
+        },
+        {
+          "resource": "repo://qknow-module-kg/qknow-module-kg-biz/pom.xml#L36-L78",
+          "version": "repo-lines-v1:sha256:85ea0caa92c533219bb419b6a2f31ebff48fc5b13bf955c0108fb2af5946a847:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjZThkZjNjMDVmODUzZGE2ZjBmZWQ1NzVlZmM2OWM4ZjdhOTQxN2NiZWEzMjFjODY1N2RmNWE4YzdlZWRkNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhN2E3OTM1YmRhZmIxODhlYWJjMWVlNGIzZWUxZjViYmFmNWVjNWY5OTJkZWQwYzZmOGM4YjU4ZWMwMzkzZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhMWY0MzIzOTJmY2MyNjgwZGUwZTU3MDk1NTc3ZGYxYjc0YmVmZWMzMWQwMDc2MTFkMDRkNzI3Yzg4OTg2ZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhOGFkMjQyZmMxNWRlZmU1YTY5NTVhMWJhZjA2YzhiZGMyMDljYzQ1N2VkZjQ4ZTcwODEyZWI3ZThhNGQwZmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_113299feb5c04150a7dd3d2e724b9aef",
+      "statement": "跨模块契约的落地模式是：接口 IKmcApiService 定义在 qknow-module-kmc-api 的 api.service 包并返回 api 包内 DTO，实现 KmcApiServiceImpl 放在 biz 的 api 包并通过 @Service 注册。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-api/src/main/java/tech/qiantong/qknow/module/kmc/api/service/IKmcApiService.java#L30-L37",
+          "version": "repo-lines-v1:sha256:07377f075f61554d9118356c7d1e4d52a04e085243e86329e465ff98fdd5439a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE2MTBmZmI0MTBhZmQwOGJjMzA2OThiZTMyMzlkNjE4YzE3YjM1MjQ3NGQ4NjY3NmZjMzUzNzk4MTQ2NjFhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTAwN2FmZmU5MWZiYThjY2UyNDY1NWJmYTJkMmU5YWY4NDVlMGMzMWQxNjdiYjA1NDQ3MDE2ZWNhY2VhOTljNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDcwNzhiMjY5NTdjOGEzODRhNWFmMzQ1NDhlMjE1MjU1NmMyMjE4YjU0ODQ0MzEwZDNkZThiYTgxNTgyZTBkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTAxNzkzZDZjNjJkNTE5YThlMjMxYzhmOGU4Y2M4NTg0MWFhNWE1YTg1YjY4MmE4MjgxMWUyM2RkNTJiZWYxYSJ9"
+        },
+        {
+          "resource": "repo://qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/api/KmcApiServiceImpl.java#L57-L59",
+          "version": "repo-lines-v1:sha256:3ef15dfb3026daf8d1c8cb773ccb5cb4cb1af4672519f101dc5fe538347e44f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmIzMzZjNDJiMmY1MjA3Yjc3NWU1MGE4ZGFjZTJkNmQxNWIyNmY2MWU4Y2RhMmNhNGQ0M2ZjZTRhZTQ4NDRmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGYwNzJjM2E1ODdiM2FlY2Y5OTE2ODc1OTRlMTA5Y2Q2YjdlMTMxMjE1YjEyMmQ5ZjliMDk3MjZiMWRkYTAwYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2Y5NTUzNTNmMmY0MmYyMzJlNDkzYWEyMTBlZWYyMDY0ZTRjY2ZjY2M0NGViOGU1ZjE1YTExOTRjZGQwNmI2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTE4ZWFiZmRlOWZiNjQyOGQ0YzI3ODQzOTkwZDcwNWJhYTY4ZmMxYzVhY2IxZmU5NzUxOTFiZGIzNmNiZmM4ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5aa71ae19b1a45f784f8a65a28845d1a",
+      "statement": "业务实现按 controller/admin/<域>（含 vo）、service/<域>（含 impl）、dal/dataobject、dal/mapper、convert、enums 分包，KG 模块的知识分类功能即为该结构的完整样例。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kg/qknow-module-kg-biz/src/main/java/tech/qiantong/qknow/module/kg/controller/admin/knowledge/KgKnowledgeCategoryController.java#L57-L60",
+          "version": "repo-lines-v1:sha256:1032bbbbd96f338c8d665acce16954bb1b6c47b9b843d117faf397a98f359a44:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODAyYjVmMmRmYTY5MzkwNjE4ZjY2YWRiNmI3OTZjMzQ2NjIzMjFjNzdiNDBmMDNkYWJlNTBiZTIxODdmZTdlOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWUwNzY3MDg4ZmExOWIxNzg1Y2JjNjVkNDBiYjI2NWNkN2ExNzE0ODkxYzBmOTliYWQ0NDk2N2E3M2NiNjA2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjUwZTQwMGMyYzFhOTMyMzQwZTVhNTFkOWU5NjhhMjgyMzY1NjIwNzBlYWUwM2IyYzA1ZjBhMzc0MWIzYmQ4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTYxYzU3MjcxYmEyNzczMWQ0NDQyMjUzOGE2NThkNGQzNjUxZDYyZDFjODYwZjdmYzJlODA4MmRhYmZjNzQwMiJ9"
+        },
+        {
+          "resource": "repo://qknow-module-kg/qknow-module-kg-biz/src/main/java/tech/qiantong/qknow/module/kg/convert/knowledge/KgKnowledgeCategoryConvert.java#L30-L35",
+          "version": "repo-lines-v1:sha256:d8fc72452095e6b072892f0e3c763a8d607936e5ac452404bbe8eec9cd7f6e40:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjcyMDk3MzVkMjNmYjMxY2M0MTVhNjAzOGYyNmE1ZGNhOWE5NGVhNjdiZDQxZWI3MjYyNjcwYmRjNjA1ZWJlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhmZjQyNWViNzBjZWU2NDMzY2QzOTI3NTNjYmE2YmVmZjcyMmI1NzA0MjAxOTM1OWViNDc4MDhlYzkyM2E1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDM2ZTM4YTE0ODI4NzliMTZkNmY0OTk2ZjU3OWM2MDAyOGU2ZGQ3ODk4YmFhMThkNDZkZWRmZTZkMGM3OWQ0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDA0OTljYTg2OTM3M2U5ODU3YWFlM2YyMDc5NjFmYjIwNDFmNmQ2Mzk4ZWY5NjA1Y2VlNDhmOWQ4NGFmYWNlMSJ9"
+        },
+        {
+          "resource": "repo://qknow-module-kg/qknow-module-kg-biz/src/main/java/tech/qiantong/qknow/module/kg/dal/mapper/knowledge/KgKnowledgeCategoryMapper.java#L40-L58",
+          "version": "repo-lines-v1:sha256:5f029891084c0a6a620045c03cb2226c461588c547d82d64e32588f81e4c204f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkYmMzYzkzNTRmODQ0ZTc3ZjJjNTk4OTIyNDExMThjOGE3MjIyOTU4YWRiYTAxYjY5N2NiYWZkODYwM2Y2MGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkYjQzOTQ4OTA5ZWMxN2Y4ZmYyMTE2ZDc1YzI3ZTUyZDYwZjgyOTNmODZlZjgyM2FhMDg2MWZjMThiN2E4YjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwYmZiMTZkOGIxYzQxODFjYTNhNjI0MjI0MTk2N2E5MmEzMjkyZWY2ZjdkM2Q2YzBlYTE5M2JkZjFiNTcxZWYifQ"
+        },
+        {
+          "resource": "repo://qknow-module-kg/qknow-module-kg-biz/src/main/java/tech/qiantong/qknow/module/kg/service/knowledge/impl/KgKnowledgeCategoryServiceImpl.java#L51-L53",
+          "version": "repo-lines-v1:sha256:7e3c1886497e2a1b1835c5d6cb0ee3eba4d6a10ca1805ac9237fec852b051f39:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmIzMzZjNDJiMmY1MjA3Yjc3NWU1MGE4ZGFjZTJkNmQxNWIyNmY2MWU4Y2RhMmNhNGQ0M2ZjZTRhZTQ4NDRmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzUwOTA2MDk0MGFiNWVkNWVlZGU0OWZhOWFlZDg4YmMzMDM1N2ZmMWI4OWQxYWU1MDgxNzcxNGE5ZmIxN2E1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTM5Y2ZkNGVkMWViZDQyYmFlMGI3OTE5ODZlNThkMGRkZjcwNTdlOWRmNDQ3OGI4MTUyZmQ5YTkzZDY0NmNiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjA2ZmMyYjRiYzZjZWRjNjAwYzRjNTc5MDdjZjEyOWE1YjMxNTIxMjkxZmQxNzRlYjRiNjgyZGRiYjczMzljNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd34bb4be2f14d098ea2619f72bcc39b",
+      "statement": "Mapper 继承 BaseMapperX，分页查询以 default 方法实现，使用 LambdaQueryWrapperX 的 eqIfPresent/likeIfPresent 按需拼接条件，并把排序字段白名单传入 orderBy 以防止 SQL 注入。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kg/qknow-module-kg-biz/src/main/java/tech/qiantong/qknow/module/kg/dal/mapper/knowledge/KgKnowledgeCategoryMapper.java#L40-L58",
+          "version": "repo-lines-v1:sha256:5f029891084c0a6a620045c03cb2226c461588c547d82d64e32588f81e4c204f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkYmMzYzkzNTRmODQ0ZTc3ZjJjNTk4OTIyNDExMThjOGE3MjIyOTU4YWRiYTAxYjY5N2NiYWZkODYwM2Y2MGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkYjQzOTQ4OTA5ZWMxN2Y4ZmYyMTE2ZDc1YzI3ZTUyZDYwZjgyOTNmODZlZjgyM2FhMDg2MWZjMThiN2E4YjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwYmZiMTZkOGIxYzQxODFjYTNhNjI0MjI0MTk2N2E5MmEzMjkyZWY2ZjdkM2Q2YzBlYTE5M2JkZjFiNTcxZWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_12c45fc295084622b90c43833d05c0e8",
+      "statement": "持久化实体使用 @TableName 绑定表名、继承 BaseEntity 获得审计字段、以 @TableId(type = IdType.AUTO) 声明自增主键。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kg/qknow-module-kg-biz/src/main/java/tech/qiantong/qknow/module/kg/dal/dataobject/knowledge/KgKnowledgeCategoryDO.java#L36-L49",
+          "version": "repo-lines-v1:sha256:9dba9fea5f7ff3c1c96cdbdea0b67c4f074e9808fb0bf49d55c48adc6ba55a22:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4NDIzNGQwZGNiZDMzYjNjZWZhZmQ5NjJlMTU0ZmMwZDdlNjNiODhmYmNjMDU2ZWFlN2M5ZmNiNTUwMGI2NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZmVhOGQxMDgxMzhlMmM1NGVlNzVkZjUzOGI3MTYyNGQ0MzY0MjkwNDc0ZmI0YjE5NGUyZjFhNDhhMjUwM2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiNmMwYzA5Yjc2OTRmOWIzZTcxYWE3NGIzMzQ3N2ZmNTE5Mjc0N2FlYzU4NzM4NmI2MjE2MTJkNjhmNmE0ZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiYjkzODA4MWRjZTExYzg0MzE5YzNlNWE4MzhmMzUwNjg5YmIzNTNiNmQxMDRlNGMzMmNiN2ZhN2E0MzYxYzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ea8d9237bf5d44399526fc444754f6f6",
+      "statement": "MyBatis-Plus 全局约定为：typeAliasesPackage 扫描 **.dataobject 与 **.domain，mapperLocations 为 classpath*:mapper/**/*Mapper.xml，主键 idType 为 AUTO，逻辑删除字段为 delFlag（1 已删 / 0 未删）。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-server/src/main/resources/application.yml#L140-L155",
+          "version": "repo-lines-v1:sha256:5021384284db938e5a4d9c0b52a0911ca4cf874808d8d125d6ff95e93ef33850:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3MDZkOWJhODA0ZDNjZWQ5Mzc2YzJhNmYwOTA0YzNmZDJkMTA1ZDI4ZDI0YzAyNGM1ZWViZTU5ZTVhOTVlMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyNDRkN2M0YmRiM2RkYTA1NzMxYzBhNDBkY2YxYTZkMzYyNjZmMDY0M2JmYjk3OGQ0YzIxZjIxZjAyZTQ0M2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhYjQ2MDIxY2IyOGFkZTI5NDNkNmNkNjA4NWViMGM3M2IzMjZjMTkxYTc0YWJmOTgzOWU5NzkzZWI5ZjM4YzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwZGFjNjg5ZDNiZjIyNWUwN2FiOTM1YTBhNGU4ZDhjNzMxOTNhMDIxN2VkNDgwZTdlN2NiZDEwYzFlNzEzYWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_69f4f6182a2548f390e67b70df93ad76",
+      "statement": "Service 实现统一继承 MyBatis-Plus 的 ServiceImpl<Mapper, DO>，并在类上标注 @Service 与 @Transactional(rollbackFor = Exception.class)。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kg/qknow-module-kg-biz/src/main/java/tech/qiantong/qknow/module/kg/service/knowledge/impl/KgKnowledgeCategoryServiceImpl.java#L51-L53",
+          "version": "repo-lines-v1:sha256:7e3c1886497e2a1b1835c5d6cb0ee3eba4d6a10ca1805ac9237fec852b051f39:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmIzMzZjNDJiMmY1MjA3Yjc3NWU1MGE4ZGFjZTJkNmQxNWIyNmY2MWU4Y2RhMmNhNGQ0M2ZjZTRhZTQ4NDRmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzUwOTA2MDk0MGFiNWVkNWVlZGU0OWZhOWFlZDg4YmMzMDM1N2ZmMWI4OWQxYWU1MDgxNzcxNGE5ZmIxN2E1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTM5Y2ZkNGVkMWViZDQyYmFlMGI3OTE5ODZlNThkMGRkZjcwNTdlOWRmNDQ3OGI4MTUyZmQ5YTkzZDY0NmNiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjA2ZmMyYjRiYzZjZWRjNjAwYzRjNTc5MDdjZjEyOWE1YjMxNTIxMjkxZmQxNzRlYjRiNjgyZGRiYjczMzljNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_77dcf830d46a44b1b075a69c18448f99",
+      "statement": "Controller 继承 BaseController，使用 @PreAuthorize(\"@ss.hasPermi(...)\") 声明细粒度权限点、@Log(businessType = ...) 记录操作日志，并以 CommonResult/AjaxResult 包装响应。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-kg/qknow-module-kg-biz/src/main/java/tech/qiantong/qknow/module/kg/controller/admin/knowledge/KgKnowledgeCategoryController.java#L103-L112",
+          "version": "repo-lines-v1:sha256:1260d3584749520abf3ac477a57587db5c4893265c3144b27053891b5d8093ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4OWY4NzY1ZGI4MjYwYmRjMTEyMDk3MWZmNDQ3MmQzZTBhNWU4MTI0MTc1YjkwN2M2MjgwMGZmNzExMzk0MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyMDk1OTBiZTYzNzQ1ZTlhNGI3YjQzYThjNjNhM2JiYTcxMGI4NmI1YjMzM2RjZGE1NDY3ZGU4MWY3MzVmYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlODA2NjNlZGI4MzhhOThmNDQzYzE4MTY1ZDQ2NjU4MDQzM2YyYWI2MmNjZDg2NGJiOWY3YWU1NGNmOTJlOGMifQ"
+        },
+        {
+          "resource": "repo://qknow-module-kg/qknow-module-kg-biz/src/main/java/tech/qiantong/qknow/module/kg/controller/admin/knowledge/KgKnowledgeCategoryController.java#L57-L60",
+          "version": "repo-lines-v1:sha256:1032bbbbd96f338c8d665acce16954bb1b6c47b9b843d117faf397a98f359a44:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODAyYjVmMmRmYTY5MzkwNjE4ZjY2YWRiNmI3OTZjMzQ2NjIzMjFjNzdiNDBmMDNkYWJlNTBiZTIxODdmZTdlOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWUwNzY3MDg4ZmExOWIxNzg1Y2JjNjVkNDBiYjI2NWNkN2ExNzE0ODkxYzBmOTliYWQ0NDk2N2E3M2NiNjA2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjUwZTQwMGMyYzFhOTMyMzQwZTVhNTFkOWU5NjhhMjgyMzY1NjIwNzBlYWUwM2IyYzA1ZjBhMzc0MWIzYmQ4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTYxYzU3MjcxYmEyNzczMWQ0NDQyMjUzOGE2NThkNGQzNjUxZDYyZDFjODYwZjdmYzJlODA4MmRhYmZjNzQwMiJ9"
+        },
+        {
+          "resource": "repo://qknow-module-kg/qknow-module-kg-biz/src/main/java/tech/qiantong/qknow/module/kg/controller/admin/knowledge/KgKnowledgeCategoryController.java#L64-L75",
+          "version": "repo-lines-v1:sha256:420c54f0590726075388e8427196d0929b8849490c6b6b66a67931c6fe6a3975:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4M2M2ODYzZmFhY2Q2YjFiYzcwMTgxMWIwMTM0OGNjNjVlYzAzNjVjYjBiYzdhNjE2YjhlM2NkMDdjNDBlNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiY2UxOTMyNGFlYzFiNThiOTU4OGE2MGFhYjgxMjQ3OGVlYTliMGUwYmY1YzQzMTRhYzY5NDcyZWVlNGU0MTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2MWM1NzI3MWJhMjc3MzFkNDQ0MjI1MzhhNjU4ZDRkMzY1MWQ2MmQxYzg2MGY3ZmMyZTgwODJkYWJmYzc0MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiNzE2ZTRkOTIzNjM1Y2ZmYzZlOGQ1OTc3N2Y3NGQ1MzA1OTRlN2Q2NTE0YzFjMmRlN2Y4YmM2NzYxZTM2YjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0f515c48ea24e22b332ae3db3cdcc89",
+      "statement": "framework 的 qknow-security 依赖 qknow-module-system-api，属于框架层反向依赖业务 api 的例外，使安全组件可以直接使用 ISysRoleService 等系统权限模型。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-framework/qknow-security/pom.xml#L82-L88",
+          "version": "repo-lines-v1:sha256:37dbd3736b155f4d0aaef9e97617f69cfbac77dd5431acf639cde8a3afcae368:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjllNTdjNjMwNGEzM2I5N2IyYzcxMmM0YTljZDAwZjFjMzY2NmU0MWY1ZjM3MGE2OTMyZTczZmNlZDYwZmM2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJmYTg5NzY0YjU3YmFjN2QwODgwOTVmYWI1N2Y2ZjYwYWIwZDAzZDBkNjc3NWFjZTMxZjE1ZGI2MTRmZmNjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmEzY2Y1MTkyMzU0ZjcxNjE1YWM1MTAzNGIzZTk3YzIwZWRhOTk2NDNmY2FmNWJiZTZkNDFhZDU5YmQxMjE2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODE3MWI5NjFkZjAyNjY4OTAxMzhiNDdmMGIzNzE5NTY2YzgxYjk3ZGZkMTE4YzE3MjBkMzNmOTE5YTI2NjI3MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_389421a5a7a4400481e978439c589348",
+      "statement": "qknow-module-app-api 以 compile 作用域依赖 qknow-module-app-biz，构成 api→biz 的反向依赖例外。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-app/qknow-module-app-api/pom.xml#L48-L55",
+          "version": "repo-lines-v1:sha256:34fbe7d27d285dca0d962d2c64bc1057e7f93cdbf44c01fe73e421e2912b55c2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzMwZmEzNjZjYjg5OWU4OWRiOTI1MzlhZGU3MWFkYWY4ODdmMmYwZjRiNzg2MDJlYTlmZWFhMmQ2YTc1YTlhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJmYTg5NzY0YjU3YmFjN2QwODgwOTVmYWI1N2Y2ZjYwYWIwZDAzZDBkNjc3NWFjZTMxZjE1ZGI2MTRmZmNjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWU2NzQ5NzJjOTFmYmM2MWQ0MDk5NjFjNTE4NmRkNzEyNDYxM2QxMWExYzIzMzI1YTM0ZTA4M2M0MDVjNTlmNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODE3MWI5NjFkZjAyNjY4OTAxMzhiNDdmMGIzNzE5NTY2YzgxYjk3ZGZkMTE4YzE3MjBkMzNmOTE5YTI2NjI3MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7e9445aa42714ca99da8356c83e05610",
+      "statement": "qknow-module-system-api 的契约面比其它模块更宽，除 DTO/Service 接口外还直接包含 mapper 包（如 SysRoleMapper），因为权限模型被 framework 的安全组件复用。",
+      "evidence": [
+        {
+          "resource": "repo://qknow-module-system/qknow-module-system-api/src/main/java/tech/qiantong/qknow/module/system/mapper/SysRoleMapper.java#L19-L29",
+          "version": "repo-lines-v1:sha256:61c7efc4a71958cc21bafe6d88c5058b7308edf49e17566ca7368651d4d44b1e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyYjViMTA1Mjc4MzNiZDg5ODhiZjIzOTc1NjI2ODVhYTY1ZmNiZTBhM2NlYjFmY2E5ZGFjOGNhMjBiYTk2NTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlMjcwNDViZDliY2I1YmJlNWI2Y2UzNzQxYzVjMGNlNjRkNzExN2U4ZTZmZDE3NDU0ZGFjMjA2ZWE1ODc4YmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlMTRkNjQxYTc0MTgzOTI0YmFhYWE4OTIyZmMyMzkwZjI5OTVhNDNiZjZlZjVhZDAxZjgwNjQ4YjRlNzk3MGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzYWMyZDU0YWFkMmMyYWQ4Y2FjNmNkZTBlOTJkNTdkMTlmMzMxYWM4Y2IzMmY4NjVlZGQwYTk1NDliOGY0NGQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-21T15:52:08.469Z"
+  }
+}

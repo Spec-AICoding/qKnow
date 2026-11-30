@@ -1,0 +1,18 @@
+{
+  // 工作区推荐扩展：clone 本仓库打开时，VS Code/Qoder 会提示一键安装
+  "recommendations": [
+    "vscjava.vscode-java-pack",    // Java 全家桶（含 redhat.java 语言支持）
+    "vmware.vscode-spring-boot",   // Spring Boot 仪表/智能补全
+    "springcommunity.spring-initializr", // 快速生成 Spring 起步依赖
+    "esbenp.prettier-vscode",      // 前端格式化（配合 settings.json 的 formatOnSave）
+    "dbaeumer.vscode-eslint",      // 前端 lint（eslint.config.js）
+    "vue.volar",                   // Vue3 语言支持（qknow-ui）
+    "humao.rest-client",           // http-demo/*.http 接口调试
+    "ms-enterprise.vscode-todo-highlight", // 高亮 TODO（配合 todo-tree）
+    "redhat.vscode-xml",           // pom.xml / mapper xml 支持
+    "redhat.vscode-yaml"           // application.yml / devcontainer 等 YAML
+  ],
+
+  // 已下架或不推荐使用的扩展，提示队友别装
+  "unpublishedExtensions": []
+}
