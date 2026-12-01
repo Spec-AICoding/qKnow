@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "dd45de9d-3135-4690-9596-d8c758c3a5c1",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/Users/wangpanfeng/work/workspace/project/share/qKnow/.archify/sequence-kg-query-20261119-104013/candidate.json",
+  "output": "/Users/wangpanfeng/work/workspace/project/share/qKnow/.archify/sequence-kg-query-20261119-104013/qknow-kg-query-sequence.html",
+  "specification": {
+    "sha256": "0439a7333450374f20459a4a6c7dd4ce674cdb769f26163b822f7f8037c6e2cf",
+    "bytes": 6071
+  },
+  "artifact": {
+    "sha256": "3adc8bc187310c96fd7a36a71bc4aaf7cc2b10c97614849a6202692c80e44be6",
+    "bytes": 818995
+  }
+}

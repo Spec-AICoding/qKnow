@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e8f179de-f3d2-49f9-ba3d-6b1e5845edab",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/wangpanfeng/work/workspace/project/share/qKnow/.archify/architecture-product-features-20261119-104850/candidate.json",
+  "output": "/Users/wangpanfeng/work/workspace/project/share/qKnow/.archify/architecture-product-features-20261119-104850/qknow-product-features.html",
+  "specification": {
+    "sha256": "1a8734d3ac51a5e933194d03deef6abaaaa26fb0d9ad5eb95f366efd280d7c53",
+    "bytes": 9103
+  },
+  "artifact": {
+    "sha256": "81c55798c02ad0d3ba9dd10dd132c59bd20f00576f12b0e692db184bf2143add",
+    "bytes": 839709
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f26ec97e-50fc-4305-b742-aa880ce018eb",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/wangpanfeng/work/workspace/project/share/qKnow/.archify/architecture-qknow-tech-20261119-102120/candidate.json",
+  "output": "/Users/wangpanfeng/work/workspace/project/share/qKnow/.archify/architecture-qknow-tech-20261119-102120/qknow-tech-architecture.html",
+  "specification": {
+    "sha256": "8db6bec5230f60987f2a8a126b3189352c7cfd938830a174ea68fae26fc788f8",
+    "bytes": 8976
+  },
+  "artifact": {
+    "sha256": "a6319c3fee7642344179d4928012ccf3c537260edf6cd94d58f5476ab6cb62b9",
+    "bytes": 837315
+  }
+}

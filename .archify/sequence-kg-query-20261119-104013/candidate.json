@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "qKnow 知识图谱查询时序图（GET /app/graph/getGraph）",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": ".archify/sequence-kg-query-20261119-104013/qknow-kg-query-sequence.html",
+    "repository": {
+      "url": "git@github.com:Spec-AICoding/qKnow.git",
+      "revision": "cb59274b3a89ce2087fc6b978685e6c2aab3c336",
+      "link_mode": "local-only"
+    }
+  },
+  "participants": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "用户",
+      "sublabel": "浏览器"
+    },
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "qknow-ui 前端",
+      "sublabel": "Vite :80 代理",
+      "sources": [
+        {
+          "path": "qknow-ui/vite.config.js",
+          "line": 59,
+          "end_line": 68
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "type": "security",
+      "label": "JWT 过滤器",
+      "sublabel": "OncePerRequestFilter",
+      "sources": [
+        {
+          "path": "qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/filter/JwtAuthenticationTokenFilter.java",
+          "line": 42,
+          "end_line": 48
+        }
+      ]
+    },
+    {
+      "id": "controller",
+      "type": "backend",
+      "label": "AppGraphController",
+      "sublabel": "/app/graph",
+      "sources": [
+        {
+          "path": "qknow-module-app/qknow-module-app-biz/src/main/java/tech/qiantong/qknow/module/app/controller/admin/appGraph/AppGraphController.java",
+          "line": 47,
+          "end_line": 47
+        },
+        {
+          "path": "qknow-module-app/qknow-module-app-biz/src/main/java/tech/qiantong/qknow/module/app/controller/admin/appGraph/AppGraphController.java",
+          "line": 59,
+          "end_line": 61
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "type": "backend",
+      "label": "AppGraphService",
+      "sublabel": "图谱查询服务",
+      "sources": [
+        {
+          "path": "qknow-module-app/qknow-module-app-biz/src/main/java/tech/qiantong/qknow/module/app/service/appGraph/AppGraphService.java",
+          "line": 34,
+          "end_line": 34
+        }
+      ]
+    },
+    {
+      "id": "nebula",
+      "type": "database",
+      "label": "NebulaGraph 3.8",
+      "sublabel": "Space=qknow_dev :9669"
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 288,
+      "label": "请求与认证"
+    },
+    {
+      "from": 292,
+      "to": 435,
+      "label": "图谱查询（engine=nebula 生效链）"
+    },
+    {
+      "from": 444,
+      "to": 540,
+      "label": "结果返回"
+    }
+  ],
+  "messages": [
+    {
+      "id": "open",
+      "from": "user",
+      "to": "ui",
+      "y": 160,
+      "label": "打开知识图谱页",
+      "variant": "default"
+    },
+    {
+      "id": "req",
+      "from": "ui",
+      "to": "controller",
+      "y": 188,
+      "label": "GET /app/graph/getGraph（/dev-api → :8099）",
+      "variant": "emphasis"
+    },
+    {
+      "id": "filter",
+      "from": "controller",
+      "to": "security",
+      "y": 216,
+      "label": "进入过滤器链",
+      "variant": "security",
+      "note": "过滤器内部：解析 token → TokenService 校验 → 放行"
+    },
+    {
+      "id": "claims",
+      "from": "security",
+      "to": "controller",
+      "y": 280,
+      "label": "JWT 校验通过，注入认证上下文",
+      "variant": "return"
+    },
+    {
+      "id": "svc",
+      "from": "controller",
+      "to": "service",
+      "y": 308,
+      "label": "appGraphService.getGraph(appGraphVO)",
+      "variant": "default"
+    },
+    {
+      "id": "query",
+      "from": "service",
+      "to": "nebula",
+      "y": 345,
+      "label": "nGQL 查询 · SessionPool :9669",
+      "variant": "emphasis",
+      "note": "经 GraphStore SPI 门面路由：graph.engine=nebula 时由 NebulaGraphStore 执行；实现类 AppGraphNebulaServiceImpl 与 qknow-graph 模块尚未入库，暂无行号证据"
+    },
+    {
+      "id": "rows",
+      "from": "nebula",
+      "to": "service",
+      "y": 452,
+      "label": "DynamicEntity 结果集",
+      "variant": "return"
+    },
+    {
+      "id": "map",
+      "from": "service",
+      "to": "controller",
+      "y": 480,
+      "label": "Map{entities, relationships}",
+      "variant": "return"
+    },
+    {
+      "id": "resp",
+      "from": "controller",
+      "to": "ui",
+      "y": 508,
+      "label": "CommonResult 200 JSON",
+      "variant": "return"
+    },
+    {
+      "id": "render",
+      "from": "ui",
+      "to": "user",
+      "y": 536,
+      "label": "渲染图谱视图",
+      "variant": "return"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "ui",
+      "from": 164,
+      "to": 540,
+      "type": "frontend"
+    },
+    {
+      "participant": "security",
+      "from": 216,
+      "to": 284,
+      "type": "security"
+    },
+    {
+      "participant": "controller",
+      "from": 188,
+      "to": 512,
+      "type": "backend"
+    },
+    {
+      "participant": "service",
+      "from": 308,
+      "to": 484,
+      "type": "backend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "链路要点",
+      "items": [
+        "/app/graph/** 端点全部经过 JWT 过滤器链",
+        "getGraph 返回 Map{entities, relationships} 图谱数据",
+        "前端经 Vite /dev-api 代理访问 :8099，无跨域直连"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "双引擎路由",
+      "items": [
+        "AppGraphService 同一接口按 graph.engine 装配不同实现",
+        "engine=nebula → NebulaGraphStore（当前生效）；缺省 neo4j",
+        "查询经 GraphStore 门面下推 nGQL/Cypher"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "证据边界",
+      "items": [
+        "Controller/Service 接口/过滤器/前端代理四层行号证据完整（HEAD）",
+        "AppGraphNebulaServiceImpl 与 qknow-graph 模块未提交，行号证据暂缺",
+        "AppGraphServiceImpl 工作区有未提交修改，引用以 HEAD 版本为准"
+      ]
+    }
+  ]
+}

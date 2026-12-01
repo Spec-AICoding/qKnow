@@ -1,0 +1,420 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "qKnow 技术架构",
+    "locale": "zh-CN",
+    "output": ".archify/architecture-qknow-tech-20261119-095627/qknow-tech-architecture.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "git@github.com:Spec-AICoding/qKnow.git",
+      "revision": "cb59274b3a89ce2087fc6b978685e6c2aab3c336",
+      "link_mode": "local-only"
+    }
+  },
+  "components": [
+    {
+      "id": "users",
+      "type": "external",
+      "label": "用户",
+      "sublabel": "浏览器",
+      "pos": [
+        70,
+        40
+      ],
+      "size": [
+        130,
+        56
+      ]
+    },
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "qknow-ui 前端",
+      "sublabel": "Vue3 + Vite :80",
+      "pos": [
+        70,
+        150
+      ],
+      "size": [
+        150,
+        60
+      ],
+      "sources": [
+        {
+          "path": "qknow-ui/vite.config.js",
+          "line": 59,
+          "end_line": 68
+        }
+      ]
+    },
+    {
+      "id": "server",
+      "type": "backend",
+      "label": "qknow-server 后端",
+      "sublabel": "Spring Boot 3.5 :8099",
+      "pos": [
+        70,
+        270
+      ],
+      "size": [
+        160,
+        64
+      ],
+      "sources": [
+        {
+          "path": "qknow-server/src/main/java/tech/qiantong/qknow/server/QKnowApplication.java",
+          "line": 40,
+          "end_line": 50
+        },
+        {
+          "path": "qknow-server/src/main/resources/application.yml",
+          "line": 33,
+          "end_line": 38
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "type": "security",
+      "label": "Spring Security",
+      "sublabel": "JWT 令牌过滤",
+      "pos": [
+        70,
+        400
+      ],
+      "size": [
+        160,
+        60
+      ],
+      "sources": [
+        {
+          "path": "qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/filter/JwtAuthenticationTokenFilter.java",
+          "line": 42,
+          "end_line": 48
+        },
+        {
+          "path": "qknow-framework/qknow-security/src/main/java/tech/qiantong/qknow/security/config/SecurityConfig.java",
+          "line": 115,
+          "end_line": 121
+        }
+      ]
+    },
+    {
+      "id": "modules",
+      "type": "backend",
+      "label": "业务模块 ×8",
+      "sublabel": "kg·kb·kmc·ext·dm·ai·app·system",
+      "pos": [
+        70,
+        530
+      ],
+      "size": [
+        190,
+        72
+      ],
+      "sources": [
+        {
+          "path": "pom.xml",
+          "line": 219,
+          "end_line": 230
+        }
+      ]
+    },
+    {
+      "id": "graph-spi",
+      "type": "backend",
+      "label": "qknow-graph 图存储 SPI",
+      "sublabel": "GraphStore 契约",
+      "pos": [
+        120,
+        680
+      ],
+      "size": [
+        170,
+        64
+      ]
+    },
+    {
+      "id": "neo4j-store",
+      "type": "backend",
+      "label": "Neo4jGraphStore",
+      "sublabel": "适配实现（缺省）",
+      "pos": [
+        55,
+        810
+      ],
+      "size": [
+        150,
+        60
+      ]
+    },
+    {
+      "id": "nebula-store",
+      "type": "backend",
+      "label": "NebulaGraphStore",
+      "sublabel": "SessionPool + 自检",
+      "pos": [
+        218,
+        810
+      ],
+      "size": [
+        150,
+        60
+      ]
+    },
+    {
+      "id": "redis",
+      "type": "database",
+      "label": "Redis",
+      "sublabel": "缓存 / 登录令牌",
+      "pos": [
+        420,
+        270
+      ],
+      "size": [
+        150,
+        60
+      ],
+      "sources": [
+        {
+          "path": "qknow-server/src/main/resources/application.yml",
+          "line": 82,
+          "end_line": 88
+        }
+      ]
+    },
+    {
+      "id": "mysql",
+      "type": "database",
+      "label": "MySQL 5.7",
+      "sublabel": "业务主库",
+      "pos": [
+        420,
+        530
+      ],
+      "size": [
+        150,
+        60
+      ],
+      "sources": [
+        {
+          "path": "qknow-server/src/main/resources/application-dev.yml",
+          "line": 106,
+          "end_line": 113
+        }
+      ]
+    },
+    {
+      "id": "deepke",
+      "type": "external",
+      "label": "DeepKE 抽取",
+      "sublabel": "bin/DeepKE 本地进程",
+      "pos": [
+        500,
+        790
+      ],
+      "size": [
+        150,
+        60
+      ],
+      "sources": [
+        {
+          "path": "qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/service/deepke/impl/DeepkeExtractionServiceImpl.java",
+          "line": 60,
+          "end_line": 68
+        }
+      ]
+    },
+    {
+      "id": "neo4j",
+      "type": "database",
+      "label": "Neo4j 4.4",
+      "sublabel": "图数据库 bolt :7687",
+      "pos": [
+        55,
+        935
+      ],
+      "size": [
+        150,
+        60
+      ],
+      "sources": [
+        {
+          "path": "qknow-framework/qknow-neo4j/src/main/resources/application-neo4j-dev.yml",
+          "line": 17,
+          "end_line": 23
+        }
+      ]
+    },
+    {
+      "id": "nebula",
+      "type": "database",
+      "label": "NebulaGraph 3.8",
+      "sublabel": "图数据库 :9669",
+      "pos": [
+        218,
+        935
+      ],
+      "size": [
+        150,
+        60
+      ],
+      "sources": [
+        {
+          "path": "qknow-server/src/main/resources/application.yml",
+          "line": 96,
+          "end_line": 97
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "JVM：qknow-server 运行时（JDK 17）",
+      "wraps": [
+        "server",
+        "security",
+        "modules",
+        "graph-spi",
+        "neo4j-store",
+        "nebula-store"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "图引擎适配层（graph.engine 互斥装配）",
+      "wraps": [
+        "graph-spi",
+        "neo4j-store",
+        "nebula-store"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "users-to-ui",
+      "from": "users",
+      "to": "ui",
+      "label": "浏览",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ui-to-server",
+      "from": "ui",
+      "to": "server",
+      "label": "/dev-api 代理",
+      "variant": "emphasis"
+    },
+    {
+      "id": "server-to-security",
+      "from": "server",
+      "to": "security",
+      "label": "JWT 过滤",
+      "variant": "security"
+    },
+    {
+      "id": "security-to-modules",
+      "from": "security",
+      "to": "modules",
+      "label": "放行路由"
+    },
+    {
+      "id": "server-to-redis",
+      "from": "server",
+      "to": "redis",
+      "label": "缓存 / 登录令牌"
+    },
+    {
+      "id": "modules-to-mysql",
+      "from": "modules",
+      "to": "mysql",
+      "label": "MyBatis-Plus SQL"
+    },
+    {
+      "id": "modules-to-graph-spi",
+      "from": "modules",
+      "to": "graph-spi",
+      "label": "图读写（唯一契约）"
+    },
+    {
+      "id": "graph-spi-to-neo4j-store",
+      "from": "graph-spi",
+      "to": "neo4j-store",
+      "label": "engine=neo4j",
+      "variant": "dashed"
+    },
+    {
+      "id": "graph-spi-to-nebula-store",
+      "from": "graph-spi",
+      "to": "nebula-store",
+      "label": "engine=nebula",
+      "variant": "emphasis"
+    },
+    {
+      "id": "neo4j-store-to-neo4j",
+      "from": "neo4j-store",
+      "to": "neo4j",
+      "label": "bolt :7687"
+    },
+    {
+      "id": "nebula-store-to-nebula",
+      "from": "nebula-store",
+      "to": "nebula",
+      "label": "SessionPool :9669",
+      "variant": "emphasis"
+    },
+    {
+      "id": "modules-to-deepke",
+      "from": "modules",
+      "to": "deepke",
+      "label": "本地进程抽取",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "访问链路",
+      "items": [
+        "浏览器 → Vite :80（/dev-api 代理）→ Spring Boot :8099",
+        "Spring Security JWT 过滤后路由到 8 个业务模块"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "图存储双引擎",
+      "items": [
+        "GraphStore 为业务层唯一契约，graph.engine 缺省 neo4j",
+        "Nebula 侧 SessionPool 绑定 Space=qknow_dev，启动即认证 + Schema 自检",
+        "当前 .env 启用 engine=nebula"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "数据与抽取",
+      "items": [
+        "MySQL 承载业务表，连接值从项目根 .env 注入",
+        "DeepKE 经 bin/DeepKE/start.sh 本地进程调用（非 HTTP）"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "部署",
+      "items": [
+        "deployment/start.sh|stop.sh 统一启停前后端",
+        "Neo4j / Nebula / MySQL / Redis 地址均走 .env 环境变量"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "核心技术栈",
+      "items": [
+        "后端 JDK 17 + Spring Boot 3.5，前端 Vue 3.4 + Vite 5",
+        "ORM MyBatis-Plus，图客户端 Nebula Java 3.8.4",
+        "双引擎：Neo4j 4.4（缺省）/ NebulaGraph 3.8（当前生效）"
+      ]
+    }
+  ]
+}

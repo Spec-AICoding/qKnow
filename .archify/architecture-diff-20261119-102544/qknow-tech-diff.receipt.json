@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "compare",
+  "type": "architecture",
+  "comparatorVersion": 1,
+  "canonicalVersion": 1,
+  "completeness": "complete",
+  "proofLevel": "revision-pinned",
+  "base": {
+    "title": "qKnow 技术架构",
+    "rawSha256": "6ea37f65f5380b83ad196ccf30dc0d65f5cd344094378d6f5ad348ef39c2866a",
+    "semanticSha256": "d3fec1c1dd47efebd1d4d748cd40e25dd9a91ddaff065071ab2dfe6ad94056d0",
+    "bytes": 8976,
+    "revision": "cb59274b3a89ce2087fc6b978685e6c2aab3c336"
+  },
+  "head": {
+    "title": "qKnow 技术架构",
+    "rawSha256": "8db6bec5230f60987f2a8a126b3189352c7cfd938830a174ea68fae26fc788f8",
+    "semanticSha256": "d3fec1c1dd47efebd1d4d748cd40e25dd9a91ddaff065071ab2dfe6ad94056d0",
+    "bytes": 8976,
+    "revision": "cb59274b3a89ce2087fc6b978685e6c2aab3c336"
+  },
+  "summary": {
+    "components": {
+      "added": 0,
+      "changed": 0,
+      "evidenceChanged": 0,
+      "removed": 0,
+      "moved": 0
+    },
+    "connections": {
+      "added": 0,
+      "changed": 0,
+      "removed": 0,
+      "rerouted": 0
+    },
+    "boundaries": {
+      "added": 0,
+      "changed": 0,
+      "removed": 0,
+      "geometryChanged": 0
+    },
+    "presentationChanged": false,
+    "provenanceChanged": false
+  },
+  "changes": {
+    "components": [],
+    "connections": [],
+    "boundaries": []
+  },
+  "identity": {
+    "components": "components[].id",
+    "connections": "connections[].id (required)",
+    "boundaries": "boundaries[].kind + boundaries[].label (derived)"
+  },
+  "view": {
+    "visualPreset": "classic"
+  },
+  "limitations": [
+    "Authored Architecture IR only; no runtime impact, causality, risk, or mergeability is inferred.",
+    "Boundary identity is conservatively derived from kind + label."
+  ],
+  "artifact": {
+    "sha256": "9b06bb532b7f9f0dee6855ea1b413cc2751010ea89020bb9af3d69f758ece696",
+    "bytes": 2326185
+  },
+  "validation": {
+    "checksPassed": 28,
+    "checkCount": 28,
+    "baseComposition": "pass",
+    "headComposition": "pass"
+  }
+}

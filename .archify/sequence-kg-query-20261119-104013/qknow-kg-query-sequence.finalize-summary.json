@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/wangpanfeng/work/workspace/project/share/qKnow/.archify/sequence-kg-query-20261119-104013/candidate.json",
+    "sha256": "0439a7333450374f20459a4a6c7dd4ce674cdb769f26163b822f7f8037c6e2cf",
+    "bytes": 6071
+  },
+  "artifact": {
+    "path": "/Users/wangpanfeng/work/workspace/project/share/qKnow/.archify/sequence-kg-query-20261119-104013/qknow-kg-query-sequence.html",
+    "sha256": "3adc8bc187310c96fd7a36a71bc4aaf7cc2b10c97614849a6202692c80e44be6",
+    "bytes": 818995
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/wangpanfeng/work/workspace/project/share/qKnow/.archify/sequence-kg-query-20261119-104013/qknow-kg-query-sequence.finalize.json",
+    "summaryReceipt": "/Users/wangpanfeng/work/workspace/project/share/qKnow/.archify/sequence-kg-query-20261119-104013/qknow-kg-query-sequence.finalize-summary.json",
+    "browserCheckReceipt": "/Users/wangpanfeng/work/workspace/project/share/qKnow/.archify/sequence-kg-query-20261119-104013/qknow-kg-query-sequence.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-19T01:47:53.038Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4694,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

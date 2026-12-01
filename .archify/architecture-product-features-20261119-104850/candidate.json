@@ -1,0 +1,431 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "qKnow 产品功能架构",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": ".archify/architecture-product-features-20261119-104850/qknow-product-features.html",
+    "repository": {
+      "url": "git@github.com:Spec-AICoding/qKnow.git",
+      "revision": "cb59274b3a89ce2087fc6b978685e6c2aab3c336",
+      "link_mode": "local-only"
+    }
+  },
+  "components": [
+    {
+      "id": "users",
+      "type": "external",
+      "label": "用户/管理员",
+      "sublabel": "知识工作者",
+      "pos": [
+        40,
+        34
+      ],
+      "size": [
+        150,
+        56
+      ]
+    },
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "qknow-ui 统一门户",
+      "sublabel": "11 个功能入口 · 动态路由按域聚合",
+      "pos": [
+        40,
+        124
+      ],
+      "size": [
+        1180,
+        54
+      ],
+      "sources": [
+        {
+          "path": "qknow-ui/src/router/index.js",
+          "line": 65,
+          "end_line": 79
+        }
+      ]
+    },
+    {
+      "id": "kmc",
+      "type": "backend",
+      "label": "知识中心",
+      "sublabel": "文档/分类/知识库",
+      "pos": [
+        40,
+        230
+      ],
+      "size": [
+        130,
+        60
+      ],
+      "sources": [
+        {
+          "path": "qknow-module-kmc/qknow-module-kmc-biz/src/main/java/tech/qiantong/qknow/module/kmc/controller/admin/knowledgeSegment/KmcDocumentSegmentController.java",
+          "line": 60,
+          "end_line": 61
+        }
+      ]
+    },
+    {
+      "id": "ext",
+      "type": "backend",
+      "label": "知识抽取",
+      "sublabel": "结构化/非结构化任务",
+      "pos": [
+        190,
+        230
+      ],
+      "size": [
+        130,
+        60
+      ],
+      "sources": [
+        {
+          "path": "qknow-module-ext/qknow-module-ext-biz/src/main/java/tech/qiantong/qknow/module/ext/controller/admin/extStructTask/ExtStructTaskController.java",
+          "line": 67,
+          "end_line": 69
+        }
+      ]
+    },
+    {
+      "id": "kg",
+      "type": "backend",
+      "label": "知识图谱",
+      "sublabel": "图谱管理·同步",
+      "pos": [
+        340,
+        230
+      ],
+      "size": [
+        130,
+        60
+      ],
+      "sources": [
+        {
+          "path": "qknow-module-kg/qknow-module-kg-biz/src/main/java/tech/qiantong/qknow/module/kg/controller/admin/knowledge/KgKnowledgeDocumentLogController.java",
+          "line": 56,
+          "end_line": 57
+        }
+      ]
+    },
+    {
+      "id": "kb",
+      "type": "backend",
+      "label": "Bot 构建",
+      "sublabel": "Agent·流程·MCP·技能",
+      "pos": [
+        490,
+        230
+      ],
+      "size": [
+        130,
+        60
+      ],
+      "sources": [
+        {
+          "path": "qknow-module-kb/qknow-module-kb-biz/src/main/java/tech/qiantong/qknow/module/kb/controller/admin/runtime/KbRuntimeController.java",
+          "line": 47,
+          "end_line": 48
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "type": "backend",
+      "label": "知识应用",
+      "sublabel": "图谱应用查询",
+      "pos": [
+        640,
+        230
+      ],
+      "size": [
+        130,
+        60
+      ],
+      "sources": [
+        {
+          "path": "qknow-module-app/qknow-module-app-biz/src/main/java/tech/qiantong/qknow/module/app/controller/admin/appGraph/AppGraphController.java",
+          "line": 46,
+          "end_line": 47
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "type": "backend",
+      "label": "AI 能力",
+      "sublabel": "模型市场",
+      "pos": [
+        790,
+        230
+      ],
+      "size": [
+        130,
+        60
+      ],
+      "sources": [
+        {
+          "path": "qknow-module-ai/qknow-module-ai-biz/src/main/java/tech/qiantong/qknow/module/ai/controller/admin/modelMarket/AiModelController.java",
+          "line": 48,
+          "end_line": 49
+        }
+      ]
+    },
+    {
+      "id": "dm",
+      "type": "backend",
+      "label": "数据管理",
+      "sublabel": "数据源管理",
+      "pos": [
+        940,
+        230
+      ],
+      "size": [
+        130,
+        60
+      ],
+      "sources": [
+        {
+          "path": "qknow-module-dm/qknow-module-dm-biz/src/main/java/tech/qiantong/qknow/module/dm/controller/admin/datasource/DmDatasourceController.java",
+          "line": 63,
+          "end_line": 64
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "type": "backend",
+      "label": "系统管理",
+      "sublabel": "用户·监控·CA",
+      "pos": [
+        1090,
+        230
+      ],
+      "size": [
+        130,
+        60
+      ],
+      "sources": [
+        {
+          "path": "qknow-module-system/qknow-module-system-biz/src/main/java/tech/qiantong/qknow/module/system/controller/admin/monitor/SysLogininforController.java",
+          "line": 46,
+          "end_line": 47
+        }
+      ]
+    },
+    {
+      "id": "deepke",
+      "type": "external",
+      "label": "DeepKE 抽取服务",
+      "sublabel": "独立 Docker",
+      "pos": [
+        190,
+        360
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "graph-spi",
+      "type": "backend",
+      "label": "图存储门面",
+      "sublabel": "GraphStore SPI",
+      "pos": [
+        340,
+        360
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "nebula",
+      "type": "database",
+      "label": "NebulaGraph 3.8",
+      "sublabel": "当前生效引擎",
+      "pos": [
+        340,
+        470
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "neo4j",
+      "type": "database",
+      "label": "Neo4j 4.4",
+      "sublabel": "缺省引擎",
+      "pos": [
+        490,
+        470
+      ],
+      "size": [
+        130,
+        60
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "label": "用户触点",
+      "kind": "region",
+      "wraps": [
+        "users",
+        "ui"
+      ]
+    },
+    {
+      "label": "产品功能域",
+      "kind": "region",
+      "wraps": [
+        "kmc",
+        "ext",
+        "kg",
+        "kb",
+        "app",
+        "ai",
+        "dm",
+        "system"
+      ]
+    },
+    {
+      "label": "图与抽取引擎",
+      "kind": "region",
+      "wraps": [
+        "deepke",
+        "graph-spi",
+        "nebula",
+        "neo4j"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "知识加工主线",
+      "items": [
+        "知识中心文档 → 抽取任务（结构化/非结构化）→ 三元组写入图谱 → 图谱应用消费",
+        "Bot 构建提供 Agent/Bot/流程/MCP/技能/工具/运行时，运行时经模型市场调用 LLM（横线略）",
+        "数据管理维护数据源，供各域取数（模块内另有独立 extDatasource）"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "双引擎图存储",
+      "items": [
+        "GraphStore SPI 门面统一下推 nGQL/Cypher",
+        "graph.engine=nebula 当前生效，缺省 neo4j",
+        "qknow-framework/qknow-graph 模块承载 SPI 与两套 store 实现"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "证据边界",
+      "items": [
+        "8 个功能域/门户路由行号证据完整（HEAD）",
+        "qknow-graph 未提交，graph-spi 无行号引用",
+        "MySQL/Redis 为全局存储未入图；kb 模块名沿旧称，实为 Bot 构建（以 Controller 为准）"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "use",
+      "from": "users",
+      "to": "ui",
+      "label": ""
+    },
+    {
+      "id": "r-kmc",
+      "from": "ui",
+      "to": "kmc",
+      "label": "文档管理"
+    },
+    {
+      "id": "r-ext",
+      "from": "ui",
+      "to": "ext",
+      "label": "抽取任务"
+    },
+    {
+      "id": "r-kg",
+      "from": "ui",
+      "to": "kg",
+      "label": "图谱管理"
+    },
+    {
+      "id": "r-kb",
+      "from": "ui",
+      "to": "kb",
+      "label": "Bot 构建"
+    },
+    {
+      "id": "r-app",
+      "from": "ui",
+      "to": "app",
+      "label": "图谱应用"
+    },
+    {
+      "id": "r-ai",
+      "from": "ui",
+      "to": "ai",
+      "label": "模型管理"
+    },
+    {
+      "id": "r-dm",
+      "from": "ui",
+      "to": "dm",
+      "label": "数据源管理"
+    },
+    {
+      "id": "r-system",
+      "from": "ui",
+      "to": "system",
+      "label": "系统运维"
+    },
+    {
+      "id": "r-deepke",
+      "from": "ext",
+      "to": "deepke",
+      "label": "抽取算法"
+    },
+    {
+      "id": "r-write",
+      "from": "ext",
+      "to": "graph-spi",
+      "label": "三元组写入"
+    },
+    {
+      "id": "r-sync",
+      "from": "kg",
+      "to": "graph-spi",
+      "label": "图谱同步"
+    },
+    {
+      "id": "r-query",
+      "from": "app",
+      "to": "graph-spi",
+      "label": "图谱查询"
+    },
+    {
+      "id": "r-nebula",
+      "from": "graph-spi",
+      "to": "nebula",
+      "label": "nGQL 下推"
+    },
+    {
+      "id": "r-neo4j",
+      "from": "graph-spi",
+      "to": "neo4j",
+      "label": "Cypher 下推"
+    }
+  ]
+}

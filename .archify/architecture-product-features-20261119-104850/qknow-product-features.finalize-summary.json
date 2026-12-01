@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/wangpanfeng/work/workspace/project/share/qKnow/.archify/architecture-product-features-20261119-104850/candidate.json",
+    "sha256": "1a8734d3ac51a5e933194d03deef6abaaaa26fb0d9ad5eb95f366efd280d7c53",
+    "bytes": 9103
+  },
+  "artifact": {
+    "path": "/Users/wangpanfeng/work/workspace/project/share/qKnow/.archify/architecture-product-features-20261119-104850/qknow-product-features.html",
+    "sha256": "81c55798c02ad0d3ba9dd10dd132c59bd20f00576f12b0e692db184bf2143add",
+    "bytes": 839709
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/wangpanfeng/work/workspace/project/share/qKnow/.archify/architecture-product-features-20261119-104850/qknow-product-features.finalize.json",
+    "summaryReceipt": "/Users/wangpanfeng/work/workspace/project/share/qKnow/.archify/architecture-product-features-20261119-104850/qknow-product-features.finalize-summary.json",
+    "browserCheckReceipt": "/Users/wangpanfeng/work/workspace/project/share/qKnow/.archify/architecture-product-features-20261119-104850/qknow-product-features.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-19T01:47:53.038Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 5393,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

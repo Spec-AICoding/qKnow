@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/wangpanfeng/work/workspace/project/share/qKnow/.archify/architecture-qknow-tech-20261119-102120/candidate.json",
+    "sha256": "8db6bec5230f60987f2a8a126b3189352c7cfd938830a174ea68fae26fc788f8",
+    "bytes": 8976
+  },
+  "artifact": {
+    "path": "/Users/wangpanfeng/work/workspace/project/share/qKnow/.archify/architecture-qknow-tech-20261119-102120/qknow-tech-architecture.html",
+    "sha256": "a6319c3fee7642344179d4928012ccf3c537260edf6cd94d58f5476ab6cb62b9",
+    "bytes": 837315
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/wangpanfeng/work/workspace/project/share/qKnow/.archify/architecture-qknow-tech-20261119-102120/qknow-tech-architecture.finalize.json",
+    "summaryReceipt": "/Users/wangpanfeng/work/workspace/project/share/qKnow/.archify/architecture-qknow-tech-20261119-102120/qknow-tech-architecture.finalize-summary.json",
+    "browserCheckReceipt": "/Users/wangpanfeng/work/workspace/project/share/qKnow/.archify/architecture-qknow-tech-20261119-102120/qknow-tech-architecture.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-19T01:47:53.038Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 5147,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}
