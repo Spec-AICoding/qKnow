@@ -1,0 +1,68 @@
+-- sql/nebula/03_index.ngql
+-- 建立 Tag / Edge 索引并触发重建。
+--
+-- 索引名、Tag 名、列名与 tech.qiantong.qknow.graph.nebula.NebulaSchema 的常量逐字一致；
+-- NebulaIndexGuard 依赖索引名做状态轮询，改名会导致「索引缺失」告警。
+--
+-- 长度约束：FIXED_STRING 列的索引不写长度声明（列本身定长，索引自动完整覆盖，带 (n) 会报 -1005 Unsupported）；
+-- 变长 STRING 列才需要 (n) 截断长度声明。
+--
+-- 执行顺序：先跑 01_space.ngql → 等 Space 生效 → 02_tag_edge.ngql → 本脚本；
+-- CREATE INDEX 与 REBUILD 之间必须等心跳同步（约 25s），否则 REBUILD 报 -1009 Index not found。
+-- CREATE INDEX 之后必须 REBUILD，重建是异步的：状态依次为 QUEUE / RUNNING / FINISHED,
+-- 必须等到全部 FINISHED 才能启用 graph.engine=nebula，否则依赖索引的查询会报错或返回空结果。
+
+USE qknow_dev;
+
+-- ===== Tag 索引 =====
+
+-- 图谱查询按发布状态过滤（getGraph / countByLabel 的主路径）
+CREATE TAG INDEX IF NOT EXISTS idx_dynamic_entity_release_status
+    ON `DynamicEntity` (`release_status`);
+
+-- 同一标签下的名称过滤
+CREATE TAG INDEX IF NOT EXISTS idx_dynamic_entity_name
+    ON `DynamicEntity` (`name`);
+
+-- 按图谱聚合统计
+CREATE TAG INDEX IF NOT EXISTS idx_dynamic_entity_graph_id
+    ON `DynamicEntity` (`graph_id`);
+
+-- 结构化抽取：按任务过滤（loadExistingEntities 的增量路径）
+CREATE TAG INDEX IF NOT EXISTS idx_ext_struck_task_id
+    ON `ExtStruck` (`task_id`);
+
+-- 结构化抽取：按（源表 + 主键）定位单个实体
+CREATE TAG INDEX IF NOT EXISTS idx_ext_struck_table_primary_key
+    ON `ExtStruck` (`table_name`, `primary_key_data`);
+
+-- 非结构化抽取：按任务过滤
+CREATE TAG INDEX IF NOT EXISTS idx_ext_unstruck_task_id
+    ON `ExtUnStruck` (`task_id`);
+
+-- 非结构化抽取：按（文档 + 段落）定位单个实体
+CREATE TAG INDEX IF NOT EXISTS idx_ext_unstruck_doc_paragraph
+    ON `ExtUnStruck` (`doc_id`, `paragraph_index`);
+
+-- ===== Edge 索引 =====
+
+-- 关系类型统计与按关系名过滤
+CREATE EDGE INDEX IF NOT EXISTS idx_related_rel_type
+    ON `RELATED` (`rel_type`);
+
+-- ===== 重建（必须执行）=====
+
+REBUILD TAG INDEX idx_dynamic_entity_release_status;
+REBUILD TAG INDEX idx_dynamic_entity_name;
+REBUILD TAG INDEX idx_dynamic_entity_graph_id;
+REBUILD TAG INDEX idx_ext_struck_task_id;
+REBUILD TAG INDEX idx_ext_struck_table_primary_key;
+REBUILD TAG INDEX idx_ext_unstruck_task_id;
+REBUILD TAG INDEX idx_ext_unstruck_doc_paragraph;
+REBUILD EDGE INDEX idx_related_rel_type;
+
+-- ===== 状态核对 =====
+-- 全部为 FINISHED 才算就绪；出现 FAILED 需先在 Nebula 日志中定位原因再重跑本脚本。
+
+SHOW TAG INDEX STATUS;
+SHOW EDGE INDEX STATUS;

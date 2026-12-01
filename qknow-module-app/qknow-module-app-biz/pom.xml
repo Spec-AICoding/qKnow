@@ -112,6 +112,13 @@
             <scope>compile</scope>
         </dependency>
 
+        <!-- 图存储抽象：业务层只依赖 GraphStore，不直接依赖驱动 -->
+        <dependency>
+            <groupId>tech.qiantong</groupId>
+            <artifactId>qknow-graph</artifactId>
+            <version>${qknow.version}</version>
+        </dependency>
+
     </dependencies>
 
 </project>

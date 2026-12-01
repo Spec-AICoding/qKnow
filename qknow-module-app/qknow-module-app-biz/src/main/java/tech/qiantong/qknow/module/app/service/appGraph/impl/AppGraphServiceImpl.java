@@ -18,12 +18,27 @@
 
 package tech.qiantong.qknow.module.app.service.appGraph.impl;
 
+import static tech.qiantong.qknow.neo4j.enums.Neo4jLabelEnum.get;
+
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+import jakarta.annotation.Resource;
+
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.stereotype.Service;
+
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
+
 import tech.qiantong.qknow.common.core.domain.AjaxResult;
 import tech.qiantong.qknow.common.core.page.PageResult;
 import tech.qiantong.qknow.common.utils.StringUtils;
@@ -42,18 +57,14 @@ import tech.qiantong.qknow.neo4j.utils.Convert;
 import tech.qiantong.qknow.neo4j.wrapper.Neo4jBuildWrapper;
 import tech.qiantong.qknow.neo4j.wrapper.Neo4jQueryWrapper;
 
-import jakarta.annotation.Resource;
-import java.util.*;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
-
-import static tech.qiantong.qknow.neo4j.enums.Neo4jLabelEnum.get;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * 图谱
  */
 @Slf4j
 @Service
+@ConditionalOnProperty(name = "graph.engine", havingValue = "neo4j", matchIfMissing = true)
 public class AppGraphServiceImpl implements AppGraphService {
 
     @Resource
@@ -70,10 +81,10 @@ public class AppGraphServiceImpl implements AppGraphService {
         Neo4jQueryWrapper<DynamicEntity> build = new Neo4jQueryWrapper<>(DynamicEntity.class);
         Neo4jLabelEnum neo4jLabelEnum = get(appGraphVO.getEntityType());
         if (Neo4jLabelEnum.DYNAMICENTITY.eq(neo4jLabelEnum.getCode())) {
-            build.eq("release_status", ReleaseStatus.PUBLISHED.getValue()); //发布状态
+            build.eq("release_status", ReleaseStatus.PUBLISHED.getValue()); // 发布状态
         } else {
             build.addLabels(neo4jLabelEnum.getLabel());
-            if(appGraphVO.getEntityId() != null){
+            if (appGraphVO.getEntityId() != null) {
                 build.eq(neo4jLabelEnum.getEntityIdName(), appGraphVO.getEntityId());
             }
         }
@@ -90,10 +101,10 @@ public class AppGraphServiceImpl implements AppGraphService {
         Neo4jQueryWrapper<DynamicEntity> build = new Neo4jQueryWrapper<>(DynamicEntity.class);
         Neo4jLabelEnum neo4jLabelEnum = get(appGraphVO.getEntityType());
         if (neo4jLabelEnum == null) {
-            build.eq("release_status", ReleaseStatus.PUBLISHED.getValue()); //发布状态
+            build.eq("release_status", ReleaseStatus.PUBLISHED.getValue()); // 发布状态
         } else {
             build.addLabels(neo4jLabelEnum.getLabel());
-            if(appGraphVO.getEntityId() != null){
+            if (appGraphVO.getEntityId() != null) {
                 build.eq(neo4jLabelEnum.getEntityIdName(), appGraphVO.getEntityId());
             }
         }
@@ -109,10 +120,11 @@ public class AppGraphServiceImpl implements AppGraphService {
 
     /**
      * 统计 (实体数量,关系类型数量,三元组数量)
+     * 
      * @param appGraphVO
      * @return
      */
-    public Map<String, Object> getGraphDataStatistics(AppGraphVO appGraphVO){
+    public Map<String, Object> getGraphDataStatistics(AppGraphVO appGraphVO) {
         List<DynamicEntity> dynamicEntities = dynamicRepository.findAll();
         JSONObject dynamicEntityJSONObject = Convert.toDynamicEntityJSONObject(dynamicEntities);
         JSONArray entities = dynamicEntityJSONObject.getJSONArray("entities");
@@ -123,9 +135,9 @@ public class AppGraphServiceImpl implements AppGraphService {
                 .count();
 
         Map<String, Object> result = Maps.newHashMap();
-        result.put("entityCount", entities.size());   // 实体数量
-        result.put("relationshipCount", uniqueRelationTypeCount);  // 去重后的关系类型数量
-        result.put("tripletCount", relationships.size());  // 三元组数量
+        result.put("entityCount", entities.size()); // 实体数量
+        result.put("relationshipCount", uniqueRelationTypeCount); // 去重后的关系类型数量
+        result.put("tripletCount", relationships.size()); // 三元组数量
         return result;
     }
 
@@ -212,7 +224,7 @@ public class AppGraphServiceImpl implements AppGraphService {
             Map<String, List<DynamicEntityRelationship>> entityMap = graphEntity1.getRelationshipEntityMap();
 
             List<DynamicEntityRelationship> graphEntityRelationshipList;
-            if(entityMap == null) {
+            if (entityMap == null) {
                 entityMap = Maps.newHashMap();
             }
             // 如果有关系则新增一个关系
@@ -224,7 +236,7 @@ public class AppGraphServiceImpl implements AppGraphService {
             DynamicEntityRelationship graphEntityRelationship = new DynamicEntityRelationship();
             graphEntityRelationship.setEndNode(graphEntity2);
             graphEntityRelationshipList.add(graphEntityRelationship);
-            entityMap.put(appGraphRelationshipSaveReqVO.getRelationshipType (), graphEntityRelationshipList);
+            entityMap.put(appGraphRelationshipSaveReqVO.getRelationshipType(), graphEntityRelationshipList);
             graphEntity1.setRelationshipEntityMap(entityMap);
         });
         dynamicRepository.saveAll(graphEntityList);
@@ -238,7 +250,8 @@ public class AppGraphServiceImpl implements AppGraphService {
      * @return
      */
     public AjaxResult deleteNodeAttributeById(DeleteNodeAttributeVO deleteNodeAttributeVO) {
-        dynamicRepository.deleteNodeAttributeById(deleteNodeAttributeVO.getNodeId(), deleteNodeAttributeVO.getAttributeKey());
+        dynamicRepository.deleteNodeAttributeById(deleteNodeAttributeVO.getNodeId(),
+                deleteNodeAttributeVO.getAttributeKey());
         return AjaxResult.success("操作成功");
     }
 
@@ -251,12 +264,12 @@ public class AppGraphServiceImpl implements AppGraphService {
         Neo4jLabelEnum neo4jLabelEnum = get(appGraphVO.getEntityType());
         if (neo4jLabelEnum != null) {
             String label = neo4jLabelEnum.getLabel();
-            //条件map
+            // 条件map
             HashMap<String, Object> paramMap = Maps.newHashMap();
             paramMap.put(neo4jLabelEnum.getEntityIdName(), appGraphVO.getEntityId());
-            //修改属性内容
+            // 修改属性内容
             HashMap<String, Object> updateMap = Maps.newHashMap();
-            updateMap.put("release_status", appGraphVO.getReleaseStatus());//发布状态 0未发布 1已发布
+            updateMap.put("release_status", appGraphVO.getReleaseStatus());// 发布状态 0未发布 1已发布
             dynamicRepository.updateQuery(new Neo4jBuildWrapper<>(DynamicEntity.class), label, paramMap, updateMap);
         }
         return AjaxResult.success("操作成功");
@@ -280,7 +293,6 @@ public class AppGraphServiceImpl implements AppGraphService {
         dynamicRepository.deleteNodeByIds(idList);
         return true;
     }
-
 
     /**
      * 根据关系id删除关系

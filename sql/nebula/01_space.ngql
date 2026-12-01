@@ -1,0 +1,22 @@
+-- sql/nebula/01_space.ngql
+-- 建立 qKnow 图存储 Space。
+--
+-- 必读：
+--   1. Space 名必须与 NEBULA_SPACE 环境变量完全一致，否则适配器会连到不存在的 Space 并启动失败。
+--      下文以 qknow 为例，部署时按实际值替换（推荐 `sed -i "s/qknow/${NEBULA_SPACE}/g"`）。
+--   2. vid_type 必须是 INT64：顶点标识由 GraphId 从业务键派生为 63 位非负整数，
+--      与前端 Long 契约一致；创建后不可修改，改类型只能删 Space 重建。
+--   3. replica_factor 与 partition_num 在生产环境按集群规模调整（单机副本数只能为 1）。
+--   4. 本脚本只需执行一次；CREATE SPACE 后必须等 2 个心跳周期（默认约 20s×2）才能建 Tag，
+--      否则会报 Space not found。
+
+CREATE SPACE IF NOT EXISTS qknow_dev (
+    partition_num = 10,
+    replica_factor = 1,
+    vid_type = INT64
+);
+
+USE qknow_dev;
+
+-- 等待 Space 生效（重复执行直到返回正常即可）
+SHOW HOSTS;

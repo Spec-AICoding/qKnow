@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Copyright © 2025-present Jiangsu Qiantong Technology Co., Ltd.
+
+  This file is part of qKnow Intelligent Agent Building Platform (Open Source Edition).
+
+  qKnow is licensed under Apache License 2.0 with additional qKnow terms.
+  You may use qKnow for commercial purposes, but you may not remove, hide,
+  modify, or replace the qKnow logo, copyright notices, license notices,
+  or attribution information without a separate commercial license.
+
+  White-label use, OEM distribution, rebranding, or presenting qKnow as
+  another product requires separate commercial authorization from
+  Jiangsu Qiantong Technology Co., Ltd.
+
+  Business License: https://community.qknow.ai/business/policy.html
+  See the LICENSE file in the project root for full license information.
+-->
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>qknow-framework</artifactId>
+        <groupId>tech.qiantong</groupId>
+        <version>2.4.3</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>qknow-graph</artifactId>
+
+    <description>
+        qknow-graph 图存储抽象模块，屏蔽 Neo4j 与 NebulaGraph 的实现差异
+    </description>
+
+    <dependencies>
+        <!-- 通用工具 -->
+        <dependency>
+            <groupId>tech.qiantong</groupId>
+            <artifactId>qknow-common</artifactId>
+        </dependency>
+
+        <!-- 图数据实体与 Neo4j 委托实现复用 qknow-neo4j 的领域对象 -->
+        <dependency>
+            <groupId>tech.qiantong</groupId>
+            <artifactId>qknow-neo4j</artifactId>
+            <version>${qknow.version}</version>
+        </dependency>
+
+        <!--
+            NebulaGraph Java 客户端 3.8.4（Thrift 栈，与 nebula-graphd v3.8.0 同代际）。
+            传递依赖中以下坐标与 Spring Boot 3.5 / 项目现有版本冲突，必须显式排除：
+            - com.alibaba:fastjson     ：项目统一使用 fastjson2 2.0.60
+            - javax.servlet-api        ：Jakarta EE 9+ 已改为 jakarta.servlet-api
+            - slf4j-log4j12 / log4j    ：日志门面绑定冲突
+            - alpn-boot                ：仅 JDK 8 需要，JDK 17 起内置 ALPN
+        -->
+        <dependency>
+            <groupId>com.vesoft</groupId>
+            <artifactId>client</artifactId>
+            <version>3.8.4</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>com.alibaba</groupId>
+                    <artifactId>fastjson</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>javax.servlet</groupId>
+                    <artifactId>javax.servlet-api</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.slf4j</groupId>
+                    <artifactId>slf4j-log4j12</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>log4j</groupId>
+                    <artifactId>log4j</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.mortbay.jetty.alpn</groupId>
+                    <artifactId>alpn-boot</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <!-- JSON 序列化（props_json） -->
+        <dependency>
+            <groupId>com.alibaba.fastjson2</groupId>
+            <artifactId>fastjson2</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- 契约测试：同一组用例可分别以 Neo4j / Nebula 实现运行 -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+</project>

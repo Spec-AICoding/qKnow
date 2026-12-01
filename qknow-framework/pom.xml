@@ -28,6 +28,7 @@
 
     <modules>
         <module>qknow-neo4j</module>
+        <module>qknow-graph</module>
         <module>qknow-config</module>
         <module>qknow-common</module>
         <module>qknow-websocket</module>

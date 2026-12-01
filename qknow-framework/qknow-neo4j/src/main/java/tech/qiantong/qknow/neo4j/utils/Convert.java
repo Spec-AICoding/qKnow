@@ -18,16 +18,18 @@
 
 package tech.qiantong.qknow.neo4j.utils;
 
-import com.alibaba.fastjson2.JSONArray;
-import com.alibaba.fastjson2.JSONObject;
-import org.neo4j.driver.Value;
-
 import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Map;
 
+import org.neo4j.driver.Value;
+
+import com.alibaba.fastjson2.JSONArray;
+import com.alibaba.fastjson2.JSONObject;
+
 /**
  * 图谱转换器
+ * 
  * @author wang
  * @date 2025/03/11 17:50
  **/
@@ -129,8 +131,10 @@ public class Convert {
                     for (Map.Entry<String, Object> entry : dynamicProperties.entrySet()) {
                         String snakeKey = entry.getKey();
                         String camelKey = snakeToCamel(snakeKey);
-                        Value value = (Value) entry.getValue();
-                        entityJson.put(camelKey, value.asObject());
+                        // 只有 Neo4j 驱动会交出 Value；Nebula 实现直接给普通 Java 值，不能强转
+                        Object rawValue = entry.getValue();
+                        Object value = rawValue instanceof Value driverValue ? driverValue.asObject() : rawValue;
+                        entityJson.put(camelKey, value);
                     }
                 }
                 entities.add(entityJson);
@@ -167,8 +171,12 @@ public class Convert {
                                         if (endNameField != null) {
                                             endNameField.setAccessible(true);
                                             Map<String, Object> map = (Map<String, Object>) endNameField.get(endNode);
-                                            Value name = (Value) map.get("name");
-                                            relationshipJson.put("endName", name.asObject());
+                                            // 同实体属性：Neo4j 给 Value，Nebula 给普通值，二者都要兼容
+                                            Object rawName = map.get("name");
+                                            Object endName = rawName instanceof Value driverName
+                                                    ? driverName.asObject()
+                                                    : rawName;
+                                            relationshipJson.put("endName", endName);
                                         }
                                     }
                                     relationshipJson.put("relationType", relationshipName);

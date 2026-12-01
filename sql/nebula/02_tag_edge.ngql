@@ -1,0 +1,62 @@
+-- sql/nebula/02_tag_edge.ngql
+-- 定义 4 个 Tag 与单一 Edge 类型。
+--
+-- 与 Java 侧 tech.qiantong.qknow.graph.nebula.NebulaSchema 同源：
+-- 列名、列类型、列顺序必须逐字一致，否则启动自检与读写都会失败。
+-- 列分区规则（design D4）：
+--   * 公共属性只放 DynamicEntity；
+--   * 业务属性只放业务 Tag（ExtStruck / ExtUnStruck / GraphEntity）；
+--   * 同一逻辑属性只占一个存储位置；
+--   * 清单外的属性统一序列化进各 Tag 的 props_json，不进独立列。
+--
+-- 列长度约束（重要）：
+--   Nebula 不支持 STRING(n) 写法：定长字符串是 FIXED_STRING(n)，变长 STRING 不带长度。
+--   业务键列一律用 FIXED_STRING(n)，索引长度等于列长度。若索引只取前 N 字节，等值过滤
+--   在值长度超过 N 时会漏命中，而 qKnow 的过滤条件大量使用 ==。因此不要为了省索引空间
+--   而缩短索引长度；FIXED_STRING 超长插入不报错（服务端静默处理）。
+--   props_json 例外：JSON 序列化长度无界，定长可能被静默截断破坏 JSON，故用变长 STRING。
+--
+-- 执行前先 USE 到目标 Space（与 NEBULA_SPACE 一致）。
+
+USE qknow_dev;
+
+-- 父类型 Tag：所有实体顶点都必须挂载，承载跨业务类型的公共列
+CREATE TAG IF NOT EXISTS `DynamicEntity` (
+    `name`           FIXED_STRING(256) NULL COMMENT '实体名称',
+    `release_status` INT64             NULL COMMENT '发布状态',
+    `graph_id`       INT64             NULL COMMENT '所属图谱标识',
+    `props_json`     STRING            NULL COMMENT '未提升为独立列的属性（JSON）'
+) COMMENT = '实体父类型';
+
+-- 结构化抽取实体：业务键 table_name|primary_key_data|task_id
+CREATE TAG IF NOT EXISTS `ExtStruck` (
+    `task_id`          INT64             NULL COMMENT '抽取任务标识',
+    `table_name`       FIXED_STRING(256) NULL COMMENT '源表名',
+    `primary_key_data` FIXED_STRING(512) NULL COMMENT '源表主键值',
+    `entity_type`      INT64             NULL COMMENT '实体类型',
+    `schema_id`        INT64             NULL COMMENT '所属数据模型标识',
+    `props_json`       STRING            NULL COMMENT '未提升为独立列的属性（JSON）'
+) COMMENT = '结构化抽取实体';
+
+-- 非结构化抽取实体：业务键 name|task_id|doc_id|paragraph_index|entity_type
+CREATE TAG IF NOT EXISTS `ExtUnStruck` (
+    `task_id`         INT64             NULL COMMENT '抽取任务标识',
+    `doc_id`          INT64             NULL COMMENT '文档标识',
+    `paragraph_index` INT64             NULL COMMENT '段落序号',
+    `entity_type`     INT64             NULL COMMENT '实体类型',
+    `schema_name`     FIXED_STRING(256) NULL COMMENT '模型/模式名称',
+    `props_json`      STRING            NULL COMMENT '未提升为独立列的属性（JSON）'
+) COMMENT = '非结构化抽取实体';
+
+-- 手工建图实体：仅挂在父类型与自身 Tag 上，全部属性进 props_json
+CREATE TAG IF NOT EXISTS `GraphEntity` (
+    `props_json` STRING NULL COMMENT '未提升为独立列的属性（JSON）'
+) COMMENT = '手工建图实体';
+
+-- 单一 Edge 类型：Nebula 的 Edge 类型属于 DDL，无法由运行时字符串决定，
+-- 因此业务关系名写入 rel_type 属性，前端展示时按 rel_type 分组。
+-- 关系标识由 (src, dst, rank, RELATED) 唯一确定，rank 由关系名 SHA-256 派生（NebulaSchema.edgeRankOf）。
+CREATE EDGE IF NOT EXISTS `RELATED` (
+    `rel_type`   FIXED_STRING(256) NULL COMMENT '业务关系名',
+    `props_json` STRING            NULL COMMENT '关系属性（JSON）'
+) COMMENT = '实体间业务关系';

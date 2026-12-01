@@ -18,20 +18,29 @@
 
 package tech.qiantong.qknow.module.ext.service.neo4j.service.impl;
 
-import com.alibaba.fastjson2.JSONObject;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import lombok.extern.slf4j.Slf4j;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
+import jakarta.annotation.Resource;
+
 import org.neo4j.driver.Driver;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.data.neo4j.core.Neo4jClient;
 import org.springframework.data.neo4j.core.Neo4jTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import com.alibaba.fastjson2.JSONObject;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import tech.qiantong.qknow.common.core.domain.AjaxResult;
 import tech.qiantong.qknow.common.utils.StringUtils;
 import tech.qiantong.qknow.module.app.enums.ReleaseStatus;
-import tech.qiantong.qknow.module.ext.dal.dataobject.extExtraction.ExtExtraction;
 import tech.qiantong.qknow.module.ext.dal.dataobject.extNeo4j.ExtNeo4j;
-import tech.qiantong.qknow.module.ext.dal.dataobject.extUnstruck.ExtUnstruckExtraction;
 import tech.qiantong.qknow.module.ext.dal.dataobject.extUnstruck.ExtUnstruckExtractionMergeDO;
 import tech.qiantong.qknow.module.ext.dal.dataobject.extraction.ExtExtractionDO;
 import tech.qiantong.qknow.module.ext.extEnum.ExtReleaseStatus;
@@ -45,13 +54,12 @@ import tech.qiantong.qknow.neo4j.repository.DynamicRepository;
 import tech.qiantong.qknow.neo4j.wrapper.Neo4jBuildWrapper;
 import tech.qiantong.qknow.neo4j.wrapper.Neo4jQueryWrapper;
 
-import jakarta.annotation.Resource;
-import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
+import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @Service
 @Transactional(readOnly = false)
+@ConditionalOnProperty(name = "graph.engine", havingValue = "neo4j", matchIfMissing = true)
 public class ExtNeo4jServiceImpl implements ExtNeo4jService {
 
     @Resource
@@ -76,56 +84,71 @@ public class ExtNeo4jServiceImpl implements ExtNeo4jService {
      * @param extractionList
      * @return
      */
-//    @Override
-//    public AjaxResult insertExtractionList(List<ExtExtractionDO> extractionList) {
-//        for (ExtExtractionDO extractionDO : extractionList) {
-//            try {
-//                Neo4jBuildWrapper<DynamicEntity> startBuild = new Neo4jBuildWrapper<>(DynamicEntity.class);
-//                ExtUnstruckExtractionMergeDO.Node startMerge = new ExtUnstruckExtractionMergeDO.Node();
-//                startMerge.setName(extractionDO.getHead());
-//                startMerge.setTask_id(extractionDO.getTaskId());
-//                startMerge.setDoc_id(extractionDO.getDocId());
-//                startMerge.setParagraphIndex(extractionDO.getParagraphIndex());
-//                startMerge.setEntity_type(ExtractType.UNSTRUCTURED.getValue());
-//                ConcurrentHashMap<String, Object> startMergeMap = new ObjectMapper().readValue(JSONObject.toJSONString(startMerge), ConcurrentHashMap.class);
-//
-//                ExtUnstruckExtractionMergeDO.Node endMerge = new ExtUnstruckExtractionMergeDO.Node();
-//                endMerge.setName(extractionDO.getTail());
-//                endMerge.setTask_id(extractionDO.getTaskId());
-//                endMerge.setDoc_id(extractionDO.getDocId());
-//                endMerge.setParagraphIndex(extractionDO.getParagraphIndex());
-//                endMerge.setEntity_type(ExtractType.UNSTRUCTURED.getValue());
-//                ConcurrentHashMap<String, Object> endMergeMap = new ObjectMapper().readValue(JSONObject.toJSONString(endMerge), ConcurrentHashMap.class);
-//
-//                ConcurrentHashMap<String, Object> propertiesMap = new ConcurrentHashMap<>();
-//                propertiesMap.put("task_id", extractionDO.getTaskId());
-//                propertiesMap.put("entity_type", ExtractType.UNSTRUCTURED.getValue());
-//                propertiesMap.put("release_status", ExtReleaseStatus.UNPUBLISHED.getStatus());
-//                propertiesMap.put("doc_id", extractionDO.getDocId());
-//                propertiesMap.put("paragraph_index", extractionDO.getParagraphIndex());
-//                propertiesMap.put("confidence", extractionDO.getConfidence());
-//                propertiesMap.put("workspace_id", extractionDO.getWorkspaceId() == null ? "" : extractionDO.getWorkspaceId());
-//
-//                ConcurrentHashMap<String, Object> startMap = new ConcurrentHashMap<>();
-//                startMap.put("name", extractionDO.getHead());
-//                startMap.putAll(propertiesMap);
-//                ConcurrentHashMap<String, Object> endMap = new ConcurrentHashMap<>();
-//                endMap.put("name", extractionDO.getTail());
-//                endMap.putAll(propertiesMap);
-//                dynamicRepository.mergeCreateNode(Neo4jLabelEnum.DYNAMICENTITY.getLabel() + ":" + Neo4jLabelEnum.UNSTRUCTURED.getLabel(), startBuild, startMergeMap, startMap);
-//                dynamicRepository.mergeCreateNode(Neo4jLabelEnum.DYNAMICENTITY.getLabel() + ":" + Neo4jLabelEnum.UNSTRUCTURED.getLabel(), startBuild, endMergeMap, endMap);
-//
-//                //关系
-//                ConcurrentHashMap<String, Object> relMa = new ConcurrentHashMap<>();
-//                relMa.put("task_id", extractionDO.getTaskId());
-//                relMa.put("entity_type", ExtractType.UNSTRUCTURED.getValue());
-//                dynamicRepository.mergeRelationship(Neo4jLabelEnum.UNSTRUCTURED.getLabel(), startBuild, startMergeMap, endMergeMap, extractionDO.getRelation(), relMa);
-//            } catch (Exception e) {
-//                log.info("数据导入到Neo4j异常: {}", e);
-//            }
-//        }
-//        return AjaxResult.success();
-//    }
+    // @Override
+    // public AjaxResult insertExtractionList(List<ExtExtractionDO> extractionList)
+    // {
+    // for (ExtExtractionDO extractionDO : extractionList) {
+    // try {
+    // Neo4jBuildWrapper<DynamicEntity> startBuild = new
+    // Neo4jBuildWrapper<>(DynamicEntity.class);
+    // ExtUnstruckExtractionMergeDO.Node startMerge = new
+    // ExtUnstruckExtractionMergeDO.Node();
+    // startMerge.setName(extractionDO.getHead());
+    // startMerge.setTask_id(extractionDO.getTaskId());
+    // startMerge.setDoc_id(extractionDO.getDocId());
+    // startMerge.setParagraphIndex(extractionDO.getParagraphIndex());
+    // startMerge.setEntity_type(ExtractType.UNSTRUCTURED.getValue());
+    // ConcurrentHashMap<String, Object> startMergeMap = new
+    // ObjectMapper().readValue(JSONObject.toJSONString(startMerge),
+    // ConcurrentHashMap.class);
+    //
+    // ExtUnstruckExtractionMergeDO.Node endMerge = new
+    // ExtUnstruckExtractionMergeDO.Node();
+    // endMerge.setName(extractionDO.getTail());
+    // endMerge.setTask_id(extractionDO.getTaskId());
+    // endMerge.setDoc_id(extractionDO.getDocId());
+    // endMerge.setParagraphIndex(extractionDO.getParagraphIndex());
+    // endMerge.setEntity_type(ExtractType.UNSTRUCTURED.getValue());
+    // ConcurrentHashMap<String, Object> endMergeMap = new
+    // ObjectMapper().readValue(JSONObject.toJSONString(endMerge),
+    // ConcurrentHashMap.class);
+    //
+    // ConcurrentHashMap<String, Object> propertiesMap = new ConcurrentHashMap<>();
+    // propertiesMap.put("task_id", extractionDO.getTaskId());
+    // propertiesMap.put("entity_type", ExtractType.UNSTRUCTURED.getValue());
+    // propertiesMap.put("release_status",
+    // ExtReleaseStatus.UNPUBLISHED.getStatus());
+    // propertiesMap.put("doc_id", extractionDO.getDocId());
+    // propertiesMap.put("paragraph_index", extractionDO.getParagraphIndex());
+    // propertiesMap.put("confidence", extractionDO.getConfidence());
+    // propertiesMap.put("workspace_id", extractionDO.getWorkspaceId() == null ? ""
+    // : extractionDO.getWorkspaceId());
+    //
+    // ConcurrentHashMap<String, Object> startMap = new ConcurrentHashMap<>();
+    // startMap.put("name", extractionDO.getHead());
+    // startMap.putAll(propertiesMap);
+    // ConcurrentHashMap<String, Object> endMap = new ConcurrentHashMap<>();
+    // endMap.put("name", extractionDO.getTail());
+    // endMap.putAll(propertiesMap);
+    // dynamicRepository.mergeCreateNode(Neo4jLabelEnum.DYNAMICENTITY.getLabel() +
+    // ":" + Neo4jLabelEnum.UNSTRUCTURED.getLabel(), startBuild, startMergeMap,
+    // startMap);
+    // dynamicRepository.mergeCreateNode(Neo4jLabelEnum.DYNAMICENTITY.getLabel() +
+    // ":" + Neo4jLabelEnum.UNSTRUCTURED.getLabel(), startBuild, endMergeMap,
+    // endMap);
+    //
+    // //关系
+    // ConcurrentHashMap<String, Object> relMa = new ConcurrentHashMap<>();
+    // relMa.put("task_id", extractionDO.getTaskId());
+    // relMa.put("entity_type", ExtractType.UNSTRUCTURED.getValue());
+    // dynamicRepository.mergeRelationship(Neo4jLabelEnum.UNSTRUCTURED.getLabel(),
+    // startBuild, startMergeMap, endMergeMap, extractionDO.getRelation(), relMa);
+    // } catch (Exception e) {
+    // log.info("数据导入到Neo4j异常: {}", e);
+    // }
+    // }
+    // return AjaxResult.success();
+    // }
 
     @Override
     public AjaxResult insertExtractionList(List<ExtExtractionDO> extractionList) {
@@ -162,12 +185,13 @@ public class ExtNeo4jServiceImpl implements ExtNeo4jService {
                 propertiesMap.put("doc_id", extractionDO.getDocId());
                 propertiesMap.put("paragraph_index", extractionDO.getParagraphIndex());
                 propertiesMap.put("confidence", extractionDO.getConfidence());
-                propertiesMap.put("workspace_id", extractionDO.getWorkspaceId() == null ? "" : extractionDO.getWorkspaceId());
+                propertiesMap.put("workspace_id",
+                        extractionDO.getWorkspaceId() == null ? "" : extractionDO.getWorkspaceId());
 
-                if(extractionDO.getStartSchemaId() != null){
+                if (extractionDO.getStartSchemaId() != null) {
                     propertiesMap.put("schema_id", extractionDO.getStartSchemaId());
                 }
-                if (StringUtils.isNotBlank(extractionDO.getStartTextIds())){
+                if (StringUtils.isNotBlank(extractionDO.getStartTextIds())) {
                     propertiesMap.put("text_ids", extractionDO.getStartTextIds());
                 }
 
@@ -194,10 +218,10 @@ public class ExtNeo4jServiceImpl implements ExtNeo4jService {
                 ConcurrentHashMap<String, Object> endMergeMap = objectMapper.readValue(
                         JSONObject.toJSONString(endMerge), ConcurrentHashMap.class);
 
-                if(extractionDO.getEndSchemaId() != null){
+                if (extractionDO.getEndSchemaId() != null) {
                     propertiesMap.put("schema_id", extractionDO.getEndSchemaId());
                 }
-                if (StringUtils.isNotBlank(extractionDO.getEndTextIds())){
+                if (StringUtils.isNotBlank(extractionDO.getEndTextIds())) {
                     propertiesMap.put("text_ids", extractionDO.getEndTextIds());
                 }
                 // 尾节点完整属性
@@ -226,27 +250,29 @@ public class ExtNeo4jServiceImpl implements ExtNeo4jService {
         return AjaxResult.success();
     }
 
-//    /**
-//     * 修改属性
-//     *
-//     * @param taskId
-//     * @param extractType
-//     * @param releaseStatus
-//     * @return
-//     */
-//    public AjaxResult updateNodesAttribute(Long taskId, Integer extractType, Integer releaseStatus) {
-//        String nodeQuery = "MATCH (n:ExtExtraction) WHERE n.task_id = $task_id AND n.entity_type = $entity_type " +
-//                "SET n.release_status = $release_status " +
-//                "RETURN n";
-//        ConcurrentHashMap<String, Object> startParams = new ConcurrentHashMap<>();
-//        startParams.put("task_id", taskId);
-//        startParams.put("entity_type", extractType);
-//        startParams.put("release_status", releaseStatus);
-//        neo4jClient.query(nodeQuery)
-//                .bindAll(startParams)
-//                .run();
-//        return AjaxResult.success("操作成功");
-//    }
+    // /**
+    // * 修改属性
+    // *
+    // * @param taskId
+    // * @param extractType
+    // * @param releaseStatus
+    // * @return
+    // */
+    // public AjaxResult updateNodesAttribute(Long taskId, Integer extractType,
+    // Integer releaseStatus) {
+    // String nodeQuery = "MATCH (n:ExtExtraction) WHERE n.task_id = $task_id AND
+    // n.entity_type = $entity_type " +
+    // "SET n.release_status = $release_status " +
+    // "RETURN n";
+    // ConcurrentHashMap<String, Object> startParams = new ConcurrentHashMap<>();
+    // startParams.put("task_id", taskId);
+    // startParams.put("entity_type", extractType);
+    // startParams.put("release_status", releaseStatus);
+    // neo4jClient.query(nodeQuery)
+    // .bindAll(startParams)
+    // .run();
+    // return AjaxResult.success("操作成功");
+    // }
 
     /**
      * 删除节点的某个属性
@@ -259,9 +285,11 @@ public class ExtNeo4jServiceImpl implements ExtNeo4jService {
      * @return
      */
     @Override
-    public AjaxResult deleteNodeAttribute(Long taskId, Integer extractType, String tableName, Integer dataId, String attributeKey) {
+    public AjaxResult deleteNodeAttribute(Long taskId, Integer extractType, String tableName, Integer dataId,
+            String attributeKey) {
         String nodeQuery = "MATCH (n:ExtExtraction) " +
-                "WHERE n.task_id = $task_id AND n.entity_type = $extract_type AND n.table_name = $table_name AND n.data_id = $data_id " +
+                "WHERE n.task_id = $task_id AND n.entity_type = $extract_type AND n.table_name = $table_name AND n.data_id = $data_id "
+                +
                 "REMOVE n." + attributeKey + " " +
                 "RETURN n";
         ConcurrentHashMap<String, Object> startParams = new ConcurrentHashMap<>();
@@ -302,8 +330,9 @@ public class ExtNeo4jServiceImpl implements ExtNeo4jService {
         neo4jClient.query(deleteQuery).run();
 
         if (Integer.valueOf(1).equals(updateRelationship.getExtractType())) {
-            //结构化抽取三元组关系添加
-            String createRelationshipQuery = "MATCH (n:ExtExtraction {data_id: $startId, task_id: $task_id, table_name: $startTableName}), " +
+            // 结构化抽取三元组关系添加
+            String createRelationshipQuery = "MATCH (n:ExtExtraction {data_id: $startId, task_id: $task_id, table_name: $startTableName}), "
+                    +
                     "(m:ExtExtraction {data_id: $endId, task_id: $task_id, table_name: $endTableName}) " +
                     "MERGE (n)-[r:" + updateRelationship.getRelationship() + "]->(m) " +
                     "ON CREATE SET r.task_id = $task_id " +
@@ -319,7 +348,7 @@ public class ExtNeo4jServiceImpl implements ExtNeo4jService {
                     .bindAll(relationshipParams)
                     .run();
         } else if (Integer.valueOf(2).equals(updateRelationship.getExtractType())) {
-            //非结构化抽取三元组关系添加
+            // 非结构化抽取三元组关系添加
             String query = "MATCH (a:ExtExtraction), (b:ExtExtraction) " +
                     "WHERE ID(a) = $startId AND ID(b) = $endId " +
                     "MERGE (a)-[r:" + updateRelationship.getRelationship() + "]->(b) " +
@@ -348,7 +377,8 @@ public class ExtNeo4jServiceImpl implements ExtNeo4jService {
      * @return
      */
     @Override
-    public AjaxResult updateNodeAttribute(Long taskId, String tableName, Integer dataId, String attributeKey, String attributeValue) {
+    public AjaxResult updateNodeAttribute(Long taskId, String tableName, Integer dataId, String attributeKey,
+            String attributeValue) {
         ConcurrentHashMap<String, Object> paramMap = new ConcurrentHashMap<>();
         paramMap.put("task_id", taskId);
         paramMap.put("table_name", tableName);
@@ -378,10 +408,12 @@ public class ExtNeo4jServiceImpl implements ExtNeo4jService {
 
         switch (extractType) {
             case 1:
-                dynamicRepository.updateQuery(new Neo4jBuildWrapper<>(DynamicEntity.class), Neo4jLabelEnum.STRUCTURED.getLabel(), paramMap, updateMap);
+                dynamicRepository.updateQuery(new Neo4jBuildWrapper<>(DynamicEntity.class),
+                        Neo4jLabelEnum.STRUCTURED.getLabel(), paramMap, updateMap);
                 break;
             case 2:
-                dynamicRepository.updateQuery(new Neo4jBuildWrapper<>(DynamicEntity.class), Neo4jLabelEnum.UNSTRUCTURED.getLabel(), paramMap, updateMap);
+                dynamicRepository.updateQuery(new Neo4jBuildWrapper<>(DynamicEntity.class),
+                        Neo4jLabelEnum.UNSTRUCTURED.getLabel(), paramMap, updateMap);
                 break;
         }
         return AjaxResult.success("操作成功");
@@ -399,9 +431,9 @@ public class ExtNeo4jServiceImpl implements ExtNeo4jService {
         build.eq("task_id", taskId.toString());
         Set<String> labelSet = new HashSet<>();
         labelSet.add(Neo4jLabelEnum.STRUCTURED.getLabel());
-        //获取实体
+        // 获取实体
         List<Map<String, Object>> entities = dynamicRepository.nodeListMap(build, labelSet);
-        //获取关系
+        // 获取关系
 
         List<Map<String, Object>> relationships = dynamicRepository.relListMap(build, labelSet);
         HashMap<String, Object> hashMap = new HashMap<>();
@@ -419,13 +451,13 @@ public class ExtNeo4jServiceImpl implements ExtNeo4jService {
     @Override
     public AjaxResult getExtExtraction(ExtExtractionDO extExtractionDO) {
         Long taskId = Long.valueOf(extExtractionDO.getTaskId());
-        //获取实体
+        // 获取实体
         Neo4jQueryWrapper<DynamicEntity> build = new Neo4jQueryWrapper<>(DynamicEntity.class);
         build.eq("task_id", taskId.toString());
         Set<String> labelSet = new HashSet<>();
         labelSet.add(Neo4jLabelEnum.UNSTRUCTURED.getLabel());
         List<Map<String, Object>> entities = dynamicRepository.nodeListMap(build, labelSet);
-        //获取关系
+        // 获取关系
         List<Map<String, Object>> relationships = dynamicRepository.relListMap(build, labelSet);
         HashMap<String, Object> hashMap = new HashMap<>();
         hashMap.put("entities", entities);
@@ -458,6 +490,7 @@ public class ExtNeo4jServiceImpl implements ExtNeo4jService {
 
     /**
      * 根据任务id删除之前的抽取结果
+     * 
      * @param extExtractionDO
      * @return
      */
@@ -475,14 +508,14 @@ public class ExtNeo4jServiceImpl implements ExtNeo4jService {
     @Override
     public AjaxResult getExtractionAllData() {
         Neo4jQueryWrapper<DynamicEntity> build = new Neo4jQueryWrapper<>(DynamicEntity.class);
-        build.eq("release_status", ReleaseStatus.PUBLISHED.getValue().toString()); //发布状态
-        //获取实体
+        build.eq("release_status", ReleaseStatus.PUBLISHED.getValue().toString()); // 发布状态
+        // 获取实体
         Set<String> labelSet = new HashSet<>();
         labelSet.add(Neo4jLabelEnum.UNSTRUCTURED.getLabel());
         labelSet.add(Neo4jLabelEnum.STRUCTURED.getLabel());
         labelSet.add(Neo4jLabelEnum.GRAPHENTITY.getLabel());
         List<Map<String, Object>> entities = dynamicRepository.nodeListMap(build, labelSet);
-        //获取关系
+        // 获取关系
         List<Map<String, Object>> relationships = dynamicRepository.relListMap(build, labelSet);
         HashMap<String, Object> hashMap = new HashMap<>();
         hashMap.put("entities", entities);

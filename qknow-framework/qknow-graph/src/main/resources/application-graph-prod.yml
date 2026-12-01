@@ -1,0 +1,38 @@
+# Copyright © 2025-present Jiangsu Qiantong Technology Co., Ltd.
+#
+# This file is part of qKnow Intelligent Agent Building Platform (Open Source Edition).
+#
+# qKnow is licensed under Apache License 2.0 with additional qKnow terms.
+# You may use qKnow for commercial purposes, but you may not remove, hide,
+# modify, or replace the qKnow logo, copyright notices, license notices,
+# or attribution information without a separate commercial license.
+#
+# White-label use, OEM distribution, rebranding, or presenting qKnow as
+# another product requires separate commercial authorization from
+# Jiangsu Qiantong Technology Co., Ltd.
+#
+# Business License: https://community.qknow.ai/business/policy.html
+# See the LICENSE file in the project root for full license information.
+
+# 图存储配置（prod）
+# 引擎是「实现选择」，不是环境差异：缺省 neo4j，取值只允许 neo4j / nebula。
+# 生产环境的 NEBULA_* 由部署编排注入，不得写进本文件。
+# 切换引擎只需改 QKNOW_GRAPH_ENGINE 并重启：两套存储互不影响，回滚同样是改回去重启。
+graph:
+  engine: ${QKNOW_GRAPH_ENGINE:neo4j}
+  nebula:
+    # graphd 地址列表，逗号分隔，多个地址以逗号分隔可提升可用性
+    hosts: ${NEBULA_HOSTS:}
+    user: ${NEBULA_USER:}
+    password: ${NEBULA_PASSWORD:}
+    space: ${NEBULA_SPACE:}
+    # 连接池最大连接数
+    pool-max-size: ${NEBULA_POOL_MAX_SIZE:32}
+    # 单次请求超时（毫秒）
+    timeout-ms: ${NEBULA_TIMEOUT_MS:10000}
+    # 单条 nGQL 语句承载的最大行数（写入分片阈值）
+    batch-size: ${NEBULA_BATCH_SIZE:200}
+    # 需要应用层过滤时的结果集上限，超过阈值截断并记录 WARN
+    query-limit: ${NEBULA_QUERY_LIMIT:10000}
+    # 依赖索引的查询前等待索引就绪的最长时间（毫秒）
+    index-wait-ms: ${NEBULA_INDEX_WAIT_MS:60000}

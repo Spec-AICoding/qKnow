@@ -18,16 +18,42 @@
 
 package tech.qiantong.qknow.module.ext.service.extStructTask.impl;
 
+import java.text.SimpleDateFormat;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.Resource;
+
+import org.quartz.CronTrigger;
+import org.quartz.JobDetail;
+import org.quartz.JobKey;
+import org.quartz.Scheduler;
+import org.quartz.SchedulerException;
+import org.quartz.Trigger;
+import org.quartz.TriggerKey;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import lombok.extern.slf4j.Slf4j;
-import org.quartz.*;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+
 import tech.qiantong.qknow.common.constant.ScheduleConstants;
 import tech.qiantong.qknow.common.core.domain.AjaxResult;
-
 import tech.qiantong.qknow.common.core.page.PageResult;
 import tech.qiantong.qknow.common.database.DataSourceFactory;
 import tech.qiantong.qknow.common.database.DbQuery;
@@ -39,6 +65,7 @@ import tech.qiantong.qknow.common.exception.job.TaskException;
 import tech.qiantong.qknow.common.utils.PageUtil;
 import tech.qiantong.qknow.common.utils.StringUtils;
 import tech.qiantong.qknow.common.utils.object.BeanUtils;
+import tech.qiantong.qknow.graph.api.GraphStore;
 import tech.qiantong.qknow.module.app.enums.ReleaseStatus;
 import tech.qiantong.qknow.module.dm.api.datasource.dto.DmDatasourceRespDTO;
 import tech.qiantong.qknow.module.dm.api.service.asset.IDmDatasourceApiService;
@@ -65,7 +92,11 @@ import tech.qiantong.qknow.module.ext.dal.mapper.extRelationMappingMiddle.ExtRel
 import tech.qiantong.qknow.module.ext.dal.mapper.extSchemaAttribute.ExtSchemaAttributeMapper;
 import tech.qiantong.qknow.module.ext.dal.mapper.extSchemaMapping.ExtSchemaMappingMapper;
 import tech.qiantong.qknow.module.ext.dal.mapper.extStructTask.ExtStructTaskMapper;
-import tech.qiantong.qknow.module.ext.extEnum.*;
+import tech.qiantong.qknow.module.ext.extEnum.ExtReleaseStatus;
+import tech.qiantong.qknow.module.ext.extEnum.ExtTaskConcurrent;
+import tech.qiantong.qknow.module.ext.extEnum.ExtTaskStatus;
+import tech.qiantong.qknow.module.ext.extEnum.ExtTaskUpdateType;
+import tech.qiantong.qknow.module.ext.extEnum.ExtractType;
 import tech.qiantong.qknow.module.ext.service.extSchema.IExtSchemaService;
 import tech.qiantong.qknow.module.ext.service.extSchemaRelation.IExtSchemaRelationService;
 import tech.qiantong.qknow.module.ext.service.extStructTask.IExtStructTaskService;
@@ -74,24 +105,13 @@ import tech.qiantong.qknow.neo4j.domain.DynamicEntity;
 import tech.qiantong.qknow.neo4j.domain.relationship.DynamicEntityRelationship;
 import tech.qiantong.qknow.neo4j.enums.GraphLabelEnum;
 import tech.qiantong.qknow.neo4j.enums.Neo4jLabelEnum;
-import tech.qiantong.qknow.neo4j.repository.DynamicRepository;
-import tech.qiantong.qknow.neo4j.wrapper.Neo4jBuildWrapper;
 import tech.qiantong.qknow.neo4j.wrapper.query.Neo4jQueryWrapper;
 import tech.qiantong.qknow.quartz.domain.SysJob;
 import tech.qiantong.qknow.quartz.util.CronUtils;
 import tech.qiantong.qknow.quartz.util.ScheduleUtils;
 import tech.qiantong.qknow.redis.service.IRedisService;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.annotation.Resource;
-import java.text.SimpleDateFormat;
-import java.time.format.DateTimeFormatter;
-import java.util.*;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Function;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * 结构化抽取任务Service业务层处理
@@ -102,7 +122,8 @@ import java.util.stream.Stream;
 @Slf4j
 @Service
 @Transactional(rollbackFor = Exception.class)
-public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, ExtStructTaskDO> implements IExtStructTaskService {
+public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, ExtStructTaskDO>
+        implements IExtStructTaskService {
     @Resource
     private ExtStructTaskMapper extStructTaskMapper;
     @Resource
@@ -133,14 +154,10 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
     private ExtRelationMappingMiddleMapper extRelationMappingMiddleMapper;
 
     @Resource
-    private DynamicRepository dynamicRepository;
-
+    private GraphStore graphStore;
 
     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     private static final Integer PAGE_SIZE = 50;
-
-
-
 
     /**
      * 执行抽取
@@ -159,7 +176,7 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
         extStructTaskDO.setStatus(ExtTaskStatus.INPROGRESS.getValue());
         extStructTaskMapper.updateById(extStructTaskDO);
 
-        //放入redis队列中, 按顺序 一个一个执行
+        // 放入redis队列中, 按顺序 一个一个执行
         redisService.leftPush("ext_struck", String.valueOf(extStructTask.getId()));
         return AjaxResult.success("操作成功,执行中");
     }
@@ -196,12 +213,13 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
             extStructTaskMapper.updateById(extStructTaskDO);
         }
     }
-    //全量更新
+
+    // 全量更新
     private void execStructTask(String taskId) {
         execStructTaskInternal(taskId, false);
     }
 
-    //增量更新
+    // 增量更新
     private void execStructTaskIncrementUpdate(String taskId) {
         execStructTaskInternal(taskId, true);
     }
@@ -212,7 +230,8 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
     private void execStructTaskInternal(String taskId, boolean isIncrement) {
         // 1. 初始化
         ExtStructTaskDO task = extStructTaskMapper.selectById(Long.valueOf(taskId));
-        if (task == null) throw new DataQueryException("抽取任务不存在");
+        if (task == null)
+            throw new DataQueryException("抽取任务不存在");
 
         // 全量清理
         if (!isIncrement) {
@@ -226,7 +245,8 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
 
         // 2. 数据库连接
         DmDatasourceRespDTO datasource = daDatasourceApiService.getDatasourceById(task.getDatasourceId());
-        if (datasource == null) throw new DataQueryException("未查到数据源信息");
+        if (datasource == null)
+            throw new DataQueryException("未查到数据源信息");
 
         DbQueryProperty dbQueryProperty = new DbQueryProperty(
                 datasource.getDatasourceType(), datasource.getIp(),
@@ -246,7 +266,7 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
 
             // 4. 处理数据
             List<DynamicEntity> entities = new ArrayList<>();
-            List<Map<String,Object>> relations = new ArrayList<>();
+            List<Map<String, Object>> relations = new ArrayList<>();
 
             for (ExtSchemaMappingDO schema : schemaMappings) {
                 List<ExtRelationMappingDO> relMappings = relMap.get(schema.getTableName());
@@ -273,7 +293,8 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
                         list.forEach(r -> {
                             DynamicEntity endNode = map.get(r.getEndNode().getId());
                             if (endNode == null) {
-                                endNode = dynamicRepository.findById(r.getEndNode().getId()).orElse(new DynamicEntity());
+                                DynamicEntity found = graphStore.findById(r.getEndNode().getId());
+                                endNode = found == null ? new DynamicEntity() : found;
                             }
                             r.setEndNode(endNode);
                         });
@@ -282,22 +303,21 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
                 e.setRelationshipEntityMap(relationshipEntityMap);
             });
             // 5. 保存数据
-            if (!entities.isEmpty())  dynamicRepository.saveAll(entities);
-            Neo4jBuildWrapper<DynamicEntity> build = new Neo4jBuildWrapper<>(DynamicEntity.class);
+            if (!entities.isEmpty())
+                graphStore.saveAll(entities);
             for (Map<String, Object> rel : relations) {
-                dynamicRepository.mergeRelationship(
-                        Neo4jLabelEnum.STRUCTURED.getLabel(), build,
+                graphStore.mergeRelationship(
+                        Neo4jLabelEnum.STRUCTURED.getLabel(),
                         (Map<String, Object>) rel.get("startNode"),
                         (Map<String, Object>) rel.get("endNode"),
                         (String) rel.get("rel"), (Map<String, Object>) rel.get("relMa"));
             }
-//            for (Map<String, Object> rel : relations) {
-//                dynamicRepository.mergeRelationship(
-//                        (String) rel.get("rel"), (Map<String, Object>) rel.get("relMa"),
-//                        (Neo4jBuildWrapper<DynamicEntity>) rel.get("startNode"),
-//                        (Neo4jBuildWrapper<DynamicEntity>) rel.get("endNode"));
-//            }
-
+            // for (Map<String, Object> rel : relations) {
+            // dynamicRepository.mergeRelationship(
+            // (String) rel.get("rel"), (Map<String, Object>) rel.get("relMa"),
+            // (Neo4jBuildWrapper<DynamicEntity>) rel.get("startNode"),
+            // (Neo4jBuildWrapper<DynamicEntity>) rel.get("endNode"));
+            // }
 
             // 6. 更新任务状态
             task.setStatus(ExtTaskStatus.EXECUTED.getValue());
@@ -312,14 +332,14 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
      * 处理多表
      */
     private void processMultiTablesWithComplexRelations(ExtStructTaskDO task, ExtSchemaMappingDO schema,
-                                                        DbQuery dbQuery, DbQueryProperty dbQueryProperty,
-                                                        boolean isIncrement, Map<String, DynamicEntity> existingMap,
-                                                        DmDatasourceRespDTO datasource,
-                                                        Map<String, List<ExtAttributeMappingDO>> attrMap,
-                                                        List<ExtRelationMappingDO> relMappings,
-                                                        Map<Long, List<ExtRelationMappingMiddleDO>> middleMap,
-                                                        List<DynamicEntity> entities,
-                                                        List<Map<String, Object>> relations) {
+            DbQuery dbQuery, DbQueryProperty dbQueryProperty,
+            boolean isIncrement, Map<String, DynamicEntity> existingMap,
+            DmDatasourceRespDTO datasource,
+            Map<String, List<ExtAttributeMappingDO>> attrMap,
+            List<ExtRelationMappingDO> relMappings,
+            Map<Long, List<ExtRelationMappingMiddleDO>> middleMap,
+            List<DynamicEntity> entities,
+            List<Map<String, Object>> relations) {
 
         // 用于缓存已处理的实体，避免重复创建
         Map<String, DynamicEntity> processedEntities = new HashMap<>();
@@ -339,14 +359,16 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
                 // 构建关联查询SQL
                 String sql = buildRelationSQL(schema, rel, dbQuery, dbQueryProperty, middleMap);
                 // 使用dbQuery的分页方法
-                tech.qiantong.qknow.common.database.core.PageResult<Map<String, Object>> rows = dbQuery.queryByPage(sql, offset, PAGE_SIZE);
+                tech.qiantong.qknow.common.database.core.PageResult<Map<String, Object>> rows = dbQuery.queryByPage(sql,
+                        offset, PAGE_SIZE);
 
                 if (rows == null || rows.getData() == null || rows.getData().isEmpty()) {
                     hasMoreData = false;
                     continue;
                 }
 
-                if (CollectionUtils.isEmpty(rows.getData())) continue;
+                if (CollectionUtils.isEmpty(rows.getData()))
+                    continue;
 
                 // 处理查询结果中的每一行
                 for (Map<String, Object> row : rows.getData()) {
@@ -360,7 +382,8 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
                     Object sourceEntityName = sourceData.get(sourceEntityNameField);
                     Object sourcePrimaryKeyValue = sourceData.get(sourcePrimaryKeyField);
 
-                    if (sourceEntityName == null || sourcePrimaryKeyValue == null) continue;
+                    if (sourceEntityName == null || sourcePrimaryKeyValue == null)
+                        continue;
 
                     // 2. 提取目标表数据（b_开头的字段）
                     Map<String, Object> targetData = extractTableData(row, "b_", rel.getRelationTable());
@@ -372,21 +395,24 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
                     Object targetEntityName = targetData.get(targetEntityNameField);
                     Object targetPrimaryKeyValue = targetData.get(targetPrimaryKeyField);
 
-                    if (targetEntityName == null || targetPrimaryKeyValue == null) continue;
+                    if (targetEntityName == null || targetPrimaryKeyValue == null)
+                        continue;
 
                     // 3. 获取或创建源实体
                     DynamicEntity sourceEntity = getOrCreateEntity(task, datasource, schema, sourceData, attrMap,
                             existingMap, entities, processedEntities, isIncrement,
                             sourceEntityName, sourcePrimaryKeyValue);
 
-                    if (sourceEntity == null) continue;
+                    if (sourceEntity == null)
+                        continue;
 
                     // 4. 获取或创建目标实体
                     DynamicEntity targetEntity = getOrCreateTargetEntity(task, datasource, rel, targetData,
                             existingMap, entities, processedEntities, isIncrement,
                             targetEntityName, targetPrimaryKeyValue);
 
-                    if (targetEntity == null) continue;
+                    if (targetEntity == null)
+                        continue;
 
                     // 5. 构建关系键（用于去重）
                     String relationKey = buildRelationKey(sourceEntity, targetEntity, rel.getRelation());
@@ -415,13 +441,13 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
      * 获取或创建实体
      */
     private DynamicEntity getOrCreateEntity(ExtStructTaskDO task, DmDatasourceRespDTO datasource,
-                                          ExtSchemaMappingDO schema, Map<String, Object> data,
-                                          Map<String, List<ExtAttributeMappingDO>> attrMap,
-                                          Map<String, DynamicEntity> existingMap,
-                                          List<DynamicEntity> entities,
-                                          Map<String, DynamicEntity> processedEntities,
-                                          boolean isIncrement,
-                                          Object entityName, Object primaryKeyValue) {
+            ExtSchemaMappingDO schema, Map<String, Object> data,
+            Map<String, List<ExtAttributeMappingDO>> attrMap,
+            Map<String, DynamicEntity> existingMap,
+            List<DynamicEntity> entities,
+            Map<String, DynamicEntity> processedEntities,
+            boolean isIncrement,
+            Object entityName, Object primaryKeyValue) {
 
         // 构建实体唯一键（表名 + 主键值）
         String entityKey = schema.getTableName() + "_" + primaryKeyValue;
@@ -443,7 +469,8 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
             // 从existingMap中查找（现有实现使用表名+实体名，需要改进）
             for (DynamicEntity entity : existingMap.values()) {
                 if (schema.getTableName().equals(entity.getDynamicProperties().get("table_name")) &&
-                        primaryKeyValue.toString().equals(entity.getDynamicProperties().get("primary_key_data").toString())) {
+                        primaryKeyValue.toString()
+                                .equals(entity.getDynamicProperties().get("primary_key_data").toString())) {
                     processedEntities.put(entityKey, entity);
                     return entity;
                 }
@@ -463,12 +490,12 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
      * 获取或创建目标实体
      */
     private DynamicEntity getOrCreateTargetEntity(ExtStructTaskDO task, DmDatasourceRespDTO datasource,
-                                                ExtRelationMappingDO rel, Map<String, Object> data,
-                                                Map<String, DynamicEntity> existingMap,
-                                                List<DynamicEntity> entities,
-                                                Map<String, DynamicEntity> processedEntities,
-                                                boolean isIncrement,
-                                                Object entityName, Object primaryKeyValue) {
+            ExtRelationMappingDO rel, Map<String, Object> data,
+            Map<String, DynamicEntity> existingMap,
+            List<DynamicEntity> entities,
+            Map<String, DynamicEntity> processedEntities,
+            boolean isIncrement,
+            Object entityName, Object primaryKeyValue) {
 
         // 构建实体唯一键（表名 + 主键值）
         String entityKey = rel.getRelationTable() + "_" + primaryKeyValue;
@@ -490,7 +517,8 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
             // 从existingMap中查找
             for (DynamicEntity entity : existingMap.values()) {
                 if (rel.getRelationTable().equals(entity.getDynamicProperties().get("table_name")) &&
-                        primaryKeyValue.toString().equals(entity.getDynamicProperties().get("primary_key_data").toString())) {
+                        primaryKeyValue.toString()
+                                .equals(entity.getDynamicProperties().get("primary_key_data").toString())) {
                     processedEntities.put(entityKey, entity);
                     return entity;
                 }
@@ -512,7 +540,8 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
     private DynamicEntity findEntityInList(List<DynamicEntity> entities, String tableName, Object primaryKeyValue) {
         for (DynamicEntity entity : entities) {
             if (tableName.equals(entity.getDynamicProperties().get("table_name")) &&
-                    primaryKeyValue.toString().equals(entity.getDynamicProperties().get("primary_key_data").toString())) {
+                    primaryKeyValue.toString()
+                            .equals(entity.getDynamicProperties().get("primary_key_data").toString())) {
                 return entity;
             }
         }
@@ -560,8 +589,8 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
      * 构建关联SQL
      */
     private String buildRelationSQL(ExtSchemaMappingDO schema, ExtRelationMappingDO rel,
-                                    DbQuery dbQuery, DbQueryProperty dbQueryProperty,
-                                    Map<Long, List<ExtRelationMappingMiddleDO>> middleMap) {
+            DbQuery dbQuery, DbQueryProperty dbQueryProperty,
+            Map<Long, List<ExtRelationMappingMiddleDO>> middleMap) {
 
         // 获取列信息
         List<DbColumn> sourceCols = dbQuery.getTableColumns(dbQueryProperty, schema.getTableName());
@@ -620,9 +649,9 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
      * 创建图实体
      */
     private DynamicEntity createDynamicEntity(ExtStructTaskDO task, DmDatasourceRespDTO datasource,
-                                          ExtSchemaMappingDO schema, Map<String, Object> data,
-                                          Map<String, List<ExtAttributeMappingDO>> attrMap,
-                                          Object entityNameValue, Object primaryKeyValue) {
+            ExtSchemaMappingDO schema, Map<String, Object> data,
+            Map<String, List<ExtAttributeMappingDO>> attrMap,
+            Object entityNameValue, Object primaryKeyValue) {
 
         ConcurrentHashMap<String, Object> props = new ConcurrentHashMap<>();
 
@@ -637,7 +666,7 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
         props.put("primary_key", schema.getPrimaryKey());
         props.put("primary_key_data", primaryKeyValue);
         props.put("name", entityNameValue);
-//        props.put("create_time", LocalDateTime.now().format(formatter));
+        // props.put("create_time", LocalDateTime.now().format(formatter));
 
         // 添加属性映射
         List<ExtAttributeMappingDO> attrs = attrMap.get(schema.getTableName());
@@ -675,8 +704,8 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
      * 创建目标实体（用于多表关联）
      */
     private DynamicEntity createTargetEntity(ExtStructTaskDO task, DmDatasourceRespDTO datasource,
-                                           ExtRelationMappingDO rel, Map<String, Object> data,
-                                           Object entityNameValue, Object primaryKeyValue) {
+            ExtRelationMappingDO rel, Map<String, Object> data,
+            Object entityNameValue, Object primaryKeyValue) {
 
         ConcurrentHashMap<String, Object> props = new ConcurrentHashMap<>();
 
@@ -689,7 +718,7 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
         props.put("primary_key", rel.getRelationField());
         props.put("primary_key_data", primaryKeyValue);
         props.put("name", entityNameValue);
-//        props.put("create_time", LocalDateTime.now().format(formatter));
+        // props.put("create_time", LocalDateTime.now().format(formatter));
 
         // 注意：目标实体的schema_id和schema_name可能为空，因为没有对应的schema配置
         // 如果需要，可以从其他途径获取
@@ -709,9 +738,9 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
      * 构建关系
      */
     private Map<String, Object> buildRelation(ExtStructTaskDO task,
-                                              DynamicEntity sourceEntity,
-                                              DynamicEntity targetEntity,
-                                              ExtRelationMappingDO rel) {
+            DynamicEntity sourceEntity,
+            DynamicEntity targetEntity,
+            ExtRelationMappingDO rel) {
 
         Map<String, Object> relation = new HashMap<>();
 
@@ -747,7 +776,7 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
                 entity.getDynamicProperties().get("table_name"));
         wrapper.eq("primary_key_data",
                 entity.getDynamicProperties().get("primary_key_data"));
-        wrapper.eq( "task_id", task.getId());
+        wrapper.eq("task_id", task.getId());
 
         return wrapper;
     }
@@ -756,10 +785,10 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
      * 加载现有实体
      */
     private Map<String, DynamicEntity> loadExistingEntities(ExtStructTaskDO task) {
-        List<DynamicEntity> graphEntities = dynamicRepository.findAll();
+        // 下推到存储层按 task_id 过滤，避免历史全量拉取后内存筛
+        List<DynamicEntity> graphEntities = graphStore.findByAttributes("task_id", task.getId());
 
         return graphEntities.stream()
-                .filter(e -> task.getId().equals(e.getDynamicProperties().get("task_id")))
                 .collect(Collectors.toMap(
                         e -> e.getDynamicProperties().get("table_name") + "_" + e.getDynamicProperties().get("name"),
                         Function.identity(), (e1, e2) -> e1));
@@ -769,11 +798,11 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
      * 处理单表
      */
     private void processSingleTable(ExtStructTaskDO task, ExtSchemaMappingDO schema,
-                                    DbQuery dbQuery, DbQueryProperty dbQueryProperty,
-                                    boolean isIncrement, Map<String, DynamicEntity> existingMap,
-                                    DmDatasourceRespDTO datasource,
-                                    Map<String, List<ExtAttributeMappingDO>> attrMap,
-                                    List<DynamicEntity> entities) {
+            DbQuery dbQuery, DbQueryProperty dbQueryProperty,
+            boolean isIncrement, Map<String, DynamicEntity> existingMap,
+            DmDatasourceRespDTO datasource,
+            Map<String, List<ExtAttributeMappingDO>> attrMap,
+            List<DynamicEntity> entities) {
 
         // 构建SQL
         String tableName = dbQuery.buildTableNameByDbType(schema.getTableName());
@@ -796,7 +825,8 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
             PageUtil pageUtil = new PageUtil(pageNum, PAGE_SIZE);
             Integer offset = pageUtil.getOffset();
             // 使用dbQuery的分页方法
-            tech.qiantong.qknow.common.database.core.PageResult<Map<String, Object>> rows = dbQuery.queryByPage(sql, offset, PAGE_SIZE);
+            tech.qiantong.qknow.common.database.core.PageResult<Map<String, Object>> rows = dbQuery.queryByPage(sql,
+                    offset, PAGE_SIZE);
 
             if (rows == null || rows.getData() == null || rows.getData().isEmpty()) {
                 hasMoreData = false;
@@ -819,8 +849,10 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
                 String key = schema.getTableName() + "_" + entityNameValue;
 
                 // 检查是否已存在
-                if (isIncrement && existingMap.containsKey(key)) continue;
-                if (isEntityExists(entities, schema.getTableName(), entityNameValue)) continue;
+                if (isIncrement && existingMap.containsKey(key))
+                    continue;
+                if (isEntityExists(entities, schema.getTableName(), entityNameValue))
+                    continue;
 
                 // 创建实体
                 DynamicEntity entity = createDynamicEntity(task, datasource, schema, row, attrMap,
@@ -842,10 +874,8 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
      * 检查实体是否已存在
      */
     private boolean isEntityExists(List<DynamicEntity> entities, String tableName, Object entityName) {
-        return entities.stream().anyMatch(e ->
-                tableName.equals(e.getDynamicProperties().get("table_name")) &&
-                        entityName.equals(e.getDynamicProperties().get("name"))
-        );
+        return entities.stream().anyMatch(e -> tableName.equals(e.getDynamicProperties().get("table_name")) &&
+                entityName.equals(e.getDynamicProperties().get("name")));
     }
 
     /**
@@ -878,7 +908,6 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
         List<ExtRelationMappingMiddleDO> list = extRelationMappingMiddleMapper.selectList();
         return list.stream().collect(Collectors.groupingBy(ExtRelationMappingMiddleDO::getRelationId));
     }
-
 
     @Override
     public AjaxResult getAttributeInformation(List<String> list) {
@@ -915,7 +944,8 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
     @Override
     public AjaxResult releaseByTaskId(ExtStructTaskDO structTaskDO) {
         extStructTaskMapper.updateById(structTaskDO);
-        extNeo4jService.updateByTaskIdAndExtractType(structTaskDO.getId(), ExtractType.STRUCTURED.getValue(), ReleaseStatus.PUBLISHED.getValue());
+        extNeo4jService.updateByTaskIdAndExtractType(structTaskDO.getId(), ExtractType.STRUCTURED.getValue(),
+                ReleaseStatus.PUBLISHED.getValue());
         return AjaxResult.success("发布成功");
     }
 
@@ -928,7 +958,8 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
     @Override
     public AjaxResult cancelReleaseByTaskId(ExtStructTaskDO structTaskDO) {
         extStructTaskMapper.updateById(structTaskDO);
-        extNeo4jService.updateByTaskIdAndExtractType(structTaskDO.getId(), ExtractType.STRUCTURED.getValue(), ReleaseStatus.UNPUBLISHED.getValue());
+        extNeo4jService.updateByTaskIdAndExtractType(structTaskDO.getId(), ExtractType.STRUCTURED.getValue(),
+                ReleaseStatus.UNPUBLISHED.getValue());
         return AjaxResult.success("取消发布成功");
     }
 
@@ -942,10 +973,10 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
     @Override
     public AjaxResult updateDataMapping(ExtStructTask extStructTask) {
         Long taskId = extStructTask.getTaskId();
-        //修改任务数据
+        // 修改任务数据
         DmDatasourceRespDTO datasource = daDatasourceApiService.getDatasourceById(extStructTask.getDataSourceId());
         ExtStructTaskDO extStructTaskDO = extStructTaskMapper.selectById(taskId);
-//        extStructTaskDO.setStatus(ExtTaskStatus.UNEXECUTED.getValue());
+        // extStructTaskDO.setStatus(ExtTaskStatus.UNEXECUTED.getValue());
         extStructTaskDO.setRemark(extStructTask.getRemark());
         extStructTaskDO.setName(extStructTask.getTaskName());
         extStructTaskDO.setUpdateType(extStructTask.getUpdateType());
@@ -956,17 +987,18 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
         extStructTaskDO.setUpdaterId(extStructTask.getUpdaterId());
         extStructTaskDO.setUpdateTime(new Date());
         extStructTaskMapper.updateById(extStructTaskDO);
-        //删除之前添加的映射关系
-        extSchemaMappingMapper.delete("task_id", taskId.toString());//概念
-        extAttributeMappingMapper.delete("task_id", taskId.toString());//属性
-        //删除关系中间表数据
-        List<ExtRelationMappingDO> relationMappingDOList =  extRelationMappingMapper.selectList("task_id",taskId.toString());
-        if (StringUtils.isNotEmpty(relationMappingDOList)){
+        // 删除之前添加的映射关系
+        extSchemaMappingMapper.delete("task_id", taskId.toString());// 概念
+        extAttributeMappingMapper.delete("task_id", taskId.toString());// 属性
+        // 删除关系中间表数据
+        List<ExtRelationMappingDO> relationMappingDOList = extRelationMappingMapper.selectList("task_id",
+                taskId.toString());
+        if (StringUtils.isNotEmpty(relationMappingDOList)) {
             for (ExtRelationMappingDO extRelationMappingDO : relationMappingDOList) {
                 extRelationMappingMiddleMapper.delete("relation_id", extRelationMappingDO.getId().toString());
             }
         }
-        extRelationMappingMapper.delete("task_id", taskId.toString());//关系
+        extRelationMappingMapper.delete("task_id", taskId.toString());// 关系
 
         return addMapping(extStructTask, extStructTaskDO);
     }
@@ -998,8 +1030,8 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
         extStructTaskDO.setUpdateBy(extStructTask.getUpdateBy());
         extStructTaskDO.setCreatorId(extStructTask.getUpdaterId());
         extStructTaskDO.setUpdaterId(extStructTask.getUpdaterId());
-//        extStructTaskDO.setPublisherId(extStructTask.getUpdaterId());
-//        extStructTaskDO.setPublishTime(new Date());
+        // extStructTaskDO.setPublisherId(extStructTask.getUpdaterId());
+        // extStructTaskDO.setPublishTime(new Date());
         extStructTaskDO.setCreateTime(new Date());
         extStructTaskDO.setUpdateTime(new Date());
         extStructTaskMapper.insert(extStructTaskDO);
@@ -1018,13 +1050,13 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
         try {
             List<ExtStructTask.TableData> tableData = extStructTask.getTableData();
             tableData.forEach(ext -> {
-                //如果未映射, 不处理
+                // 如果未映射, 不处理
                 if (!"1".equals(ext.getStatus())) {
                     return;
                 }
                 ExtStructTask.MappingData mappingData = ext.getMappingData();
 
-                //概念映射
+                // 概念映射
                 ExtSchemaMappingDO schemaMappingDO = new ExtSchemaMappingDO();
                 schemaMappingDO.setWorkspaceId(extStructTask.getWorkspaceId());
                 schemaMappingDO.setTaskId(extStructTaskDO.getId());
@@ -1045,7 +1077,7 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
                 schemaMappingDO.setUpdateTime(new Date());
                 extSchemaMappingMapper.insert(schemaMappingDO);
 
-                //属性映射
+                // 属性映射
                 List<ExtStructTask.Attribute> attributeList = mappingData.getAttributeList();
                 attributeList = attributeList.stream()
                         .filter(e -> e.getConceptId() != null)
@@ -1056,7 +1088,7 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
                     extAttributeMappingDO.setWorkspaceId(extStructTask.getWorkspaceId());
                     extAttributeMappingDO.setTaskId(extStructTaskDO.getId());
                     extAttributeMappingDO.setTableName(ext.getTableName());
-                    extAttributeMappingDO.setTableComment(ext.getTableComment());//TODO
+                    extAttributeMappingDO.setTableComment(ext.getTableComment());// TODO
                     extAttributeMappingDO.setFieldName(e.getField());
                     extAttributeMappingDO.setFieldComment(e.getFieldDescription());
                     extAttributeMappingDO.setAttributeId(e.getConceptId());
@@ -1076,9 +1108,9 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
                     extAttributeMappingMapper.insertBatch(attributeMappingDOS);
                 }
 
-                //关系映射
+                // 关系映射
                 List<ExtStructTask.Relationship> relationshipList = mappingData.getRelationshipList();
-                //关系映射添加集合数据
+                // 关系映射添加集合数据
                 ArrayList<ExtRelationMappingDO> relationMappingDOS = new ArrayList<>();
                 ArrayList<ExtRelationMappingMiddleDO> relationMappingMiddleDOS = new ArrayList<>();
                 if (StringUtils.isNotEmpty(relationshipList)) {
@@ -1088,11 +1120,13 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
                                     && StringUtils.isNotBlank(e.getRelation())
                                     && StringUtils.isNotBlank(e.getRelationTable())
                                     && StringUtils.isNotBlank(e.getRelationField())
-                                    && StringUtils.isNotBlank(e.getRelationNameField())
-                            ).collect(Collectors.toList());
+                                    && StringUtils.isNotBlank(e.getRelationNameField()))
+                            .collect(Collectors.toList());
                     relationshipList.forEach(e -> {
-                        if (StringUtils.isBlank(e.getTableName()) || StringUtils.isBlank(e.getFieldName()) || StringUtils.isBlank(e.getRelation())
-                                || StringUtils.isBlank(e.getRelationTable()) || StringUtils.isBlank(e.getRelationField())) {
+                        if (StringUtils.isBlank(e.getTableName()) || StringUtils.isBlank(e.getFieldName())
+                                || StringUtils.isBlank(e.getRelation())
+                                || StringUtils.isBlank(e.getRelationTable())
+                                || StringUtils.isBlank(e.getRelationField())) {
                             return;
                         }
                         ExtRelationMappingDO relationMappingDO = new ExtRelationMappingDO();
@@ -1100,7 +1134,7 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
                         relationMappingDO.setTaskId(extStructTaskDO.getId());
                         relationMappingDO.setTableName(ext.getTableName());
                         relationMappingDO.setTableComment(ext.getTableComment());
-                        //TODO fieldComment 这个值暂时没有
+                        // TODO fieldComment 这个值暂时没有
                         relationMappingDO.setFieldComment("");
                         relationMappingDO.setFieldName(e.getFieldName());
                         relationMappingDO.setRelation(e.getRelation());
@@ -1136,7 +1170,8 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
                         ExtRelationMappingDO savedRelationMapping = relationMappingDOS.get(i);
                         Long relationId = savedRelationMapping.getId(); // 获取生成的ID
 
-                        List<ExtStructTask.RelationMappingMiddle> relationMappingMiddles = relationship.getRelationMappingMiddle();
+                        List<ExtStructTask.RelationMappingMiddle> relationMappingMiddles = relationship
+                                .getRelationMappingMiddle();
                         if (CollectionUtils.isNotEmpty(relationMappingMiddles)) {
                             relationMappingMiddles.forEach(r -> {
                                 if (StringUtils.isNotBlank(r.getTableName())
@@ -1195,9 +1230,10 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
             ExtStructTaskDO updatedTask = extStructTaskMapper.selectById(updateObj.getId());
 
             // 判断如果定时更新状态为启用,则执行定时任务
-            if(updatedTask.getUpdateStatus().equals(ExtTaskConcurrent.ALLOW.getValue())) {
+            if (updatedTask.getUpdateStatus().equals(ExtTaskConcurrent.ALLOW.getValue())) {
                 // 只处理已执行完成的任务，验证 Cron 表达式是否有效
-                if (updatedTask.getStatus().equals(ExtTaskStatus.EXECUTED.getValue()) && CronUtils.isValid(updatedTask.getUpdateFrequency())) {
+                if (updatedTask.getStatus().equals(ExtTaskStatus.EXECUTED.getValue())
+                        && CronUtils.isValid(updatedTask.getUpdateFrequency())) {
                     try {
                         scheduleTask(updatedTask); // 创建定时任务
                     } catch (SchedulerException | TaskException e) {
@@ -1207,9 +1243,9 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
                         throw new RuntimeException(e);
                     }
                 }
-            }else {
+            } else {
                 // 检查定时任务是否已存在，。删除任务
-                if (isScheduleJobExists(updatedTask.getId(),updatedTask.getUpdateFrequency())) {
+                if (isScheduleJobExists(updatedTask.getId(), updatedTask.getUpdateFrequency())) {
                     this.deleteJob(updatedTask.getId());
                 }
             }
@@ -1222,7 +1258,7 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
         // 批量删除结构化抽取任务
         int result = extStructTaskMapper.deleteBatchIds(idList);
 
-        //删除对应的定时任务
+        // 删除对应的定时任务
         for (Long id : idList) {
             this.deleteJob(id);
         }
@@ -1239,47 +1275,50 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
         ExtStructTaskDO structTaskDO = extStructTaskMapper.selectById(id);
         ExtStructTaskRespVO structTaskRespVO = BeanUtils.toBean(structTaskDO, ExtStructTaskRespVO.class);
 
-        //获取任务中关联的概念
+        // 获取任务中关联的概念
         ExtSchemaMappingPageReqVO mappingPageReqVO = new ExtSchemaMappingPageReqVO();
         mappingPageReqVO.setTaskId(id);
         PageResult<ExtSchemaMappingDO> schemaMappingDOPageResult = extSchemaMappingMapper.selectPage(mappingPageReqVO);
-        List<ExtSchemaMappingRespVO> schemaMappingList = BeanUtils.toBean(schemaMappingDOPageResult.getRows(), ExtSchemaMappingRespVO.class);
+        List<ExtSchemaMappingRespVO> schemaMappingList = BeanUtils.toBean(schemaMappingDOPageResult.getRows(),
+                ExtSchemaMappingRespVO.class);
 
-        //获取任务中关联的属性映射
+        // 获取任务中关联的属性映射
         ExtAttributeMappingPageReqVO attributeMappingPageReqVO = new ExtAttributeMappingPageReqVO();
         attributeMappingPageReqVO.setTaskId(id);
-        PageResult<ExtAttributeMappingDO> attributeMappingDOPageResult = extAttributeMappingMapper.selectPage(attributeMappingPageReqVO);
-        List<ExtAttributeMappingRespVO> attributeMappingList = BeanUtils.toBean(attributeMappingDOPageResult.getRows(), ExtAttributeMappingRespVO.class);
+        PageResult<ExtAttributeMappingDO> attributeMappingDOPageResult = extAttributeMappingMapper
+                .selectPage(attributeMappingPageReqVO);
+        List<ExtAttributeMappingRespVO> attributeMappingList = BeanUtils.toBean(attributeMappingDOPageResult.getRows(),
+                ExtAttributeMappingRespVO.class);
 
-        //获取任务中关联的关系映射
+        // 获取任务中关联的关系映射
         ExtRelationMappingPageReqVO relationMappingPageReqVO = new ExtRelationMappingPageReqVO();
         relationMappingPageReqVO.setTaskId(id);
-        PageResult<ExtRelationMappingDO> relationMappingDOPageResult = extRelationMappingMapper.selectPage(relationMappingPageReqVO);
-        List<ExtRelationMappingRespVO> relationMappingList = BeanUtils.toBean(relationMappingDOPageResult.getRows(), ExtRelationMappingRespVO.class);
+        PageResult<ExtRelationMappingDO> relationMappingDOPageResult = extRelationMappingMapper
+                .selectPage(relationMappingPageReqVO);
+        List<ExtRelationMappingRespVO> relationMappingList = BeanUtils.toBean(relationMappingDOPageResult.getRows(),
+                ExtRelationMappingRespVO.class);
 
-
-        //获取所有的关系中间表数据
-        List<ExtRelationMappingMiddleDO> relationMappingMiddleDOList =  extRelationMappingMiddleMapper.selectList();
-        if(StringUtils.isNotEmpty(relationMappingMiddleDOList)){
-            Map<Long, List<ExtRelationMappingMiddleDO>> relationMappingMiddleMap = relationMappingMiddleDOList.stream().collect(Collectors.groupingBy(ExtRelationMappingMiddleDO::getRelationId));
+        // 获取所有的关系中间表数据
+        List<ExtRelationMappingMiddleDO> relationMappingMiddleDOList = extRelationMappingMiddleMapper.selectList();
+        if (StringUtils.isNotEmpty(relationMappingMiddleDOList)) {
+            Map<Long, List<ExtRelationMappingMiddleDO>> relationMappingMiddleMap = relationMappingMiddleDOList.stream()
+                    .collect(Collectors.groupingBy(ExtRelationMappingMiddleDO::getRelationId));
             for (ExtRelationMappingRespVO extRelationMappingRespVO : relationMappingList) {
-                if(relationMappingMiddleMap.get(extRelationMappingRespVO.getId()) != null) {
-                    extRelationMappingRespVO.setRelationMappingMiddle(relationMappingMiddleMap.get(extRelationMappingRespVO.getId()));
+                if (relationMappingMiddleMap.get(extRelationMappingRespVO.getId()) != null) {
+                    extRelationMappingRespVO
+                            .setRelationMappingMiddle(relationMappingMiddleMap.get(extRelationMappingRespVO.getId()));
                 }
             }
         }
 
-
-        //获取导入的表
+        // 获取导入的表
         List<String> stringList = Stream.concat(
-                        schemaMappingList.stream().map(ExtSchemaMappingRespVO::getTableName).filter(Objects::nonNull),
-                        relationMappingList.stream().map(ExtRelationMappingRespVO::getRelationTable).filter(Objects::nonNull)
-                )
-                .distinct()  // 去重
-                .collect(Collectors.toList());  // 收集成 List
+                schemaMappingList.stream().map(ExtSchemaMappingRespVO::getTableName).filter(Objects::nonNull),
+                relationMappingList.stream().map(ExtRelationMappingRespVO::getRelationTable).filter(Objects::nonNull))
+                .distinct() // 去重
+                .collect(Collectors.toList()); // 收集成 List
 
-
-        //判断这些表是否有对应概念
+        // 判断这些表是否有对应概念
         ArrayList<Object> tableMappingList = new ArrayList<>();
         for (String tableName : stringList) {
             boolean status = false;
@@ -1315,20 +1354,19 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
             hashMap.put("status", status);
             hashMap.put("schemaId", schemaId);
             hashMap.put("schemaName", schemaName);
-            hashMap.put("entityTimeField",entityTimeField);
-            hashMap.put("primaryKey",primaryKey);
-            hashMap.put("entityNameField",entityNameField);
+            hashMap.put("entityTimeField", entityTimeField);
+            hashMap.put("primaryKey", primaryKey);
+            hashMap.put("entityNameField", entityNameField);
 
             tableMappingList.add(hashMap);
         }
 
-
         HashMap<String, Object> hashMap = new HashMap<>();
         hashMap.put("structTask", structTaskRespVO);
-        hashMap.put("tableMappingList", tableMappingList);//表
-        hashMap.put("schemaMappingList", schemaMappingList);//概念
-        hashMap.put("attributeMappingList", attributeMappingList);//属性
-        hashMap.put("relationMappingList", relationMappingList);//关系
+        hashMap.put("tableMappingList", tableMappingList);// 表
+        hashMap.put("schemaMappingList", schemaMappingList);// 概念
+        hashMap.put("attributeMappingList", attributeMappingList);// 属性
+        hashMap.put("relationMappingList", relationMappingList);// 关系
         return AjaxResult.success("", hashMap);
     }
 
@@ -1346,10 +1384,9 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
                         extStructTaskDO -> extStructTaskDO,
                         // 保留已存在的值
                         (existing, replacement) -> existing,
-                        ConcurrentHashMap::new  // 指定返回的 Map 实现是 ConcurrentHashMap
+                        ConcurrentHashMap::new // 指定返回的 Map 实现是 ConcurrentHashMap
                 ));
     }
-
 
     /**
      * 导入结构化抽取任务数据
@@ -1360,7 +1397,8 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
      * @return 结果
      */
     @Override
-    public String importExtStructTask(List<ExtStructTaskRespVO> importExcelList, boolean isUpdateSupport, String operName) {
+    public String importExtStructTask(List<ExtStructTaskRespVO> importExcelList, boolean isUpdateSupport,
+            String operName) {
         if (StringUtils.isNull(importExcelList) || importExcelList.size() == 0) {
             throw new ServiceException("导入数据不能为空！");
         }
@@ -1420,8 +1458,6 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
         return resultMsg.toString();
     }
 
-
-
     /**
      * 项目启动时，初始化定时器
      */
@@ -1429,19 +1465,19 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
     public void init() throws Exception {
         ExtStructTaskPageReqVO pageReqVO = new ExtStructTaskPageReqVO();
         PageResult<ExtStructTaskDO> result = extStructTaskMapper.selectPage(pageReqVO);
-        //遍历数据，查询定时任务
+        // 遍历数据，查询定时任务
         for (ExtStructTaskDO structTaskDO : result.getList()) {
             // 如果 Cron 表达式为空，跳过当前任务
             if (structTaskDO.getUpdateFrequency() == null || !CronUtils.isValid(structTaskDO.getUpdateFrequency())) {
                 continue; // 跳过这个任务，继续处理下一个
             }
-            //任务状态是已完成并且定时更新状态的已开启的
-            if (structTaskDO.getStatus().equals(ExtTaskStatus.EXECUTED.getValue()) && structTaskDO.getUpdateStatus().equals(ExtTaskConcurrent.ALLOW.getValue())) {
+            // 任务状态是已完成并且定时更新状态的已开启的
+            if (structTaskDO.getStatus().equals(ExtTaskStatus.EXECUTED.getValue())
+                    && structTaskDO.getUpdateStatus().equals(ExtTaskConcurrent.ALLOW.getValue())) {
                 this.scheduleTask(structTaskDO);
             }
         }
     }
-
 
     /**
      * 获取任务，执行定时数据更新
@@ -1451,33 +1487,34 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
      */
     public void scheduleTask(ExtStructTaskDO extStructTaskDO) throws Exception {
         // 检查定时任务是否已存在，并且cron表达式没有变
-        if (isScheduleJobExists(extStructTaskDO.getId(),extStructTaskDO.getUpdateFrequency())) {
+        if (isScheduleJobExists(extStructTaskDO.getId(), extStructTaskDO.getUpdateFrequency())) {
             log.info("定时任务已存在，任务ID: {}", extStructTaskDO.getId());
             return;
         }
         SysJob job = new SysJob();
         job.setJobId(extStructTaskDO.getId());
         job.setJobName(extStructTaskDO.getName() + "数据更新");
-        //判断是全量更新还是增量更新
+        // 判断是全量更新还是增量更新
         if (extStructTaskDO.getUpdateType().equals(ExtTaskUpdateType.FULLUPDATE.getValue())) {
             job.setInvokeTarget("extStructTaskServiceImpl.getExtStructTaskFullUpdate(" + extStructTaskDO.getId() + ")");
         }
         if (extStructTaskDO.getUpdateType().equals(ExtTaskUpdateType.INCREMENTUDATE.getValue())) {
-            job.setInvokeTarget("extStructTaskServiceImpl.getExtStructTaskIncrementUpdate(" + extStructTaskDO.getId() + ")");
+            job.setInvokeTarget(
+                    "extStructTaskServiceImpl.getExtStructTaskIncrementUpdate(" + extStructTaskDO.getId() + ")");
         }
         job.setCronExpression(extStructTaskDO.getUpdateFrequency());
         job.setMisfirePolicy(ScheduleConstants.MISFIRE_IGNORE_MISFIRES);
         job.setConcurrent(ExtTaskConcurrent.FORBID.getValue().toString());
         job.setJobGroup("DEFAULT");
         job.setStatus(ScheduleConstants.Status.NORMAL.getValue());
-        //创建定时任务
+        // 创建定时任务
         ScheduleUtils.createScheduleJob(scheduler, job);
     }
 
     /**
      * 检查定时任务是否已存在
      */
-    private boolean isScheduleJobExists(Long taskId,String cronExpression) {
+    private boolean isScheduleJobExists(Long taskId, String cronExpression) {
         try {
 
             // 检查任务是否已存在
@@ -1488,15 +1525,16 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
             TriggerKey triggerKey = TriggerKey.triggerKey("TASK_CLASS_NAME" + taskId.toString(), "DEFAULT");
             Trigger trigger = scheduler.getTrigger(triggerKey);
 
-//            // 检查是否有对应的触发器
-//            if (trigger != null) {
-//                log.info("获取到任务的触发器，Cron表达式为: {}", ((CronTrigger) trigger).getCronExpression());
-//            } else {
-//                log.warn("未找到对应的触发器，任务ID: {}", taskId);
-//            }
+            // // 检查是否有对应的触发器
+            // if (trigger != null) {
+            // log.info("获取到任务的触发器，Cron表达式为: {}", ((CronTrigger)
+            // trigger).getCronExpression());
+            // } else {
+            // log.warn("未找到对应的触发器，任务ID: {}", taskId);
+            // }
 
-            //用于匹配cron表达式是否更新
-            String cron = trigger != null ?  ((CronTrigger) trigger).getCronExpression() : null;
+            // 用于匹配cron表达式是否更新
+            String cron = trigger != null ? ((CronTrigger) trigger).getCronExpression() : null;
 
             if (jobDetail != null && trigger != null && cron.equals(cronExpression)) {
                 log.info("获取到任务的 JobDetail: {}", jobDetail.getKey());
@@ -1511,18 +1549,17 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
         }
     }
 
-
-    //执行全量更新的方法
+    // 执行全量更新的方法
     public void getExtStructTaskFullUpdate(Integer taskId) {
         this.execStructTask(String.valueOf(taskId));
     }
 
-    //执行增量更新的方法
-    public void getExtStructTaskIncrementUpdate(Integer taskId){
+    // 执行增量更新的方法
+    public void getExtStructTaskIncrementUpdate(Integer taskId) {
         this.execStructTaskIncrementUpdate(String.valueOf(taskId));
     }
 
-    //删除指定的触发器和任务
+    // 删除指定的触发器和任务
     public void deleteJob(Long taskId) throws SchedulerException {
         // 删除触发器
         TriggerKey triggerKey = TriggerKey.triggerKey("TASK_CLASS_NAME" + taskId.toString(), "DEFAULT");
@@ -1541,7 +1578,7 @@ public class ExtStructTaskServiceImpl extends ServiceImpl<ExtStructTaskMapper, E
      * @return
      */
     @Override
-    public void  runStructTask(ExtStructTask extStructTask) {
+    public void runStructTask(ExtStructTask extStructTask) {
         if (StringUtils.isNull(extStructTask.getTaskId())) {
             throw new IllegalArgumentException("任务ID不能为空");
         }
