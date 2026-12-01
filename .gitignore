@@ -81,3 +81,9 @@ AGENTS.local.md
 
 # deployment 启停脚本的本机运行产物（pid / stdout 日志），不提交
 deployment/logs/
+
+# Maven shade 插件产物，不入库
+qknow-server/dependency-reduced-pom.xml
+
+# CodeGraph 技能临时暂存目录（正式版在用户级 ~/.qoder/skills/codegraph）
+.tmp-codegraph-skill/
