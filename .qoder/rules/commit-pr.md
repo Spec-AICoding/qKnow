@@ -1,6 +1,6 @@
 ---
-trigger: model_decision
-description: Use when creating commits, branches, or preparing pull requests.
+trigger: always_on
+alwaysApply: true
 ---
 
 # 提交与 PR 规范
